@@ -8,6 +8,8 @@
         public string EmailID { get; set; }
         public string CompanyName { get; set; }
         public string OfficeAddress { get; set; }
+        public int? StateID { get; set; }
+
         public string GSTNumber { get; set; }
         public int? ModuleID { get; set; }
         public DateTime? DOB { get; set; }

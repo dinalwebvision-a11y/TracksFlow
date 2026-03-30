@@ -33,9 +33,7 @@
                 <a href="#" class="btn text-white border border-white border-opacity-25 rounded-circle">
                     <i class="bi bi-gear"></i>
                 </a>
-                <a href="#" class="btn text-white border border-white border-opacity-25 rounded-circle">
-                    <i class="bi bi-envelope"></i>
-                </a>
+             
                 <a href="#" class="btn text-white border border-white border-opacity-25 rounded-circle">
                     <i class="bi bi-person"></i>
                 </a>
@@ -186,44 +184,7 @@
                             id="toggleSidebar">
                         <i class="bi bi-list"></i>
                     </button>
-                    <div class="dropdown">
-                        <button class="btn border-0 text-white dropdown-toggle d-flex align-items-center gap-md-2"
-                                type="button" data-bs-toggle="dropdown">
-                            <i class="bi bi-gear"></i> <span class="d-md-block d-none">Settings</span>
-                        </button>
-
-                        <div class="dropdown-menu bg-dark border-0 shadow p-0">
-
-                            <!-- Header -->
-                            <div class="p-3 d-flex justify-content-between align-items-center border-bottom border-white border-opacity-25 theme-gradient">
-                                <div>
-                                    <h6 class="mb-1 text-white">Settings</h6>
-                                    <small class="text-light">Overview of theme</small>
-                                </div>
-                                <span class="badge bg-info text-dark">View all</span>
-                            </div>
-                            <div>
-                                <a class="dropdown-item bg-transparent text-white px-3 py-2 border-bottom border-secondary border-opacity-25 d-flex gap-2 small"
-                                   href="#"><i class="bi bi-person"></i> Profile</a>
-                                <a class="dropdown-item bg-transparent text-white px-3 py-2 border-bottom border-secondary border-opacity-25 d-flex gap-2 small"
-                                   href="#"><i class="bi bi-person-circle"></i> Contacts</a>
-                                <a class="dropdown-item bg-transparent text-white px-3 py-2 border-bottom border-secondary border-opacity-25 d-flex gap-2 small"
-                                   href="#"><i class="bi bi-person-square"></i> Accounts </a>
-                                <a class="dropdown-item bg-transparent text-white px-3 py-2 border-bottom border-secondary border-opacity-25 d-flex gap-2 small"
-                                   href="#"><i class="bi bi-person-video2"></i> About us</a>
-                                <a class="dropdown-item bg-transparent text-white px-3 py-2 border-bottom border-secondary border-opacity-25 d-flex gap-2 small"
-                                   href="#"><i class="bi bi-person-bounding-box"></i> Getting start</a>
-                            </div>
-
-                            <!-- Items -->
-                            <!-- Footer -->
-                            <div>
-                                <button class="btn btn-success rounded-0 w-100">Cancel</button>
-                            </div>
-
-                        </div>
-                    </div>
-
+                    
                 </div>
                 <div class="d-flex align-items-center gap-md-2 gap-1">
                     <!-- dark/light mode  -->
@@ -236,117 +197,16 @@
                             class="btn text-white border border-white border-opacity-25 rounded-circle">
                         <i class="bi bi-arrows-fullscreen"></i>
                     </button>
-                    <!--modal -->
-                    <button type="button"
-                            class="btn text-white border border-white border-opacity-25 rounded-circle"
-                            data-bs-toggle="modal" data-bs-target="#searchModal">
-                        <i class="bi bi-search"></i>
-                    </button>
-                    <!-- Modal -->
-                    <div class="modal fade" id="searchModal" tabindex="-1" aria-labelledby="searchModalLabel"
-                         aria-hidden="true">
-                        <div class="modal-dialog">
-                            <div class="modal-content rounded-0 bg-dark text-white">
-                                <button type="button"
-                                        class="btn border-0 p-1 text-white position-absolute top-0 start-100"
-                                        data-bs-dismiss="modal" aria-label="Close">
-                                    <i class="bi bi-x fs-5"></i>
-                                </button>
-                                <div class="modal-body border border-secondary border-opacity-25 rounded-2">
-                                    <div class="input-group flex-nowrap">
-                                        <input type="search"
-                                               class="form-control text-white bg-transparent border-white border-opacity-25 outline-none shadow-none"
-                                               placeholder="Search..." aria-label="search"
-                                               aria-describedby="addon-wrapping">
-                                        <button class="input-group-text btn btn-primary text-white border-0"
-                                                id="addon-wrapping">
-                                            <i class="bi bi-search"></i>
-                                        </button>
-                                    </div>
-                                    <div class="mt-3">
-                                        <h6 class="text-light text-sm">Recent Searches</h6>
-                                        <div class="d-flex align-items-center gap-2 py-3">
-                                            <a href="#"
-                                               class="btn-sm text-capitalize text-white border border-white border-opacity-25 rounded-5">
-                                                <i class="bi bi-search ps-0 pe-1"></i>
-                                                people
-                                            </a>
-                                            <a href="#"
-                                               class="btn-sm text-capitalize text-white border border-white border-opacity-25 rounded-5">
-                                                <i class="bi bi-search ps-0 pe-1"></i>
-                                                pages
-                                            </a>
-                                            <a href="#"
-                                               class="btn-sm text-capitalize text-white border border-white border-opacity-25 rounded-5">
-                                                <i class="bi bi-search ps-0 pe-1"></i>
-                                                article
-                                            </a>
-                                        </div>
-                                    </div>
-                                    <div>
-                                        <h6 class="text-light text-sm">Apps and pages</h6>
-                                        <div class="d-flex flex-column gap-3 py-3">
-                                            <a href="#"
-                                               class="text-capitalize text-white border-white border-opacity-25 rounded-5 d-flex align-items-center gap-2 text-sm">
-                                                <i class="bi bi-calendar bg-danger text-white p-2 bg-opacity-50 rounded-2 d-inline-flex"></i>
-                                                Calendar
-                                            </a>
-                                            <a href="#"
-                                               class="text-capitalize text-white border-white border-opacity-25 rounded-5 d-flex align-items-center gap-2 text-sm">
-                                                <i class="bi bi-envelope bg-info text-white p-2 bg-opacity-50 rounded-2 d-inline-flex"></i>
-                                                Mail
-                                            </a>
-                                            <a href="#"
-                                               class="text-capitalize text-white border-white border-opacity-25 rounded-5 d-flex align-items-center gap-2 text-sm">
-                                                <i class="bi bi-menu-button bg-warning text-white p-2 bg-opacity-50 rounded-2 d-inline-flex"></i>
-                                                Buttons
-                                            </a>
-                                        </div>
-                                    </div>
-                                    <div class="mb-3">
-                                        <h6 class="text-light text-sm mb-2">links</h6>
-                                        <a href="#">http://spruko/html/spruko.com</a>
-                                    </div>
-                                    <button type="button" class="btn btn-outline-primary w-100 text-capitalize"
-                                            data-bs-dismiss="modal">
-                                        view more
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- cart  -->
-                    <div class="dropdown">
-                        <button type="button"
-                                class="btn text-white border border-white border-opacity-25 rounded-circle position-relative"
-                                data-bs-toggle="dropdown">
-                            <i class="bi bi-cart"></i>
-                            <span class="position-absolute top-0 start-100 translate-middle badge bg-info text-white">
-                                0
-                            </span>
-                        </button>
-                        <ul class="cart-dropdown dropdown-menu dropdown-menu-end bg-dark p-0 border border-secondary border-opacity-25"
-                            id="cart">
-                            <li class="d-flex align-items-center justify-content-between cart-header text-white bg-dark p-3 border-bottom border-secondary border-opacity-25 text-capitalize">
-                                <span>Cart Items</span>
-                                <span id="count" class="bg-primary py-1 text-sm px-2 text-white">0</span>
-                            </li>
-                            <li class="p-3 text-white">
-                                <div id="cart-items"></div>
-                                <a href="#" class="checkout text-capitalize btn btn-success w-100 mt-2">Checkout</a>
-                            </li>
-                        </ul>
-                    </div>
                     <!-- Notifications -->
                     <div class="dropdown">
                         <button class="btn text-white border border-white border-opacity-25 rounded-circle position-relative"
                                 data-bs-toggle="dropdown">
-                            <i class="bi bi-bell"></i>
+                            <i class="bi bi-cake2"></i>
                             <span class="position-absolute top-0 start-100 translate-middle badge bg-danger text-white">
                                 3
                             </span>
                         </button>
-                        <ul class="dropdown-menu dropdown-menu-end bg-dark p-0 border border-secondary border-opacity-25">
+                        @* <ul class="dropdown-menu dropdown-menu-end bg-dark p-0 border border-secondary border-opacity-25">
                             <h5 class="text-white bg-dark p-3 border-bottom border-secondary border-opacity-25 text-capitalize">
                                 Notifications
                             </h5>
@@ -385,7 +245,7 @@
                                 View
                                 all
                             </button>
-                    </div>
+                    </div> *@
                     </ul>
                 </div>
                 <!-- user  -->
@@ -412,10 +272,7 @@
                             <a class="dropdown-item text-white bg-transparent d-flex gap-2 small align-items-center"
                                href="#"><i class="bi bi-pencil-square"></i> Edit Profile</a>
                         </li>
-                        <li class="border-bottom border-secondary border-opacity-25 py-2">
-                            <a class="dropdown-item text-white bg-transparent d-flex gap-2 small align-items-center"
-                               href="#"><i class="bi bi-person-gear"></i> Account Settings</a>
-                        </li>
+
                         <li class="py-2">
                             <a class="dropdown-item text-danger bg-transparent d-flex gap-2 small align-items-center"
                                href="#" id="logoutBtn"><i class="bi bi-box-arrow-right"></i> Logout</a>

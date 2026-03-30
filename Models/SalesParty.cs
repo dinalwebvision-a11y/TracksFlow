@@ -3,6 +3,9 @@
     public class SalesParty
     {
         public int PartyID { get; set; }
+        public int CustomerID { get; set; }
+        public string CreatedBy { get; set; }
+
         public string PartyName { get; set; }
         public string MobileNumber { get; set; }
         public string EmailID { get; set; }

@@ -31,31 +31,54 @@
                     </h3>
                     <form method="post" asp-action="Register" asp-controller="Customer">
                         <div class="mb-3">
-                            <label class="form-label text-secondary small">Email</label>
+                            <label class="form-label text-secondary small">Email <span style="color:red">*</span></label>
                             <input type="text" name="CustomerName" class="form-control shadow-none outline-none" placeholder="Customer Name" required autofocus>
                         </div>
                         <div class="mb-3">
-                            <label class="form-label text-secondary small">Mobile Number</label>
-                            <input type="text" name="MobileNumber" class="form-control shadow-none outline-none"
-                                   placeholder="Enter your Mobile Number" required>
+                            <label class="form-label text-secondary small">
+                                Mobile Number <span style="color:red">*</span>
+                            </label>
+
+                            <input type="text"
+                                   name="MobileNumber"
+                                   class="form-control shadow-none outline-none"
+                                   placeholder="Enter your Mobile Number"
+                                   maxlength="10"
+                                   minlength="10"
+                                   pattern="[0-9]{10}"
+                                   required>
                         </div>
+
                         <div class="mb-3">
-                            <label class="form-label text-secondary small">Email ID</label>
+                            <label class="form-label text-secondary small">Email ID <span style="color:red">*</span></label>
                             <input type="email" name="EmailID" class="form-control shadow-none outline-none"
                                    placeholder="Enter your Email ID" required>
                         </div>
+                        <div class="md-3">
+                            <label class="form-label text-secondary small">State <span style="color:red">*</span></label>
+                            <select id="StateID" name="StateID"
+                                    class="form-control shadow-none outline-none" required>
+                                <option class="form-control shadow-none outline-none" value="">Select State</option>
+
+                                @foreach (var item in ViewBag.StateList)
+                                {
+                                    <option value="@item.Value">@item.Text</option>
+                                }
+                            </select>
+                        </div>
+
                         <div class="mb-3">
-                            <label class="form-label text-secondary small">Company Name</label>
+                            <label class="form-label text-secondary small">Company Name <span style="color:red">*</span></label>
                             <input type="text" name="CompanyName" class="form-control shadow-none outline-none"
                                    placeholder="Enter your Company Name" required>
                         </div>
                         <div class="mb-3">
-                            <label class="form-label text-secondary small">Office Address</label>
+                            <label class="form-label text-secondary small">Office Address <span style="color:red">*</span></label>
                             <input type="text" name="OfficeAddress" class="form-control shadow-none outline-none"
                                    placeholder="Enter your Office Address" required>
                         </div>
                         <div class="mb-3">
-                            <label class="form-label text-secondary small">Password</label>
+                            <label class="form-label text-secondary small">Password <span style="color:red">*</span></label>
                             <input type="password" name="UserPassword" class="form-control shadow-none outline-none"
                                    placeholder="Enter your password" required>
                         </div>
@@ -94,3 +117,8 @@
 </body>
 
 </html>
+<script>
+    document.querySelector('input[name="MobileNumber"]').addEventListener("input", function () {
+        this.value = this.value.replace(/[^0-9]/g, '');
+    });
+</script>

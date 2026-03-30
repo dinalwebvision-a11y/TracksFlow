@@ -20,6 +20,10 @@ builder.Services.AddScoped<IPaymentTargetRepository, PaymentTargetRepository>();
 builder.Services.AddScoped<IPaymentTeamRepository, PaymentTeamRepository>();
 builder.Services.AddScoped<ITypeRepository, TypeRepository>();
 builder.Services.AddScoped<IIncomeEntryRepository, IncomeEntryRepository>();
+builder.Services.AddScoped<ITeamPanelRepository, TeamPanelRepository>();
+builder.Services.AddScoped<IAddSalesPartyByTeamRepository, AddSalesPartyByTeamRepository>();
+builder.Services.AddScoped<IDailySalesRepository, DailySalesRepository>();
+builder.Services.AddScoped<IDailyPaymentRepository, DailyPaymentRepository>();
 
 
 builder.Services.AddSession();                 // ? Add this line

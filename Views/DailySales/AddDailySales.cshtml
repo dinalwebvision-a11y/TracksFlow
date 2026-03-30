@@ -1,0 +1,301 @@
+﻿@model List<SalesLog>
+@Html.Partial("_SalesTeamHeader")
+
+<body>
+
+    <main>
+        <div class="main">
+
+            <!-- HEADER -->
+            <div class="top-content">
+                <div class="top-header px-4 py-4">
+                    <h4 class="text-capitalize">Daily Sales</h4>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb pt-3">
+                            <li class="breadcrumb-item">
+                                <a href="#" class="nav-link text-capitalize">Daily Sales</a>
+                            </li>
+                            <li class="breadcrumb-item active text-white text-capitalize">
+                                Add 
+                            </li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+
+            <!-- SUCCESS MESSAGE -->
+            @if (TempData["Success"] != null)
+            {
+                <div id="successMessage"
+                     class="alert alert-success text-center"
+                     style="position:fixed; top:20px; right:20px; z-index:9999; min-width:250px;">
+                    @TempData["Success"]
+                </div>
+            }
+
+            <script>
+                setTimeout(function () {
+                    var msg = document.getElementById("successMessage");
+                    if (msg) {
+                        msg.style.transition = "opacity 0.5s";
+                        msg.style.opacity = "0";
+                        setTimeout(() => msg.remove(), 500);
+                    }
+                }, 5000);
+            </script>
+
+            <!-- FORM -->
+            <div class="container-fluid px-3 px-md-4 pb-4 admin-content">
+                <div class="row">
+                    <div class="col-xl-6">
+                        <button id="toggleFormBtn" class="btn btn-success mb-3">
+                            + Add Daily Sales
+                        </button>
+
+                        <div id="targetFormCard"
+                             class="card bg-dark text-white border border-secondary border-opacity-25 mb-5"
+                             style="display:none;">
+                            <h6 class="p-3 border-bottom border-secondary">Add Target</h6>
+
+                            <form asp-action="AddDailySales" method="post" class="p-3">
+
+                                <div class="row">
+
+
+                                    <style>
+                                        .required {
+                                            color: red;
+                                            margin-left: 2px;
+                                        }
+                                    </style>
+
+                                    <small class="text-danger">* indicates required fields</small>
+
+                                    <div class="col-md-6 mb-3">
+                                        <label class="small">Sales Party <span class="required">*</span></label>
+                                        <select name="PartyID" class="form-control text-white bg-dark bg-transparent border-secondary border-opacity-25 shadow-none outline-none small" required>
+                                            <option value="">-- Select Party --</option>
+                                            @foreach (var item in ViewBag.PartyList)
+                                            {
+                                                <option value="@item.PartyID">@item.PartyName</option>
+                                            }
+                                        </select>
+                                    </div>
+
+
+                                    <div class="col-md-6 mb-3">
+                                        <label class="small">Sales Amount <span class="required">*</span></label>
+                                        <input type="number" name="SalesAmount"
+                                               class="form-control bg-transparent text-white border-secondary"
+                                               required />
+                                    </div>
+
+                                    <div class="col-md-6 mb-3">
+                                        <label class="small">Remarks <span class="required">*</span></label>
+                                        <input name="Remarks"
+                                               class="form-control bg-transparent text-white border-secondary"
+                                               required />
+                                    </div>
+
+                                </div>
+
+                                <button type="submit" class="btn btn-primary mt-2">Save</button>
+
+                            </form>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- TABLE -->
+            <div class="container-fluid px-3 px-md-4 pb-4 admin-content">
+                <div class="row row-gap-3 mb-4">
+                    <div class="col-12">
+
+                        <div class="card p-3 bg-dark text-white border border-secondary border-opacity-25 mb-4">
+
+                            <h6>Daily Sales  List</h6>
+
+                            <div class="d-flex justify-content-between my-3">
+                                <div>
+                                    <select id="entries"
+                                            class="form-select bg-dark text-white border-secondary border-opacity-25 shadow-none">
+                                        <option value="10">Show 10</option>
+                                        <option value="25">Show 25</option>
+                                        <option value="50">Show 50</option>
+                                        <option value="all">Show All</option>
+                                    </select>
+                                </div>
+
+                                <input type="text" id="search"
+                                       class="form-control bg-transparent border-secondary border-opacity-25 shadow-none text-white w-25"
+                                       placeholder="Search...">
+                            </div>
+
+                            <div class="table-responsive">
+
+                                <table class="table data-table table-bordered table-hover table-dark border-secondary border-opacity-25">
+
+                                    <thead>
+                                        <tr>
+                                            <th>Date</th>
+                                            <th>Party</th>
+                                            <th>Amount</th>
+                                            <th>Remarks</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody>
+                                        @foreach (var item in Model)
+                                        {
+                                            <tr>
+                                                <td>@item.LogDate.ToString("dd-MM-yyyy")</td>
+                                                <td>@item.PartyName</td> 
+                                                <td>@item.SalesAmount</td>
+                                                <td>@item.Remarks</td>
+
+                                            </tr>
+                                        }
+                                    </tbody>
+
+                                </table>
+                            </div>
+
+                            <div class="row row-gap-3 align-items-center mt-3">
+                                <div class="col-md-6">
+                                    <div id="info"></div>
+                                </div>
+                                <div class="col-md-6">
+                                    <ul class="pagination gap-1 d-flex justify-content-end" id="pagination"></ul>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+</body>
+
+
+<script>
+    document.getElementById("toggleFormBtn").addEventListener("click", function () {
+        var form = document.getElementById("targetFormCard");
+
+        if (form.style.display === "none") {
+            form.style.display = "block";
+            this.innerText = "Close Form";
+        } else {
+            form.style.display = "none";
+            this.innerText = "+ Add Target";
+        }
+    });
+</script>
+
+<script>
+    let rowsPerPage = 10;
+    let currentPage = 1;
+
+    const table = document.querySelector(".data-table tbody");
+    const rows = Array.from(table.querySelectorAll("tr"));
+
+    const searchInput = document.getElementById("search");
+    const entriesSelect = document.getElementById("entries");
+    const pagination = document.getElementById("pagination");
+    const info = document.getElementById("info");
+
+    let filteredRows = [...rows];
+
+    // ===== RENDER TABLE =====
+    function renderTable() {
+        table.innerHTML = "";
+
+        let start = (currentPage - 1) * rowsPerPage;
+        let end = rowsPerPage === "all" ? filteredRows.length : start + rowsPerPage;
+
+        let pageRows = rowsPerPage === "all"
+            ? filteredRows
+            : filteredRows.slice(start, end);
+
+        pageRows.forEach(row => table.appendChild(row));
+
+        updateInfo(start, end);
+        renderPagination();
+    }
+
+    // ===== INFO =====
+    function updateInfo(start, end) {
+        if (filteredRows.length === 0) {
+            info.innerHTML = "No entries found";
+            return;
+        }
+
+        info.innerHTML = `Showing ${start + 1} to ${Math.min(end, filteredRows.length)} of ${filteredRows.length} entries`;
+    }
+
+    // ===== PAGINATION =====
+    function renderPagination() {
+        pagination.innerHTML = "";
+
+        if (rowsPerPage === "all") return;
+
+        let totalPages = Math.ceil(filteredRows.length / rowsPerPage);
+
+        // Previous
+        pagination.innerHTML += `
+            <li class="page-item ${currentPage === 1 ? "disabled" : ""}">
+                <a class="page-link" href="#" onclick="changePage(${currentPage - 1})">Prev</a>
+            </li>`;
+
+        // Pages
+        for (let i = 1; i <= totalPages; i++) {
+            pagination.innerHTML += `
+                <li class="page-item ${i === currentPage ? "active" : ""}">
+                    <a class="page-link" href="#" onclick="changePage(${i})">${i}</a>
+                </li>`;
+        }
+
+        // Next
+        pagination.innerHTML += `
+            <li class="page-item ${currentPage === totalPages ? "disabled" : ""}">
+                <a class="page-link" href="#" onclick="changePage(${currentPage + 1})">Next</a>
+            </li>`;
+    }
+
+    // ===== CHANGE PAGE =====
+    function changePage(page) {
+        let totalPages = Math.ceil(filteredRows.length / rowsPerPage);
+        if (page < 1 || page > totalPages) return;
+
+        currentPage = page;
+        renderTable();
+    }
+
+    // ===== SEARCH =====
+    searchInput.addEventListener("keyup", function () {
+        let value = this.value.toLowerCase();
+
+        filteredRows = rows.filter(row =>
+            row.innerText.toLowerCase().includes(value)
+        );
+
+        currentPage = 1;
+        renderTable();
+    });
+
+    // ===== ENTRIES =====
+    entriesSelect.addEventListener("change", function () {
+        rowsPerPage = this.value === "all" ? "all" : parseInt(this.value);
+
+        currentPage = 1;
+        renderTable();
+    });
+
+    // ===== INIT =====
+    renderTable();
+</script>

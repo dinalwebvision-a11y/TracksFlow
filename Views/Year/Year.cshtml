@@ -47,8 +47,13 @@
             <div class="container-fluid px-3 px-md-4 pb-4 admin-content">
                 <div class="row">
                     <div class="col-xl-6">
+                        <button class="btn btn-success mb-3" onclick="showAddForm()">
+                            Add Year
+                        </button>
 
-                        <div class="card bg-dark text-white border border-secondary border-opacity-25 mb-5">
+                        <div id="yearFormCard"
+                             class="card bg-dark text-white border border-secondary border-opacity-25 mb-5"
+                             style="display:none;">
                             <h6 class="p-3 border-bottom border-secondary">Add / Edit Year</h6>
 
                             <form asp-action="Save" method="post" class="p-3">
@@ -57,8 +62,16 @@
 
                                 <div class="row">
 
+                                    <style>
+                                        .required {
+                                            color: red;
+                                            margin-left: 2px;
+                                        }
+                                    </style>
+
+                                    <small class="text-danger">* indicates required fields</small>
                                     <div class="col-md-6 mb-3">
-                                        <label class="small">Year</label>
+                                        <label class="small">Year <span class="required">*</span></label>
                                         <input type="number" id="YearNo" name="YearNo"
                                                class="form-control bg-transparent text-white border-secondary"
                                                placeholder="Enter Year" required />
@@ -122,10 +135,10 @@
                                                         Edit
                                                     </button>
 
-                                                    <button class="btn btn-danger btn-sm"
+                                                   @*  <button class="btn btn-danger btn-sm"
                                                             onclick="confirmDelete(@item.YearID)">
                                                         Delete
-                                                    </button>
+                                                    </button> *@
                                                 </td>
                                             </tr>
                                         }
@@ -165,12 +178,23 @@
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
 <script>
-    function edit(id) {
+        function edit(id) {
+        document.getElementById("yearFormCard").style.display = "block";
+
         $.get('/Year/Edit/' + id, function (data) {
             $('#YearID').val(data.yearID || data.YearID);
             $('#YearNo').val(data.yearNo || data.YearNo);
         });
     }
+
+        function showAddForm() {
+        document.getElementById("yearFormCard").style.display = "block";
+
+        // Reset fields
+        $('#YearID').val('');
+        $('#YearNo').val('');
+    }
+
 
     function confirmDelete(id) {
         $('#deleteId').val(id);

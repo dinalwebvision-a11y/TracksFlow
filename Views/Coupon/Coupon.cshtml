@@ -46,8 +46,13 @@
             <div class="container-fluid px-3 px-md-4 pb-4 admin-content">
                 <div class="row">
                     <div class="col-xl-8">
+                        <button class="btn btn-success mb-3" onclick="showAddForm()">
+                            Add Coupon
+                        </button>
 
-                        <div class="card bg-dark text-white border border-secondary mb-4">
+                        <div id="couponFormCard"
+                             class="card bg-dark text-white border border-secondary mb-4"
+                             style="display:none;">
                             <h6 class="p-3 border-bottom border-secondary">Add / Edit Coupon</h6>
 
                             <form asp-action="Save" method="post" class="p-3">
@@ -56,15 +61,23 @@
 
                                 <div class="row">
 
+                                    <style>
+                                        .required {
+                                            color: red;
+                                            margin-left: 2px;
+                                        }
+                                    </style>
+
+                                    <small class="text-danger">* indicates required fields</small>
                                     <div class="col-md-4 mb-3">
-                                        <label class="small">Coupon Name</label>
+                                        <label class="small">Coupon Name <span class="required">*</span></label>
                                         <input type="text" id="CouponName" name="CouponName"
                                                class="form-control bg-transparent text-white border-secondary"
                                                required />
                                     </div>
 
                                     <div class="col-md-2 mb-3">
-                                        <label class="small">Discount</label>
+                                        <label class="small">Discount <span class="required">*</span></label>
                                         <input type="number" id="Discount" name="Discount"
                                                class="form-control bg-transparent text-white border-secondary"
                                                required />
@@ -72,7 +85,7 @@
 
 
                                     <div class="col-md-3 mb-3">
-                                        <label class="small">Expire Date</label>
+                                        <label class="small">Expire Date <span class="required">*</span></label>
                                         <input type="date" id="ExpiredDate" name="ExpiredDate"
                                                class="form-control bg-transparent text-white border-secondary"
                                                required />
@@ -182,15 +195,29 @@
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
 <script>
-    function edit(id) {
+        function edit(id) {
+        // Show form
+        document.getElementById("couponFormCard").style.display = "block";
+
         $.get('/Coupon/Edit/' + id, function (data) {
 
             $('#CouponID').val(data.couponID || data.CouponID);
             $('#CouponName').val(data.couponName || data.CouponName);
             $('#Discount').val(data.discount || data.Discount);
-            $('#CreateDate').val(data.createDate.split('T')[0]);
             $('#ExpiredDate').val(data.expiredDate.split('T')[0]);
         });
+    }
+
+
+        function showAddForm() {
+        // Show form
+        document.getElementById("couponFormCard").style.display = "block";
+
+        // Reset fields
+        $('#CouponID').val('');
+        $('#CouponName').val('');
+        $('#Discount').val('');
+        $('#ExpiredDate').val('');
     }
 
 

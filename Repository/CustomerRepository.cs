@@ -1,4 +1,5 @@
-﻿using Microsoft.Data.SqlClient;
+﻿using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.Data.SqlClient;
 using System.Data;
 using WEBIXAProduct.Models;
 using WEBIXAProduct.Repository.IRepository;
@@ -20,10 +21,10 @@ namespace WEBIXAProduct.Repository
             {
                 string query = @"INSERT INTO TblCustomer
             (CustomerName, MobileNumber, EmailID, CompanyName, OfficeAddress, GSTNumber,
-             DOB, HomeAddress, UserPassword, RegisterDate, IPAddress)
+             DOB, HomeAddress, UserPassword, RegisterDate, IPAddress,StateID)
             VALUES
             (@CustomerName, @MobileNumber, @EmailID, @CompanyName, @OfficeAddress, @GSTNumber,
-             @DOB, @HomeAddress, @UserPassword, GETDATE(), @IPAddress)";
+             @DOB, @HomeAddress, @UserPassword, GETDATE(), @IPAddress,@StateID)";
 
                 SqlCommand cmd = new SqlCommand(query, con);
 
@@ -38,12 +39,39 @@ namespace WEBIXAProduct.Repository
                 cmd.Parameters.AddWithValue("@UserPassword", model.UserPassword);
                 cmd.Parameters.AddWithValue("@RegisterDate", model.RegisterDate);
                 cmd.Parameters.AddWithValue("@IPAddress", model.IPAddress ?? "");
+                cmd.Parameters.AddWithValue("@StateID", (object)model.StateID ?? DBNull.Value);
+
 
                 con.Open();
                 int result = cmd.ExecuteNonQuery();
 
                 return result > 0;
             }
+        }
+
+        public List<SelectListItem> GetStates()
+        {
+            List<SelectListItem> list = new List<SelectListItem>();
+
+            using (SqlConnection con = new SqlConnection(_con))
+            {
+                string query = "SELECT StateID, StateName FROM tblState ORDER BY StateName";
+                SqlCommand cmd = new SqlCommand(query, con);
+
+                con.Open();
+                SqlDataReader dr = cmd.ExecuteReader();
+
+                while (dr.Read())
+                {
+                    list.Add(new SelectListItem
+                    {
+                        Value = dr["StateID"].ToString(),
+                        Text = dr["StateName"].ToString()
+                    });
+                }
+            }
+
+            return list;
         }
 
         public Customer Login(string mobile, string password)

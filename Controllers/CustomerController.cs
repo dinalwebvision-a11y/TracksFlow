@@ -16,6 +16,8 @@ namespace WEBIXAProduct.Controllers
         [HttpGet]
         public IActionResult Register()
         {
+            ViewBag.StateList = _repo.GetStates();
+
             return View();
         }
 
@@ -26,6 +28,11 @@ namespace WEBIXAProduct.Controllers
             {
                 TempData["Error"] = "Mobile number already exists!";
                 return RedirectToAction("Index");
+            }
+            if (model.MobileNumber == null || model.MobileNumber.Length != 10)
+            {
+                ModelState.AddModelError("MobileNumber", "Mobile number must be 10 digits");
+                return View(model);
             }
 
             model.RegisterDate = DateTime.Now;

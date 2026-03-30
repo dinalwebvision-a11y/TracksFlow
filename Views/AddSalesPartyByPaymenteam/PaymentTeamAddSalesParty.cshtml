@@ -1,0 +1,139 @@
+﻿@model List<SalesParty>
+@Html.Partial("_PaymentTeamHeader")
+
+<body>
+
+    <main>
+        <div class="main">
+
+            <!-- HEADER -->
+            <div class="top-content">
+                <div class="top-header px-4 py-4">
+                    <h4 class="text-capitalize">Sales Party</h4>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb pt-3">
+                            <li class="breadcrumb-item">
+                                <a href="#" class="nav-link text-capitalize">Sales Party</a>
+                            </li>
+                            <li class="breadcrumb-item active text-white text-capitalize">
+                                Add
+                            </li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+
+            <!-- SUCCESS MESSAGE -->
+            @if (TempData["Success"] != null)
+            {
+                <div id="successMessage"
+                     class="alert alert-success text-center"
+                     style="position:fixed; top:20px; right:20px; z-index:9999; min-width:250px;">
+                    @TempData["Success"]
+                </div>
+            }
+
+            <script>
+                setTimeout(function () {
+                    var msg = document.getElementById("successMessage");
+                    if (msg) {
+                        msg.style.transition = "opacity 0.5s";
+                        msg.style.opacity = "0";
+                        setTimeout(() => msg.remove(), 500);
+                    }
+                }, 5000);
+            </script>
+
+            <!-- FORM -->
+            <div class="container-fluid px-3 px-md-4 pb-4 admin-content">
+                <div class="row">
+
+                    <div class="col-xl-6">
+                        @*                         <button type="button" class="btn btn-success mb-3" onclick="openAddForm()">
+                            + Add Sales Party
+                        </button>
+ *@
+                        <div id="formCard" class="card bg-dark text-white border border-secondary border-opacity-25 mb-5">
+                            <h6 class="p-3 border-bottom border-secondary">Add / Edit Sales Party</h6>
+
+                            <form asp-action="Save" method="post" class="p-3">
+
+                                <input type="hidden" id="PartyID" name="PartyID" />
+
+                                <div class="row">
+                                    <style>
+                                        .required {
+                                            color: red;
+                                            margin-left: 2px;
+                                        }
+                                    </style>
+
+                                    <small class="text-danger">* indicates required fields</small>
+
+                                    <div class="col-md-6 mb-3">
+                                        <label class="small">
+                                            Party Name <span style="color:red;">*</span>
+                                        </label>
+                                        <input type="text" id="PartyName" name="PartyName"
+                                               class="form-control bg-transparent text-white border-secondary"
+                                               required />
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="small">Mobile <span style="color:red;">*</span></label>
+                                        <input type="text" id="MobileNumber" name="MobileNumber"
+                                               minlength="10" maxlength="10"
+                                               pattern="[0-9]{10}"
+                                               inputmode="numeric"
+                                               class="form-control bg-transparent text-white border-secondary"
+                                               required />
+                                    </div>
+
+
+                                    <div class="col-md-6 mb-3">
+                                        <label class="small">Email <span style="color:red;">*</span></label>
+                                        <input type="email" id="EmailID" name="EmailID"
+                                               class="form-control bg-transparent text-white border-secondary" required />
+                                    </div>
+
+                                    <div class="col-md-6 mb-3">
+                                        <label class="small">Company <span style="color:red;">*</span></label>
+                                        <input type="text" id="CompanyName" name="CompanyName"
+                                               class="form-control bg-transparent text-white border-secondary" required />
+                                    </div>
+
+                                    <div class="col-md-6 mb-3">
+                                        <label class="small">GST Number <span style="color:red;">*</span></label>
+                                        <input type="text" id="GSTNumber" name="GSTNumber"
+                                               class="form-control bg-transparent text-white border-secondary" required />
+                                    </div>
+
+                                    <div class="col-md-6 mb-3">
+                                        <label class="small">DOB <span style="color:red;">*</span></label>
+                                        <input type="date" id="DOB" name="DOB"
+                                               class="form-control bg-transparent text-white border-secondary" required />
+                                    </div>
+
+                                    <div class="col-md-12 mb-3">
+                                        <label class="small">Office Address <span style="color:red;">*</span></label>
+                                        <textarea id="OfficeAddress" name="OfficeAddress"
+                                                  class="form-control bg-transparent text-white border-secondary" required></textarea>
+                                    </div>
+
+                                </div>
+
+                                <button type="submit" class="btn btn-primary mt-2">Save</button>
+
+                            </form>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </main>
+
+</body>
+
+
