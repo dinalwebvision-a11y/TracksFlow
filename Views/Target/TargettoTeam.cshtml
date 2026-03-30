@@ -48,18 +48,33 @@
             <div class="container-fluid px-3 px-md-4 pb-4 admin-content">
                 <div class="row">
                     <div class="col-xl-6">
+                        <button id="toggleFormBtn" class="btn btn-success mb-3">
+                            + Add Target
+                        </button>
 
-                        <div class="card bg-dark text-white border border-secondary border-opacity-25 mb-5">
+                        <div id="targetFormCard"
+                             class="card bg-dark text-white border border-secondary border-opacity-25 mb-5"
+                             style="display:none;">
                             <h6 class="p-3 border-bottom border-secondary">Add Target</h6>
 
                             <form asp-action="Save" method="post" class="p-3">
 
                                 <div class="row">
 
+
+                                    <style>
+                                        .required {
+                                            color: red;
+                                            margin-left: 2px;
+                                        }
+                                    </style>
+
+                                    <small class="text-danger">* indicates required fields</small>
+
                                     <div class="col-md-6 mb-3">
-                                        <label class="small">Team</label>
+                                        <label class="small">Team <span class="required">*</span></label>
                                         <select id="TeamID" name="TeamID"
-                                                class="form-control text-white bg-dark bg-transparent border-secondary border-opacity-25 shadow-none outline-none small">
+                                                class="form-control text-white bg-dark bg-transparent border-secondary border-opacity-25 shadow-none outline-none small" required>
                                             <option value="">Select Team</option>
 
                                             @foreach (var item in ViewBag.TeamList)
@@ -70,9 +85,9 @@
                                     </div>
 
                                     <div class="col-md-6 mb-3">
-                                        <label class="small">Month</label>
+                                        <label class="small">Month <span class="required">*</span></label>
                                         <select id="MonthID" name="MonthID"
-                                                class="form-control text-white bg-dark bg-transparent border-secondary border-opacity-25 shadow-none outline-none small">
+                                                class="form-control text-white bg-dark bg-transparent border-secondary border-opacity-25 shadow-none outline-none small" required>
                                             <option value="">Select Month</option>
 
                                             @foreach (var item in ViewBag.MonthList)
@@ -83,9 +98,9 @@
                                     </div>
 
                                     <div class="col-md-6 mb-3">
-                                        <label class="small">Year</label>
+                                        <label class="small">Year <span class="required">*</span></label>
                                         <select id="YearID" name="YearID"
-                                                class="form-control text-white bg-dark bg-transparent border-secondary border-opacity-25 shadow-none outline-none small">
+                                                class="form-control text-white bg-dark bg-transparent border-secondary border-opacity-25 shadow-none outline-none small" required>
                                             <option value="">Select Year</option>
 
                                             @foreach (var item in ViewBag.YearList)
@@ -96,7 +111,7 @@
                                     </div>
 
                                     <div class="col-md-6 mb-3">
-                                        <label class="small">Target Amount</label>
+                                        <label class="small">Target Amount <span class="required">*</span></label>
                                         <input type="number" id="TargetAmount" name="TargetAmount"
                                                class="form-control bg-transparent text-white border-secondary"
                                                required />
@@ -191,3 +206,44 @@
     </main>
 
 </body>
+
+
+<script>
+    document.getElementById("toggleFormBtn").addEventListener("click", function () {
+        var form = document.getElementById("targetFormCard");
+
+        if (form.style.display === "none") {
+            form.style.display = "block";
+            this.innerText = "Close Form";
+        } else {
+            form.style.display = "none";
+            this.innerText = "+ Add Target";
+        }
+    });
+</script>
+<script>
+        window.onload = function () {
+
+            var currentMonthName = new Date().toLocaleString('default', { month: 'long' });
+            var currentYear = new Date().getFullYear().toString();
+
+            // Month select by TEXT
+            var monthDropdown = document.getElementById("MonthID");
+            for (var i = 0; i < monthDropdown.options.length; i++) {
+                if (monthDropdown.options[i].text.trim() === currentMonthName) {
+                    monthDropdown.selectedIndex = i;
+                    break;
+                }
+            }
+
+            // Year select by TEXT
+            var yearDropdown = document.getElementById("YearID");
+            for (var i = 0; i < yearDropdown.options.length; i++) {
+                if (yearDropdown.options[i].text.trim() === currentYear) {
+                    yearDropdown.selectedIndex = i;
+                    break;
+                }
+            }
+        };
+
+</script>

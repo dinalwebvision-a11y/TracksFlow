@@ -19,8 +19,8 @@ namespace WEBIXAProduct.Controllers
                 AccountVM vm = new AccountVM
                 {
                     Account = new AccountModel(),
-                    AccountList = _repo.GetAll(),
-                    TypeList = _repo.GetTypes()
+                    AccountList = _repo.GetIncomeAll(),
+                    TypeList = _repo.GetIncomeTypes()
                 };
 
                 return View(vm);
@@ -49,8 +49,8 @@ namespace WEBIXAProduct.Controllers
             AccountVM vm = new AccountVM
             {
                 Account = new AccountModel(),
-                AccountList = _repo.GetAll(),
-                TypeList = _repo.GetTypes()
+                AccountList = _repo.GetExpenseAll(),
+                TypeList = _repo.GetExpenseTypes()
             };
 
             return View(vm);
@@ -72,8 +72,56 @@ namespace WEBIXAProduct.Controllers
             _repo.Insert(vm.Account);
 
             TempData["Success"] = "Data added successfully!";
-            return RedirectToAction("IncomeEntry");
+            return RedirectToAction("ExpenseEntry");
         }
+        public IActionResult Delete(int id)
+        {
+            int? customerId = HttpContext.Session.GetInt32("CustomerID");
+
+            if (customerId == null)
+            {
+                TempData["Error"] = "Session expired. Please login again.";
+                return RedirectToAction("Login", "Account");
+            }
+
+            bool isDeleted = _repo.IncomeDelete(id, customerId.Value);
+
+            if (isDeleted)
+            {
+                TempData["Success"] = "Record deleted successfully!";
+            }
+            else
+            {
+                TempData["Error"] = "Unable to delete record.";
+            }
+
+            return RedirectToAction("IncomeEntry"); // your page name
+        }
+
+        public IActionResult ExpenseDelete(int id)
+        {
+            int? customerId = HttpContext.Session.GetInt32("CustomerID");
+
+            if (customerId == null)
+            {
+                TempData["Error"] = "Session expired. Please login again.";
+                return RedirectToAction("Login", "Account");
+            }
+
+            bool isDeleted = _repo.ExpenseDelete(id, customerId.Value);
+
+            if (isDeleted)
+            {
+                TempData["Success"] = "Record deleted successfully!";
+            }
+            else
+            {
+                TempData["Error"] = "Unable to delete record.";
+            }
+
+            return RedirectToAction("ExpenseEntry"); // your page name
+        }
+
     }
 
 }

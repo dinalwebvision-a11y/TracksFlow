@@ -49,35 +49,53 @@
                 <div class="row">
                     <div class="col-xl-6">
 
-                        <div class="card bg-dark text-white border border-secondary border-opacity-25 mb-5">
-                            <h6 class="p-3 border-bottom border-secondary">Add / Edit Sales Team</h6>
+                        <!-- ADD BUTTON -->
+                        <button type="button" class="btn btn-success mb-3" onclick="openAddForm()">
+                            + Add Sales Team
+                        </button>
+
+                        <!-- FORM (HIDDEN DEFAULT) -->
+                        <div id="formCard" class="card bg-dark text-white border border-secondary border-opacity-25 mb-5" style="display:none;">
+
+                            <h6 class="p-3 border-bottom border-secondary">
+                                Add / Edit Sales Team
+                            </h6>
 
                             <form asp-action="Save" method="post" class="p-3">
 
                                 <input type="hidden" id="TeamID" name="TeamID" />
 
-                                <div class="row">
+                                <style>
+                                    .required {
+                                        color: red;
+                                        margin-left: 2px;
+                                    }
+                                </style>
+
+                                <small class="text-danger">* indicates required fields</small>
+
+                                <div class="row mt-2">
 
                                     <div class="col-md-6 mb-3">
-                                        <label class="small">User Name</label>
+                                        <label class="small">User Name <span class="required">*</span></label>
                                         <input type="text" id="UserName" name="UserName"
                                                class="form-control bg-transparent text-white border-secondary" required />
                                     </div>
 
                                     <div class="col-md-6 mb-3">
-                                        <label class="small">Password</label>
+                                        <label class="small">Password <span class="required">*</span></label>
                                         <input type="text" id="UserPassword" name="UserPassword"
                                                class="form-control bg-transparent text-white border-secondary" required />
                                     </div>
 
                                     <div class="col-md-6 mb-3">
-                                        <label class="small">Team Name</label>
+                                        <label class="small">Team Name <span class="required">*</span></label>
                                         <input type="text" id="TeamName" name="TeamName"
-                                               class="form-control bg-transparent text-white border-secondary" />
+                                               class="form-control bg-transparent text-white border-secondary" required />
                                     </div>
 
                                     <div class="col-md-6 mb-3">
-                                        <label class="small">Mobile</label>
+                                        <label class="small">Mobile <span class="required">*</span></label>
                                         <input type="text"
                                                id="MobileNumber"
                                                name="MobileNumber"
@@ -85,15 +103,13 @@
                                                minlength="10"
                                                pattern="[0-9]{10}"
                                                class="form-control bg-transparent text-white border-secondary"
-                                               placeholder="Enter 10 digit mobile"
                                                required />
                                     </div>
 
-
                                     <div class="col-md-6 mb-3">
-                                        <label class="small">Email</label>
+                                        <label class="small">Email <span class="required">*</span></label>
                                         <input type="email" id="EmailID" name="EmailID"
-                                               class="form-control bg-transparent text-white border-secondary" />
+                                               class="form-control bg-transparent text-white border-secondary" required />
                                     </div>
 
                                     <div class="col-md-6 mb-3">
@@ -109,9 +125,9 @@
                                     </div>
 
                                     <div class="col-md-12 mb-3">
-                                        <label class="small">Address</label>
+                                        <label class="small">Address <span class="required">*</span></label>
                                         <textarea id="HomeAddress" name="HomeAddress"
-                                                  class="form-control bg-transparent text-white border-secondary"></textarea>
+                                                  class="form-control bg-transparent text-white border-secondary" required></textarea>
                                     </div>
 
                                     <div class="col-md-6 mb-3">
@@ -143,7 +159,6 @@
                                         <input type="text" id="IFSCCode" name="IFSCCode"
                                                class="form-control bg-transparent text-white border-secondary" />
                                     </div>
-
 
                                 </div>
 
@@ -285,7 +300,10 @@
 </script>
 
 <script>
-    function edit(id) {
+        function edit(id) {
+
+        document.getElementById("formCard").style.display = "block";
+
         $.get('/SalesTeam/Edit/' + id, function (data) {
 
             $('#TeamID').val(data.teamID || data.TeamID);
@@ -295,21 +313,42 @@
             $('#MobileNumber').val(data.mobileNumber || data.MobileNumber);
             $('#EmailID').val(data.emailID || data.EmailID);
             $('#DOB').val(data.dob ? data.dob.split('T')[0] : '');
-    $('#CommPer').val(
-        data.commPer !== undefined && data.commPer !== null
-            ? data.commPer
-            : data.CommPer
-    );
-                $('#HomeAddress').val(data.homeAddress || data.HomeAddress);
+            $('#CommPer').val(data.commPer ?? data.CommPer);
+            $('#HomeAddress').val(data.homeAddress || data.HomeAddress);
             $('#AdharNumber').val(data.adharNumber || data.AdharNumber);
             $('#PanNumber').val(data.panNumber || data.PanNumber);
             $('#BankName').val(data.bankName || data.BankName);
             $('#AccountNumber').val(data.accountNumber || data.AccountNumber);
             $('#IFSCCode').val(data.ifscCode || data.IFSCCode);
-            $('#CustomerID').val(data.customerID || data.CustomerID);
-            $('#IsTestingID').prop('checked', data.isTestingID || data.IsTestingID);
+
+            document.getElementById("formCard").scrollIntoView({ behavior: "smooth" });
         });
     }
+
+
+        function openAddForm() {
+
+        document.getElementById("formCard").style.display = "block";
+
+        // Reset form
+        $('#TeamID').val('');
+        $('#UserName').val('');
+        $('#UserPassword').val('');
+        $('#TeamName').val('');
+        $('#MobileNumber').val('');
+        $('#EmailID').val('');
+        $('#DOB').val('');
+        $('#CommPer').val('');
+        $('#HomeAddress').val('');
+        $('#AdharNumber').val('');
+        $('#PanNumber').val('');
+        $('#BankName').val('');
+        $('#AccountNumber').val('');
+        $('#IFSCCode').val('');
+
+        document.getElementById("formCard").scrollIntoView({ behavior: "smooth" });
+    }
+
 
     function confirmDelete(id) {
         $('#deleteId').val(id);

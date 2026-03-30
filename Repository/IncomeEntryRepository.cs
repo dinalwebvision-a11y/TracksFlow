@@ -12,14 +12,18 @@ namespace WEBIXAProduct.Repository
         {
             _con = configuration.GetConnectionString("CRMDatabase");
         }
-        public List<TypeModel> GetTypes()
+        public List<TypeModel> GetIncomeTypes()
         {
             List<TypeModel> list = new List<TypeModel>();
 
             using (SqlConnection con = new SqlConnection(_con))
             {
-                string query = "SELECT TypeID, TypeName FROM TblType";
+                string query = @"SELECT TypeID, TypeName 
+                         FROM TblType 
+                         WHERE TypeMode = 'Income'";
+
                 SqlCommand cmd = new SqlCommand(query, con);
+
                 con.Open();
                 SqlDataReader dr = cmd.ExecuteReader();
 
@@ -32,6 +36,35 @@ namespace WEBIXAProduct.Repository
                     });
                 }
             }
+
+            return list;
+        }
+
+        public List<TypeModel> GetExpenseTypes()
+        {
+            List<TypeModel> list = new List<TypeModel>();
+
+            using (SqlConnection con = new SqlConnection(_con))
+            {
+                string query = @"SELECT TypeID, TypeName 
+                         FROM TblType 
+                         WHERE TypeMode = 'Expense'";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+
+                con.Open();
+                SqlDataReader dr = cmd.ExecuteReader();
+
+                while (dr.Read())
+                {
+                    list.Add(new TypeModel
+                    {
+                        TypeID = Convert.ToInt32(dr["TypeID"]),
+                        TypeName = dr["TypeName"].ToString()
+                    });
+                }
+            }
+
             return list;
         }
 
@@ -56,13 +89,19 @@ namespace WEBIXAProduct.Repository
             }
         }
 
-        public List<AccountModel> GetAll()
+        public List<AccountModel> GetIncomeAll()
         {
             List<AccountModel> list = new List<AccountModel>();
 
             using (SqlConnection con = new SqlConnection(_con))
             {
-                string query = "SELECT * FROM TblAccount ORDER BY LogID DESC";
+                string query = @"
+            SELECT A.*
+            FROM TblAccount A
+            INNER JOIN tblType T ON A.TypeID = T.TypeID
+            WHERE T.TypeMode = 'Income'
+            ORDER BY A.LogID DESC";
+
                 SqlCommand cmd = new SqlCommand(query, con);
 
                 con.Open();
@@ -82,6 +121,75 @@ namespace WEBIXAProduct.Repository
                 }
             }
             return list;
+        }
+
+        public List<AccountModel> GetExpenseAll()
+        {
+            List<AccountModel> list = new List<AccountModel>();
+
+            using (SqlConnection con = new SqlConnection(_con))
+            {
+                string query = @"
+            SELECT A.*
+            FROM TblAccount A
+            INNER JOIN tblType T ON A.TypeID = T.TypeID
+            WHERE T.TypeMode = 'Expense'
+            ORDER BY A.LogID DESC";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+
+                con.Open();
+                SqlDataReader dr = cmd.ExecuteReader();
+
+                while (dr.Read())
+                {
+                    list.Add(new AccountModel
+                    {
+                        LogID = Convert.ToInt32(dr["LogID"]),
+                        LogDate = Convert.ToDateTime(dr["LogDate"]),
+                        CustomerID = Convert.ToInt32(dr["CustomerID"]),
+                        TypeID = Convert.ToInt32(dr["TypeID"]),
+                        Amount = Convert.ToDecimal(dr["Amount"]),
+                        Remarks = dr["Remarks"].ToString()
+                    });
+                }
+            }
+            return list;
+        }
+        public bool IncomeDelete(int logId, int customerId)
+        {
+            using (SqlConnection con = new SqlConnection(_con))
+            {
+                string query = @"DELETE FROM TblAccount 
+                         WHERE LogID = @LogID AND CustomerID = @CustomerID";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.AddWithValue("@LogID", logId);
+                cmd.Parameters.AddWithValue("@CustomerID", customerId);
+
+                con.Open();
+                int rows = cmd.ExecuteNonQuery();
+
+                return rows > 0;
+            }
+        }
+
+        public bool ExpenseDelete(int logId, int customerId)
+        {
+            using (SqlConnection con = new SqlConnection(_con))
+            {
+                string query = @"DELETE FROM TblAccount 
+                         WHERE LogID = @LogID AND CustomerID = @CustomerID";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.AddWithValue("@LogID", logId);
+                cmd.Parameters.AddWithValue("@CustomerID", customerId);
+
+                con.Open();
+                int rows = cmd.ExecuteNonQuery();
+
+                return rows > 0;
+            }
         }
 
     }

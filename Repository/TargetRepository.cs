@@ -113,7 +113,7 @@ namespace WEBIXAProduct.Repository
 
             using (SqlConnection con = new SqlConnection(_con))
             {
-                SqlCommand cmd = new SqlCommand("SELECT MonthID, MonName FROM tblMonth", con);
+                SqlCommand cmd = new SqlCommand("SELECT MonthID, MonName, MonthNumber FROM tblMonth WHERE IsDeleted = 0", con);
 
                 con.Open();
                 SqlDataReader dr = cmd.ExecuteReader();
@@ -130,7 +130,6 @@ namespace WEBIXAProduct.Repository
 
             return list;
         }
-
         // ================= YEAR DROPDOWN =================
         public List<SelectListItem> GetYears()
         {
@@ -138,7 +137,7 @@ namespace WEBIXAProduct.Repository
 
             using (SqlConnection con = new SqlConnection(_con))
             {
-                SqlCommand cmd = new SqlCommand("SELECT YearID, YearNo FROM tblYear", con);
+                SqlCommand cmd = new SqlCommand("SELECT YearID, YearNo FROM tblYear WHERE IsDeleted = 0", con);
 
                 con.Open();
                 SqlDataReader dr = cmd.ExecuteReader();
@@ -155,6 +154,7 @@ namespace WEBIXAProduct.Repository
 
             return list;
         }
+    
     }
 
 }

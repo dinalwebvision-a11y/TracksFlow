@@ -25,9 +25,11 @@ namespace WEBIXAProduct.Controllers
         [HttpPost]
         public IActionResult Save(TypeModel model)
         {
+            int? customerId = HttpContext.Session.GetInt32("CustomerID");
+
             if (model.TypeID == 0)
             {
-                _repo.Insert(model);
+                _repo.Insert(model, customerId.Value);
                 TempData["Success"] = "Type added successfully!";
 
             }
@@ -49,10 +51,16 @@ namespace WEBIXAProduct.Controllers
 
         public IActionResult Delete(int id)
         {
-            _repo.Delete(id);
-            TempData["Success"] = "Type deleted successfully!";
+            var result = _repo.Delete(id);
+
+            if (result == "Deleted")
+                TempData["Success"] = "Deleted successfully!";
+            else
+                TempData["Error"] = result;
+
             return RedirectToAction("AccountType");
         }
+
     }
 
 }

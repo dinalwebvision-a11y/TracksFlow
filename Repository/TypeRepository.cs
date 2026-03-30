@@ -58,16 +58,18 @@ namespace WEBIXAProduct.Repository
             return model;
         }
 
-        public void Insert(TypeModel model)
+        public void Insert(TypeModel model, int customerId)
         {
             using (SqlConnection con = new SqlConnection(_con))
             {
-                string query = @"INSERT INTO tblType (TypeName, TypeMode)
-                             VALUES (@TypeName, @TypeMode)";
+                string query = @"INSERT INTO tblType (TypeName, TypeMode,CustomerID)
+                             VALUES (@TypeName, @TypeMode,@CustomerID)";
 
                 SqlCommand cmd = new SqlCommand(query, con);
                 cmd.Parameters.AddWithValue("@TypeName", model.TypeName);
                 cmd.Parameters.AddWithValue("@TypeMode", model.TypeMode);
+                cmd.Parameters.AddWithValue("@CustomerID", customerId);
+
 
                 con.Open();
                 cmd.ExecuteNonQuery();
@@ -92,18 +94,35 @@ namespace WEBIXAProduct.Repository
             }
         }
 
-        public void Delete(int id)
+        public string Delete(int id)
         {
-            using (SqlConnection con = new SqlConnection(_con))
+            try
             {
-                SqlCommand cmd = new SqlCommand("DELETE FROM tblType WHERE TypeID=@TypeID", con);
-                cmd.Parameters.AddWithValue("@TypeID", id);
+                using (SqlConnection con = new SqlConnection(_con))
+                {
+                    SqlCommand cmd = new SqlCommand("DELETE FROM tblType WHERE TypeID=@TypeID", con);
+                    cmd.Parameters.AddWithValue("@TypeID", id);
 
-                con.Open();
-                cmd.ExecuteNonQuery();
+                    con.Open();
+                    cmd.ExecuteNonQuery();
+                }
+
+                return "Deleted";
+            }
+            catch (SqlException ex)
+            {
+                if (ex.Number == 547) // FK constraint error
+                {
+                    return "Already used in Income or Expense. Cannot delete.";
+                }
+                else
+                {
+                    throw;
+                }
             }
         }
-    
+
+
     }
 
 }

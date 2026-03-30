@@ -47,9 +47,13 @@
             <!-- FORM -->
             <div class="container-fluid px-3 px-md-4 pb-4 admin-content">
                 <div class="row">
-                    <div class="col-xl-6">
 
-                        <div class="card bg-dark text-white border border-secondary border-opacity-25 mb-5">
+                    <div class="col-xl-6">
+                        <button type="button" class="btn btn-success mb-3" onclick="openAddForm()">
+                            + Add Sales Party
+                        </button>
+    
+                        <div id="formCard" class="card bg-dark text-white border border-secondary border-opacity-25 mb-5" style="display:none;>
                             <h6 class="p-3 border-bottom border-secondary">Add / Edit Sales Party</h6>
 
                             <form asp-action="Save" method="post" class="p-3">
@@ -57,15 +61,25 @@
                                 <input type="hidden" id="PartyID" name="PartyID" />
 
                                 <div class="row">
+                                    <style>
+                                        .required {
+                                            color: red;
+                                            margin-left: 2px;
+                                        }
+                                    </style>
+
+                                    <small class="text-danger">* indicates required fields</small>
 
                                     <div class="col-md-6 mb-3">
-                                        <label class="small">Party Name</label>
+                                        <label class="small">
+                                            Party Name <span style="color:red;">*</span>
+                                        </label>
                                         <input type="text" id="PartyName" name="PartyName"
                                                class="form-control bg-transparent text-white border-secondary"
                                                required />
                                     </div>
                                     <div class="col-md-6 mb-3">
-                                        <label class="small">Mobile</label>
+                                        <label class="small">Mobile <span style="color:red;">*</span></label>
                                         <input type="text" id="MobileNumber" name="MobileNumber"
                                                minlength="10" maxlength="10"
                                                pattern="[0-9]{10}"
@@ -76,33 +90,33 @@
 
 
                                     <div class="col-md-6 mb-3">
-                                        <label class="small">Email</label>
-                                        <input type="email" id="EmailID" name="EmailID"
-                                               class="form-control bg-transparent text-white border-secondary" />
+                                        <label class="small">Email <span style="color:red;">*</span></label>
+                                        <input type="email" id="EmailID" name="EmailID" 
+                                               class="form-control bg-transparent text-white border-secondary" required />
                                     </div>
 
                                     <div class="col-md-6 mb-3">
-                                        <label class="small">Company</label>
+                                        <label class="small">Company <span style="color:red;">*</span></label>
                                         <input type="text" id="CompanyName" name="CompanyName"
-                                               class="form-control bg-transparent text-white border-secondary" />
+                                               class="form-control bg-transparent text-white border-secondary" required />
                                     </div>
 
                                     <div class="col-md-6 mb-3">
-                                        <label class="small">GST Number</label>
+                                        <label class="small">GST Number <span style="color:red;">*</span></label>
                                         <input type="text" id="GSTNumber" name="GSTNumber"
-                                               class="form-control bg-transparent text-white border-secondary" />
+                                               class="form-control bg-transparent text-white border-secondary" required />
                                     </div>
 
                                     <div class="col-md-6 mb-3">
-                                        <label class="small">DOB</label>
+                                        <label class="small">DOB <span style="color:red;">*</span></label>
                                         <input type="date" id="DOB" name="DOB"
-                                               class="form-control bg-transparent text-white border-secondary" />
+                                               class="form-control bg-transparent text-white border-secondary" required />
                                     </div>
 
                                     <div class="col-md-12 mb-3">
-                                        <label class="small">Office Address</label>
+                                        <label class="small">Office Address <span style="color:red;">*</span></label>
                                         <textarea id="OfficeAddress" name="OfficeAddress"
-                                                  class="form-control bg-transparent text-white border-secondary"></textarea>
+                                                  class="form-control bg-transparent text-white border-secondary" required></textarea>
                                     </div>
 
                                 </div>
@@ -225,7 +239,11 @@
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
 <script>
-    function edit(id) {
+        function edit(id) {
+
+        // Show form
+        document.getElementById("formCard").style.display = "block";
+
         $.get('/SalesParty/Edit/' + id, function (data) {
 
             $('#PartyID').val(data.partyID || data.PartyID);
@@ -238,6 +256,23 @@
             $('#OfficeAddress').val(data.officeAddress || data.OfficeAddress);
         });
     }
+
+        function openAddForm() {
+
+        // Show form
+        document.getElementById("formCard").style.display = "block";
+
+        // Reset form
+        $('#PartyID').val('');
+        $('#PartyName').val('');
+        $('#MobileNumber').val('');
+        $('#EmailID').val('');
+        $('#CompanyName').val('');
+        $('#GSTNumber').val('');
+        $('#DOB').val('');
+        $('#OfficeAddress').val('');
+    }
+
 
     function confirmDelete(id) {
         document.getElementById("deleteId").value = id;
