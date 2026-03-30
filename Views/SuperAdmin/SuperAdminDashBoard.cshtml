@@ -1,0 +1,1139 @@
+﻿@Html.Partial("_SuperAdminHeader")
+
+<body>
+    <!-- admin  -->
+  
+    <main>
+        <!-- Main -->
+        <div class="main">
+            <!-- Topbar -->
+        
+        <div class="top-content">
+            <div class="top-header px-4 py-4">
+                <h4 class="text-capitalize">Hi, Welcome back!</h4>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb pt-3">
+                        <li class="breadcrumb-item">
+                            <a href="#" class="nav-link text-capitalize">Dashboard</a>
+                        </li>
+                        <li class="breadcrumb-item active text-white text-capitalize" aria-current="page">
+                            Hi,
+                            Welcome back!
+                        </li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+        <div class="container-fluid px-3 px-md-4 pb-4 admin-content">
+            <!-- Cards -->
+            <div class="row g-3">
+                <div class="col-md-6 col-xl-3 d-flex">
+                    <div class="bg-dark w-100 h-100 p-3 text-white d-flex gap-3 align-items-center rounded-3 border border-secondary border-opacity-25 rounded-1">
+                        <div class="icon-box bg-danger white-text shadow text-center rounded-1 fs-2">
+                            <i class="bi bi-receipt fs-3"></i>
+                        </div>
+                        <div class="flex-grow-1">
+                            <h6 class="mb-1 small">Invoices</h6>
+
+                            <div class="d-flex justify-content-between text-sm text-light">
+                                <span>Processing</span>
+                                <span class="text-white fw-semibold">5</span>
+                            </div>
+
+                            <div class="d-flex justify-content-between text-sm text-light">
+                                <span>Paid</span>
+                                <span class="text-white fw-semibold">56</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-xl-3 d-flex">
+                    <div class="bg-dark w-100 h-100 p-3 text-white d-flex gap-3 align-items-center rounded-3 border border-secondary border-opacity-25 rounded-1">
+                        <div class="icon-box bg-info white-text shadow text-center rounded-1 fs-2">
+                            <i class="bi bi-receipt fs-3"></i>
+                        </div>
+                        <div class="flex-grow-1">
+                            <h6 class="mb-1 small">Tasks</h6>
+
+                            <div class="d-flex justify-content-between text-sm text-light">
+                                <span>Processing</span>
+                                <span class="text-white fw-semibold">42</span>
+                            </div>
+
+                            <div class="d-flex justify-content-between text-sm text-light">
+                                <span>Completed</span>
+                                <span class="text-white fw-semibold">23</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-xl-3 d-flex">
+                    <div class="bg-dark w-100 h-100 p-3 text-white d-flex gap-3 align-items-center rounded-3 border border-secondary border-opacity-25 rounded-1">
+                        <div class="icon-box bg-success white-text shadow text-center rounded-1 fs-2">
+                            <i class="bi bi-receipt fs-3"></i>
+                        </div>
+                        <div class="flex-grow-1">
+                            <h6 class="mb-1 small">Estimates</h6>
+
+                            <div class="d-flex justify-content-between text-sm text-light">
+                                <span>Processing</span>
+                                <span class="text-white fw-semibold">2</span>
+                            </div>
+
+                            <div class="d-flex justify-content-between text-sm text-light">
+                                <span>Accepted</span>
+                                <span class="text-white fw-semibold">16</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-xl-3 d-flex">
+                    <div class="bg-dark w-100 h-100 p-3 text-white d-flex gap-3 align-items-center rounded-3 border border-secondary border-opacity-25 rounded-1">
+                        <div class="icon-box bg-warning white-text shadow text-center rounded-1 fs-2">
+                            <i class="bi bi-receipt fs-3"></i>
+                        </div>
+                        <div class="flex-grow-1">
+                            <h6 class="mb-1 small">Revenue</h6>
+
+                            <div class="d-flex justify-content-between text-sm text-light">
+                                <span>Earnings</span>
+                                <span class="text-white fw-semibold">$15,425</span>
+                            </div>
+
+                            <div class="d-flex justify-content-between text-sm text-light">
+                                <span>Expense</span>
+                                <span class="text-white fw-semibold">$8,147</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Chart + Table -->
+            <div class="row g-3 my-3">
+                <!-- Chart -->
+                <div class="col-xl-8 d-flex">
+                    <div class="card p-4 w-100 h-100 shadow-sm bg-dark text-white border border-secondary border-opacity-25">
+                        <div class="pb-4">
+                            <h6 class="card-title fw-bold mb-1 text-uppercase small">Project Budget</h6>
+                            <p class="text-light text-sm pt-1">
+                                The Project Budget is a tool used by project managers to estimate the total cost of
+                                a project.
+                                <a href="#">Learn more</a>
+                            </p>
+                        </div>
+                        <canvas id="chart"></canvas>
+                    </div>
+                </div>
+                <!-- Table -->
+                <div class="col-xl-4 d-flex">
+                    <div class="card p-3 p-md-4 w-100 h-100 shadow-sm bg-dark text-white border border-secondary border-opacity-25">
+                        <h6 class="card-title fw-bold mb-1 text-uppercase small">Project & Task</h6>
+                        <p class="text-light text-sm pt-1">
+                            In project, a task is an activity that needs to be accomplished within a defined period
+                            of time or by a deadline.
+                            <a href="#">Learn more</a>
+                        </p>
+                        <div class="table-responsive task-table">
+                            <table class="table table-dark my-4 table-hover table-bordered border-secondary border-opacity-25 mb-0 small-nowrap text-lg-nowrap text-xl-nowrap">
+                                <tr>
+                                    <td class="fw-bold">Project & Task</td>
+                                    <td class="fw-bold">Status</td>
+                                </tr>
+                                <tr>
+                                    <td class="d-flex align-items-center gap-2">
+                                        <h6 class="d-inline-block bg-primary bg-opacity-25 p-2 rounded-circle text-primary">
+                                            U
+                                        </h6>
+                                        UI Design
+                                    </td>
+                                    <td>
+                                        <span class="badge text-sm py-0 bg-success">Completed</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="d-flex align-items-center gap-2">
+                                        <h6 class="d-inline-block bg-info bg-opacity-25 p-2 rounded-circle text-info">
+                                            R
+                                        </h6>
+                                        Landing Page
+                                    </td>
+                                    <td>
+                                        <span class="badge text-sm py-0 bg-warning text-black">Pending</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="d-flex align-items-center gap-2">
+                                        <h6 class="d-inline-block bg-danger bg-opacity-25 p-2 rounded-circle text-danger">
+                                            W
+                                        </h6>
+                                        Website & Blog
+                                    </td>
+                                    <td>
+                                        <span class="badge text-sm py-0 bg-danger">Cancelled</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="d-flex align-items-center gap-2">
+                                        <h6 class="d-inline-block bg-warning bg-opacity-25 p-2 rounded-circle text-warning">
+                                            L
+                                        </h6>
+                                        Logo Design
+                                    </td>
+                                    <td>
+                                        <span class="badge text-sm py-0 bg-success">Completed</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="d-flex align-items-center gap-2">
+                                        <h6 class="d-inline-block bg-success bg-opacity-25 p-2 rounded-circle text-success">
+                                            P
+                                        </h6>
+                                        Product Dev
+                                    </td>
+                                    <td>
+                                        <span class="badge text-sm py-0 bg-info text-black">On-going</span>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row g-3 my-3">
+                <!-- letest task  -->
+                <div class="col-md-6 col-xl-4 d-flex">
+                    <div class="card bg-dark text-white border-0 shadow w-100 h-100">
+                        <!-- Header -->
+                        <div class="p-4">
+                            <h6 class="card-title fw-bold mb-2 card-title fw-bold mb-1 text-uppercase small">
+                                Latest
+                                Task
+                            </h6>
+
+                            <!-- Tabs -->
+                            <ul class="nav nav-tabs border-0 mb-4 pb-3 gap-4 border-bottom border-secondary border-opacity-25">
+                                <li class="nav-item">
+                                    <a class="nav-link border-0 text-white bg-transparent p-0 active" id="today-tab"
+                                       data-bs-toggle="tab" data-bs-target="#today-tab-pane" type="button"
+                                       role="tab" aria-controls="today-tab-pane" aria-selected="true">
+                                        <span class="small">Today</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link border-0 text-white bg-transparent p-0" id="week-tab"
+                                       data-bs-toggle="tab" data-bs-target="#week-tab-pane" type="button"
+                                       role="tab" aria-controls="week-tab-pane" aria-selected="false">
+                                        <span class="small">Week</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link border-0 text-white bg-transparent p-0" id="month-tab"
+                                       data-bs-toggle="tab" data-bs-target="#month-tab-pane" type="button"
+                                       role="tab" aria-controls="month-tab-pane" aria-selected="false">
+                                        <span class="small">Month</span>
+                                    </a>
+                                </li>
+                            </ul>
+
+                            <!-- Task Item -->
+                            <div class="tab-content">
+                                <div class="tab-pane fade show active" id="today-tab-pane" role="tabpanel"
+                                     aria-labelledby="today-tab" tabindex="0">
+                                    <!-- Task Item -->
+
+                                    <div class="d-flex align-items-start justify-content-between mb-3 task-item">
+                                        <div class="d-flex">
+                                            <div class="bg-primary task-line me-3">
+                                            </div>
+                                            <div>
+                                                <h6 class="fw-semibold text-decoration-line-through small">
+                                                    XML
+                                                    Import &
+                                                    Export
+                                                </h6>
+                                                <p class="text-sm text-light">12:00 PM</p>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex gap-3 align-items-center">
+                                            <div class="d-flex gap-3 mt-2 letest-task-edit">
+                                                <a href="#"><i class="bi bi-pencil text-primary"></i></a>
+                                                <a href="#"><i class="bi bi-trash text-primary"></i></a>
+                                            </div>
+                                            <input class="form-check-input" type="checkbox">
+                                        </div>
+                                    </div>
+
+                                    <!-- Task Item -->
+                                    <div class="d-flex align-items-start justify-content-between mb-3 task-item">
+                                        <div class="d-flex">
+                                            <div class="bg-danger task-line me-3">
+                                            </div>
+                                            <div>
+                                                <h6 class="fw-semibold small">Database Optimization</h6>
+                                                <p class="text-sm text-light">02:13 PM</p>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex gap-3 align-items-center">
+                                            <div class="d-flex gap-3 mt-2 letest-task-edit">
+                                                <a href="#"><i class="bi bi-pencil text-primary"></i></a>
+                                                <a href="#"><i class="bi bi-trash text-primary"></i></a>
+                                            </div>
+                                            <input class="form-check-input" type="checkbox">
+                                        </div>
+                                    </div>
+
+                                    <!-- Task Item -->
+                                    <div class="d-flex align-items-start justify-content-between mb-3 task-item">
+                                        <div class="d-flex">
+                                            <div class="bg-success task-line me-3">
+                                            </div>
+                                            <div>
+                                                <h6 class="fw-semibold small">Create Wireframes</h6>
+                                                <p class="text-sm text-light">06:20 PM</p>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex gap-3 align-items-center">
+                                            <div class="d-flex gap-3 mt-2 letest-task-edit">
+                                                <a href="#"><i class="bi bi-pencil text-primary"></i></a>
+                                                <a href="#"><i class="bi bi-trash text-primary"></i></a>
+                                            </div>
+                                            <input class="form-check-input" type="checkbox">
+                                        </div>
+                                    </div>
+
+                                    <!-- Task Item -->
+                                    <div class="d-flex align-items-start justify-content-between mb-3 task-item">
+                                        <div class="d-flex">
+                                            <div class="bg-warning task-line me-3">
+                                            </div>
+                                            <div>
+                                                <h6 class="fw-semibold small">Develop MVP</h6>
+                                                <p class="text-sm text-light">10:00 PM</p>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex gap-3 align-items-center">
+                                            <div class="d-flex gap-3 mt-2 letest-task-edit">
+                                                <a href="#"><i class="bi bi-pencil text-primary"></i></a>
+                                                <a href="#"><i class="bi bi-trash text-primary"></i></a>
+                                            </div>
+                                            <input class="form-check-input" type="checkbox">
+                                        </div>
+                                    </div>
+
+                                    <!-- Task Item -->
+                                    <div class="d-flex align-items-start justify-content-between mb-3 task-item">
+                                        <div class="d-flex">
+                                            <div class="bg-info task-line me-3"></div>
+                                            <div>
+                                                <h6 class="fw-semibold small">Design Ecommerce</h6>
+                                                <p class="text-sm text-light">10:00 PM</p>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex gap-3 align-items-center">
+                                            <div class="d-flex gap-3 mt-2 letest-task-edit">
+                                                <a href="#"><i class="bi bi-pencil text-primary"></i></a>
+                                                <a href="#"><i class="bi bi-trash text-primary"></i></a>
+                                            </div>
+                                            <input class="form-check-input" type="checkbox">
+                                        </div>
+                                    </div>
+
+                                    <!-- Task Item -->
+                                    <div class="d-flex align-items-start justify-content-between task-item">
+                                        <div class="d-flex">
+                                            <div class="bg-secondary task-line me-3"></div>
+                                            <div>
+                                                <h6 class="fw-semibold small">Fix Validation Issues</h6>
+                                                <p class="text-sm text-light">12:00 AM</p>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex gap-3 align-items-center">
+                                            <div class="d-flex gap-3 mt-2 letest-task-edit">
+                                                <a href="#"><i class="bi bi-pencil text-primary"></i></a>
+                                                <a href="#"><i class="bi bi-trash text-primary"></i></a>
+                                            </div>
+                                            <input class="form-check-input" type="checkbox">
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="tab-pane fade" id="week-tab-pane" role="tabpanel"
+                                     aria-labelledby="today-tab" tabindex="0">
+                                    <!-- Task Item -->
+
+                                    <div class="d-flex align-items-start justify-content-between mb-3 task-item">
+                                        <div class="d-flex">
+                                            <div class="bg-primary task-line me-3">
+                                            </div>
+                                            <div>
+                                                <h6 class="fw-semibold small">
+                                                    Management meeting
+                                                </h6>
+                                                <p class="text-sm text-light">06:30 AM</p>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex gap-3 align-items-center">
+                                            <div class="d-flex gap-3 mt-2 letest-task-edit">
+                                                <a href="#"><i class="bi bi-pencil text-primary"></i></a>
+                                                <a href="#"><i class="bi bi-trash text-primary"></i></a>
+                                            </div>
+                                            <input class="form-check-input" type="checkbox">
+                                        </div>
+                                    </div>
+
+                                    <!-- Task Item -->
+                                    <div class="d-flex align-items-start justify-content-between mb-3 task-item">
+                                        <div class="d-flex">
+                                            <div class="bg-danger task-line me-3">
+                                            </div>
+                                            <div>
+                                                <h6 class="fw-semibold small">Connect API to pages</h6>
+                                                <p class="text-sm text-light">08:00 AM</p>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex gap-3 align-items-center">
+                                            <div class="d-flex gap-3 mt-2 letest-task-edit">
+                                                <a href="#"><i class="bi bi-pencil text-primary"></i></a>
+                                                <a href="#"><i class="bi bi-trash text-primary"></i></a>
+                                            </div>
+                                            <input class="form-check-input" type="checkbox">
+                                        </div>
+                                    </div>
+
+                                    <!-- Task Item -->
+                                    <div class="d-flex align-items-start justify-content-between mb-3 task-item">
+                                        <div class="d-flex">
+                                            <div class="bg-success task-line me-3">
+                                            </div>
+                                            <div>
+                                                <h6 class="fw-semibold small">Icon change in Redesign App</h6>
+                                                <p class="text-sm text-light">11:20 AM</p>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex gap-3 align-items-center">
+                                            <div class="d-flex gap-3 mt-2 letest-task-edit">
+                                                <a href="#"><i class="bi bi-pencil text-primary"></i></a>
+                                                <a href="#"><i class="bi bi-trash text-primary"></i></a>
+                                            </div>
+                                            <input class="form-check-input" type="checkbox">
+                                        </div>
+                                    </div>
+
+                                    <!-- Task Item -->
+                                    <div class="d-flex align-items-start justify-content-between mb-3 task-item">
+                                        <div class="d-flex">
+                                            <div class="bg-warning task-line me-3">
+                                            </div>
+                                            <div>
+                                                <h6 class="fw-semibold small">Test new features in tablets</h6>
+                                                <p class="text-sm text-light">02:00 PM</p>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex gap-3 align-items-center">
+                                            <div class="d-flex gap-3 mt-2 letest-task-edit">
+                                                <a href="#"><i class="bi bi-pencil text-primary"></i></a>
+                                                <a href="#"><i class="bi bi-trash text-primary"></i></a>
+                                            </div>
+                                            <input class="form-check-input" type="checkbox">
+                                        </div>
+                                    </div>
+
+                                    <!-- Task Item -->
+                                    <div class="d-flex align-items-start justify-content-between mb-3 task-item">
+                                        <div class="d-flex">
+                                            <div class="bg-info task-line me-3"></div>
+                                            <div>
+                                                <h6 class="fw-semibold small">Design Logo</h6>
+                                                <p class="text-sm text-light">04:00 PM</p>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex gap-3 align-items-center">
+                                            <div class="d-flex gap-3 mt-2 letest-task-edit">
+                                                <a href="#"><i class="bi bi-pencil text-primary"></i></a>
+                                                <a href="#"><i class="bi bi-trash text-primary"></i></a>
+                                            </div>
+                                            <input class="form-check-input" type="checkbox">
+                                        </div>
+                                    </div>
+
+                                    <!-- Task Item -->
+                                    <div class="d-flex align-items-start justify-content-between task-item">
+                                        <div class="d-flex">
+                                            <div class="bg-secondary task-line me-3"></div>
+                                            <div>
+                                                <h6 class="fw-semibold small">Project Launch</h6>
+                                                <p class="text-sm text-light">06:00 PM</p>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex gap-3 align-items-center">
+                                            <div class="d-flex gap-3 mt-2 letest-task-edit">
+                                                <a href="#"><i class="bi bi-pencil text-primary"></i></a>
+                                                <a href="#"><i class="bi bi-trash text-primary"></i></a>
+                                            </div>
+                                            <input class="form-check-input" type="checkbox">
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="tab-pane fade" id="month-tab-pane" role="tabpanel"
+                                     aria-labelledby="today-tab" tabindex="0">
+                                    <!-- Task Item -->
+
+                                    <div class="d-flex align-items-start justify-content-between mb-3 task-item">
+                                        <div class="d-flex">
+                                            <div class="bg-primary task-line me-3">
+                                            </div>
+                                            <div>
+                                                <h6 class="fw-semibold small">
+                                                    Design a Landing Page
+                                                </h6>
+                                                <p class="text-sm text-light">06:12 AM</p>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex gap-3 align-items-center">
+                                            <div class="d-flex gap-3 mt-2 letest-task-edit">
+                                                <a href="#"><i class="bi bi-pencil text-primary"></i></a>
+                                                <a href="#"><i class="bi bi-trash text-primary"></i></a>
+                                            </div>
+                                            <input class="form-check-input" type="checkbox">
+                                        </div>
+                                    </div>
+
+                                    <!-- Task Item -->
+                                    <div class="d-flex align-items-start justify-content-between mb-3 task-item">
+                                        <div class="d-flex">
+                                            <div class="bg-danger task-line me-3">
+                                            </div>
+                                            <div>
+                                                <h6 class="fw-semibold small">Food Delivery Mobile Application</h6>
+                                                <p class="text-sm text-light">03:00 PM</p>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex gap-3 align-items-center">
+                                            <div class="d-flex gap-3 mt-2 letest-task-edit">
+                                                <a href="#"><i class="bi bi-pencil text-primary"></i></a>
+                                                <a href="#"><i class="bi bi-trash text-primary"></i></a>
+                                            </div>
+                                            <input class="form-check-input" type="checkbox">
+                                        </div>
+                                    </div>
+
+                                    <!-- Task Item -->
+                                    <div class="d-flex align-items-start justify-content-between mb-3 task-item">
+                                        <div class="d-flex">
+                                            <div class="bg-success task-line me-3">
+                                            </div>
+                                            <div>
+                                                <h6 class="fw-semibold small">Export Database values</h6>
+                                                <p class="text-sm text-light">03:20 PM</p>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex gap-3 align-items-center">
+                                            <div class="d-flex gap-3 mt-2 letest-task-edit">
+                                                <a href="#"><i class="bi bi-pencil text-primary"></i></a>
+                                                <a href="#"><i class="bi bi-trash text-primary"></i></a>
+                                            </div>
+                                            <input class="form-check-input" type="checkbox">
+                                        </div>
+                                    </div>
+
+                                    <!-- Task Item -->
+                                    <div class="d-flex align-items-start justify-content-between mb-3 task-item">
+                                        <div class="d-flex">
+                                            <div class="bg-warning task-line me-3">
+                                            </div>
+                                            <div>
+                                                <h6 class="fw-semibold small">Write Simple Python Script</h6>
+                                                <p class="text-sm text-light">04:00 PM</p>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex gap-3 align-items-center">
+                                            <div class="d-flex gap-3 mt-2 letest-task-edit">
+                                                <a href="#"><i class="bi bi-pencil text-primary"></i></a>
+                                                <a href="#"><i class="bi bi-trash text-primary"></i></a>
+                                            </div>
+                                            <input class="form-check-input" type="checkbox">
+                                        </div>
+                                    </div>
+
+                                    <!-- Task Item -->
+                                    <div class="d-flex align-items-start justify-content-between mb-3 task-item">
+                                        <div class="d-flex">
+                                            <div class="bg-info task-line me-3"></div>
+                                            <div>
+                                                <h6 class="fw-semibold small">Write Simple Angular Program</h6>
+                                                <p class="text-sm text-light">05:00 PM</p>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex gap-3 align-items-center">
+                                            <div class="d-flex gap-3 mt-2 letest-task-edit">
+                                                <a href="#"><i class="bi bi-pencil text-primary"></i></a>
+                                                <a href="#"><i class="bi bi-trash text-primary"></i></a>
+                                            </div>
+                                            <input class="form-check-input" type="checkbox">
+                                        </div>
+                                    </div>
+
+                                    <!-- Task Item -->
+                                    <div class="d-flex align-items-start justify-content-between task-item">
+                                        <div class="d-flex">
+                                            <div class="bg-secondary task-line me-3"></div>
+                                            <div>
+                                                <h6 class="fw-semibold small">Design PSD files</h6>
+                                                <p class="text-sm text-light">06:00 PM</p>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex gap-3 align-items-center">
+                                            <div class="d-flex gap-3 mt-2 letest-task-edit">
+                                                <a href="#"><i class="bi bi-pencil text-primary"></i></a>
+                                                <a href="#"><i class="bi bi-trash text-primary"></i></a>
+                                            </div>
+                                            <input class="form-check-input" type="checkbox">
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projects Workload -->
+                <div class="col-md-6 col-xl-4 d-flex">
+                    <div class="card bg-dark text-white border-0 shadow w-100 h-100">
+                        <div class="p-4">
+                            <h5 class="card-title fw-bold mb-1 card-title fw-bold mb-1 text-uppercase small">
+                                Projects Workload
+                            </h5>
+                            <p class="text-light text-sm pt-1">
+                                In the Project Workload report, their remaining
+                                assignments, completion dates, whether their work is at-risk
+                                <a href="#">Learn more</a>
+                            </p>
+
+                            <!-- Circle Progress (simple) -->
+                            <div class="mt-4 donut-chart">
+                                <canvas id="donutChart"></canvas>
+                            </div>
+
+                            <div class="mb-3 d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="fw-bold small">40.32%</h6>
+                                    <p class="text-light text-sm">External</p>
+                                </div>
+                                <div class="donut-chart-line">
+                                    <canvas id="line1"></canvas>
+                                </div>
+                            </div>
+
+                            <div class="mb-3 d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="fw-bold small">40.73%</h6>
+                                    <p class="text-light text-sm">Internal</p>
+                                </div>
+                                <div class="donut-chart-line">
+                                    <canvas id="line2"></canvas>
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="fw-bold small">50.12%</h6>
+                                    <p class="text-light text-sm">Other</p>
+                                </div>
+                                <div class="donut-chart-line">
+                                    <canvas id="line3"></canvas>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upcoming Events -->
+                <div class="col-xl-4">
+                    <div class="card bg-dark text-white border-0 shadow w-100 h-100">
+                        <div class="p-4">
+                            <h5 class="card-title fw-bold mb-1 card-title fw-bold mb-1 text-uppercase small">
+                                Upcoming Events
+                            </h5>
+                            <p class="text-light text-sm pt-1">
+                                It had the latest news and notes from the
+                                championship, while previewing the upcoming event..
+                                <a href="#">Learn more</a>
+                            </p>
+
+                            <div class="py-3 mt-2 d-flex gap-2 border-bottom border-secondary border-opacity-25">
+                                <i class="bi bi-circle-fill text-sm text-primary"></i>
+                                <div>
+                                    <p class="text-light text-sm">Nov 20 Tuesday</p>
+                                    <h6 class="my-1 small">PH World Mall Lantern Festival</h6>
+                                    <p class="small">8AM - 4PM Bay Area, San Francisco</p>
+                                    <p class="text-sm text-white text-opacity-75 pt-1">
+                                        <span class="text-danger small">Sold Out</span>
+                                        (3000 tickets sold)
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="py-3 d-flex gap-2 border-bottom border-secondary border-opacity-25">
+                                <i class="bi bi-circle-fill text-sm text-danger"></i>
+                                <div>
+                                    <p class="text-light text-sm">Nov 23 Friday</p>
+                                    <h6 class="my-1 small">Asia Pacific Generation Workshop</h6>
+                                    <p class="small">8AM - 5PM Singapore</p>
+                                    <p class="text-sm text-white text-opacity-75 pt-1">
+                                        <span class="text-warning small">
+                                            Sold Out
+                                            Soon
+                                        </span>
+                                        (12 tickets left)
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="pt-3 d-flex gap-2">
+                                <i class="bi bi-circle-fill text-sm text-info"></i>
+                                <div>
+                                    <p class="text-light text-sm">Nov 23 Friday</p>
+                                    <h6 class="my-1 small">Korea Smart Device Trade Show</h6>
+                                    <p class="small">8AM - 5PM Singapore</p>
+                                    <p class="text-sm text-white text-opacity-75 pt-1">
+                                        <span class="text-success small">Free Registration</span>
+                                        (Limited seats only)
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row g-3 my-3">
+                <div class="col-12">
+                    <div class="card bg-dark text-white border-0 shadow w-100 h-100 p-4">
+                        <h5 class="card-title fw-bold mb-1 card-title fw-bold mb-1 text-uppercase small">
+                            All
+                            Projects
+                        </h5>
+                        <p class="text-light text-sm pt-1">
+                            A project is an activity to meet the creation of a unique
+                            product or service and thus activities that are undertaken to accomplish routine
+                            activities cannot be considered projects.
+                            <a href="#">Learn more</a>
+                        </p>
+                        <div class="table-responsive mt-4">
+                            <table class="table table-dark table-bordered border-white border-opacity-10 table-striped table-dark project-table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col" class="fw-bold mb-1 text-uppercase small">
+                                            Project
+                                        </th>
+                                        <th scope="col" class="fw-bold mb-1 text-uppercase small">
+                                            Team
+                                            Members
+                                        </th>
+                                        <th scope="col" class="fw-bold mb-1 text-uppercase small">
+                                            Categorie
+                                        </th>
+                                        <th scope="col" class="fw-bold mb-1 text-uppercase small">
+                                            Created
+                                        </th>
+                                        <th scope="col" class="fw-bold mb-1 text-uppercase small">
+                                            Status
+                                        </th>
+                                        <th scope="col" class="fw-bold mb-1 text-uppercase small">
+                                            Deadline
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="small">Angular Project</td>
+                                        <td>
+                                            <div class="d-flex">
+                                                <img src="~/images/user-1.jpg" alt="" width="30"
+                                                     class="rounded-circle">
+                                                    <img src="~/images/user-2.jpg" alt="" width="30"
+                                                     class="rounded-circle" style=" margin-left: -10px;">
+                                                    <img src="~/images/user-3.jpg" alt="" width="30"
+                                                     class="rounded-circle" style=" margin-left: -10px;">
+                                            </div>
+                                        </td>
+                                        <td class="small">Web Design</td>
+                                        <td class="small">01 Jan 2020</td>
+                                        <td><span class="badge text-sm py-0 bg-primary">Ongoing</span></td>
+                                        <td class="small">15 March 2020</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="small">PHP Project</td>
+                                        <td>
+                                            <div class="d-flex">
+                                                    <img src="~/images/user-1.jpg" alt="" width="30"
+                                                     class="rounded-circle">
+                                                    <img src="~/images/user-2.jpg" alt="" width="30"
+                                                     class="rounded-circle" style=" margin-left: -10px;">
+                                                    <img src="~/images/user-3.jpg" alt="" width="30"
+                                                     class="rounded-circle" style=" margin-left: -10px;">
+                                            </div>
+                                        </td>
+                                        <td class="small">Web Development</td>
+                                        <td class="small">03 March 2020</td>
+                                        <td><span class="badge text-sm py-0 bg-success">Ongoing</span></td>
+                                        <td class="small">15 Jun 2020</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="small">Python</td>
+                                        <td>
+                                            <div class="d-flex">
+                                                    <img src="~/images/user-1.jpg" alt="" width="30"
+                                                     class="rounded-circle">
+                                                    <img src="~/images/user-2.jpg" alt="" width="30"
+                                                     class="rounded-circle" style=" margin-left: -10px;">
+                                                    <img src="~/images/user-3.jpg" alt="" width="30"
+                                                     class="rounded-circle" style=" margin-left: -10px;">
+                                            </div>
+                                        </td>
+                                        <td class="small">Web Development</td>
+                                        <td class="small">15 March 2020</td>
+                                        <td><span class="badge text-sm py-0 bg-danger">Pending</span></td>
+                                        <td class="small">15 Jun 2020</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="small">Android App</td>
+                                        <td>
+                                            <div class="d-flex">
+                                                    <img src="~/images/user-1.jpg" alt="" width="30"
+                                                     class="rounded-circle">
+                                                    <img src="~/images/user-2.jpg" alt="" width="30"
+                                                     class="rounded-circle" style=" margin-left: -10px;">
+                                                    <img src="~/images/user-3.jpg" alt="" width="30"
+                                                     class="rounded-circle" style=" margin-left: -10px;">
+                                            </div>
+                                        </td>
+                                        <td class="small">Android</td>
+                                        <td class="small">15 March 2020</td>
+                                        <td><span class="badge text-sm py-0 bg-success">Ongoing</span></td>
+                                        <td class="small">15 Jun 2020</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="small">Mobile Application</td>
+                                        <td>
+                                            <div class="d-flex">
+                                                    <img src="~/images/user-1.jpg" alt="" width="30"
+                                                     class="rounded-circle">
+                                                    <img src="~/images/user-2.jpg" alt="" width="30"
+                                                     class="rounded-circle" style=" margin-left: -10px;">
+                                                    <img src="~/images/user-3.jpg" alt="" width="30"
+                                                     class="rounded-circle" style=" margin-left: -10px;">
+                                            </div>
+                                        </td>
+                                        <td class="small">Android</td>
+                                        <td class="small">15 March 2020</td>
+                                        <td><span class="badge text-sm py-0 bg-danger">Ongoing</span></td>
+                                        <td class="small">15 Jun 2020</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row g-3 my-3">
+                <div class="col-md-6 col-xl-4 d-flex">
+                    <div class="card p-3 p-md-4 w-100 h-100 shadow-sm bg-dark text-white border border-secondary border-opacity-25">
+                        <h6 class="card-title fw-bold mb-1 text-uppercase small">Top Ongoing Projects</h6>
+                        <p class="text-light text-sm pt-1">
+                            Project Description is a formally written declaration of the project and its idea and
+                            context .
+                            <a href="#">Learn more</a>
+                        </p>
+                        <div class="my-4 border border-secondary border-opacity-25 mb-0">
+                            <div class="d-flex align-items-start justify-content-between gap-2 text-white p-3 border-bottom border-secondary border-opacity-25">
+                                <div>
+                                    <h6 class="small">PSD Projects</h6>
+                                    <span class="text-sm text-light">17-02-2026</span>
+                                    <p class="text-sm text-light">
+                                        Lorem ipsum dolor sit amet, consectetuer
+                                        adipiscing elit...
+                                    </p>
+                                </div>
+                                <span class="text-sm text-danger">5 days ago</span>
+                            </div>
+                            <div class="d-flex align-items-start justify-content-between gap-2 text-white p-3 border-bottom border-secondary border-opacity-25">
+                                <div>
+                                    <h6 class="small">Wordpress Projects</h6>
+                                    <span class="text-sm text-light">17-02-2020</span>
+                                    <p class="text-sm text-light">
+                                        Lorem ipsum dolor sit amet,
+                                        consectetuer adipiscing elit...
+                                    </p>
+                                </div>
+                                <span class="text-sm text-success">2 days ago</span>
+                            </div>
+                            <div class="d-flex align-items-start justify-content-between gap-2 text-white p-3">
+                                <div>
+                                    <h6 class="small">HTML & CSS Projects</h6>
+                                    <span class="text-sm text-light">17-02-2020</span>
+                                    <p class="text-sm text-light">
+                                        Lorem ipsum dolor sit amet,
+                                        consectetuer adipiscing elit...
+                                    </p>
+                                </div>
+                                <span class="text-sm text-warning">1 days ago</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-xl-4 d-flex">
+                    <div class="card p-3 p-md-4 w-100 h-100 shadow-sm bg-dark text-white border border-secondary border-opacity-25">
+                        <h6 class="card-title fw-bold mb-1 text-uppercase small">Activity</h6>
+                        <p class="text-light text-sm pt-1">
+                            An activity is a scheduled phase in a project plan with a
+                            distinct beginning and end <a href="#">Learn more</a>
+                        </p>
+                        <div class="mt-4 overflow-y-scroll" style="height: 290px;">
+
+                            <div class="d-flex gap-2 mb-3">
+                                    <img src="~/images/user.jpg" alt="" width="50" height="50" class="rounded-circle">
+                                <div>
+                                    <h6 class="small">Adam Berry</h6>
+                                    <span class="text-sm text-light">
+                                        Add a new projects <span class="text-info">AngularJS Template</span>
+                                    </span>
+                                    <p class="text-sm text-light">30 mins ago</p>
+                                </div>
+                            </div>
+                            <div class="d-flex gap-2 mb-3">
+                                    <img src="~/images/user-1.jpg" alt="" width="50" height="50" class="rounded-circle">
+                                <div>
+                                    <h6 class="small">Adam Berry</h6>
+                                    <span class="text-sm text-light">
+                                        Add a new projects <span class="text-success">AngularJS Template</span>
+                                    </span>
+                                    <p class="text-sm text-light">30 mins ago</p>
+                                </div>
+                            </div>
+                            <div class="d-flex gap-2 mb-3">
+                                    <img src="~/images/user-2.jpg" alt="" width="50" height="50" class="rounded-circle">
+                                <div>
+                                    <h6 class="small">Adam Berry</h6>
+                                    <span class="text-sm text-light">
+                                        Add a new projects <span class="text-danger">AngularJS Template</span>
+                                    </span>
+                                    <p class="text-sm text-light">30 mins ago</p>
+                                </div>
+                            </div>
+                            <div class="d-flex gap-2 mb-3">
+                                    <img src="~/images/user-3.jpg" alt="" width="50" height="50" class="rounded-circle">
+                                <div>
+                                    <h6 class="small">Adam Berry</h6>
+                                    <span class="text-sm text-light">
+                                        Add a new projects <span class="text-warning">AngularJS Template</span>
+                                    </span>
+                                    <p class="text-sm text-light">30 mins ago</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-4 d-flex">
+                    <div class="card p-3 p-md-4 w-100 h-100 shadow-sm bg-dark text-white border border-secondary border-opacity-25">
+                        <h6 class="card-title fw-bold mb-1 text-uppercase small">Task Statistics</h6>
+                        <p class="text-light text-sm pt-1">
+                            The Statistics You can also summarize your data in a
+                            graphical display, such as histograms <a href="#">Learn more</a>
+                        </p>
+                        <div class="mt-4">
+                            <div class="d-flex gap-2">
+                                <div class="bg-primary white-text w-100 text-center p-1 pt-3 rounded-3">
+                                    <h6 class="small">Total Tasks</h6>
+                                    <span class="fs-2">390</span>
+                                </div>
+                                <div class="bg-success white-text w-100 text-center p-1 pt-3 rounded-3">
+                                    <h6 class="small">Overdue Tasks</h6>
+                                    <span class="fs-2">20</span>
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                <div class="d-flex justify-content-between gap-2 mb-3">
+                                    <div class="d-flex gap-2 align-items-start">
+                                        <i class="bi bi-record-circle-fill text-sm text-success"></i>
+                                        <div>
+                                            <h6 class="small">Completed Tasks</h6>
+                                            <p class="text-sm text-light">8:00am - 10:30am</p>
+                                        </div>
+                                    </div>
+                                    <span>135</span>
+                                </div>
+                                <div class="d-flex justify-content-between gap-2 mb-3">
+                                    <div class="d-flex gap-2 align-items-start">
+                                        <i class="bi bi-record-circle-fill text-sm text-warning"></i>
+                                        <div>
+                                            <h6 class="small">Inprogress Tasks</h6>
+                                            <p class="text-sm text-light">8:00am - 10:30am</p>
+                                        </div>
+                                    </div>
+                                    <span>75</span>
+                                </div>
+                                <div class="d-flex justify-content-between gap-2 mb-3">
+                                    <div class="d-flex gap-2 align-items-start">
+                                        <i class="bi bi-record-circle-fill text-sm text-primary"></i>
+                                        <div>
+                                            <h6 class="small">On Hold Tasks</h6>
+                                            <p class="text-sm text-light">8:00am - 10:30am</p>
+                                        </div>
+                                    </div>
+                                    <span>23</span>
+                                </div>
+                                <div class="d-flex justify-content-between gap-2 mb-3">
+                                    <div class="d-flex gap-2 align-items-start">
+                                        <i class="bi bi-record-circle-fill text-sm text-info"></i>
+                                        <div>
+                                            <h6 class="small">Pending Tasks</h6>
+                                            <p class="text-sm text-light">8:00am - 10:30am</p>
+                                        </div>
+                                    </div>
+                                    <span>1</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer text-center bg-dark py-3 text-white">
+            <p class="text-sm text-light">
+                Copyright © 2026 <a href="#" class="text-warning">WEBIXA<SUP>TM</SUP></a>.
+                Designed with by Spruko
+                All rights reserved
+            </p>
+        </div>
+        </div>
+    </main>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/main.js"></script>
+    <!-- chart 1 -->
+    <script>
+        const ctx = document.getElementById('chart');
+        let myChart;
+
+        function getTextColor() {
+            return getComputedStyle(document.body).getPropertyValue('--light');
+        }
+
+        if (ctx && typeof Chart !== "undefined") {
+            myChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug'],
+                    datasets: [
+                        {
+                            label: 'Total Budget',
+                            data: [0, 150, 65, 160, 70, 130, 70, 120],
+                            borderColor: '#3b82f6',
+                            backgroundColor: '#67b8ff40',
+                            fill: true,
+                            tension: 0.5
+                        },
+                        {
+                            label: 'Amount Used',
+                            data: [50, 90, 210, 90, 150, 75, 200, 70],
+                            borderColor: '#ef4494',
+                            backgroundColor: '#f5426654',
+                            fill: true,
+                            tension: 0.5
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: getTextColor()
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            ticks: {
+                                color: getTextColor()
+                            }
+                        },
+                        y: {
+                            ticks: {
+                                color: getTextColor()
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // 🔥 Update chart on theme change
+        if (themeToggleBtn && myChart) {
+            themeToggleBtn.addEventListener("click", () => {
+                setTimeout(() => {
+                    myChart.options.plugins.legend.labels.color = getTextColor();
+                    myChart.options.scales.x.ticks.color = getTextColor();
+                    myChart.options.scales.y.ticks.color = getTextColor();
+                    myChart.update();
+                }, 100);
+            });
+        }
+
+    </script>
+    <!-- chart 2 -->
+    <script>
+        new Chart(document.getElementById("donutChart"), {
+            type: "doughnut",
+            data: {
+                labels: ["External", "Internal", "Other"],
+                datasets: [{
+                    data: [40, 30, 30],
+                    backgroundColor: ["#3b82f6", "#f59e0b", "#10b981"],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                cutout: "70%",
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
+
+    </script>
+    <!-- chart 3 -->
+    <script>
+        function createLineChart(id, color) {
+            new Chart(document.getElementById(id), {
+                type: "line",
+                data: {
+                    labels: [1, 2, 3, 4, 5, 6, 7],
+                    datasets: [{
+                        data: [2, 4, 3, 5, 4, 6, 5],
+                        borderColor: color,
+                        borderWidth: 2,
+                        tension: 0.4,
+                        pointRadius: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { display: false },
+                        y: { display: false }
+                    }
+                }
+            });
+        }
+
+        createLineChart("line1", "#3b82f6");
+        createLineChart("line2", "#f59e0b");
+        createLineChart("line3", "#10b981");
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,291 @@
+﻿@model List<Year>
+@Html.Partial("_SuperAdminHeader")
+
+<body>
+
+    <main>
+        <div class="main">
+
+            <!-- HEADER -->
+            <div class="top-content">
+                <div class="top-header px-4 py-4">
+                    <h4 class="text-capitalize">Year</h4>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb pt-3">
+                            <li class="breadcrumb-item">
+                                <a href="#" class="nav-link text-capitalize">Year</a>
+                            </li>
+                            <li class="breadcrumb-item active text-white text-capitalize">
+                                Add + List
+                            </li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+
+            <!-- SUCCESS -->
+            @if (TempData["Success"] != null)
+            {
+                <div id="successMessage"
+                     class="alert alert-success text-center"
+                     style="position:fixed; top:20px; right:20px; z-index:9999; min-width:250px;">
+                    @TempData["Success"]
+                </div>
+            }
+
+            <script>
+                setTimeout(function () {
+                    var msg = document.getElementById("successMessage");
+                    if (msg) {
+                        msg.style.opacity = "0";
+                        setTimeout(() => msg.remove(), 500);
+                    }
+                }, 5000);
+            </script>
+
+            <!-- FORM -->
+            <div class="container-fluid px-3 px-md-4 pb-4 admin-content">
+                <div class="row">
+                    <div class="col-xl-6">
+
+                        <div class="card bg-dark text-white border border-secondary border-opacity-25 mb-5">
+                            <h6 class="p-3 border-bottom border-secondary">Add / Edit Year</h6>
+
+                            <form asp-action="Save" method="post" class="p-3">
+
+                                <input type="hidden" id="YearID" name="YearID" />
+
+                                <div class="row">
+
+                                    <div class="col-md-6 mb-3">
+                                        <label class="small">Year</label>
+                                        <input type="number" id="YearNo" name="YearNo"
+                                               class="form-control bg-transparent text-white border-secondary"
+                                               placeholder="Enter Year" required />
+                                    </div>
+
+                                </div>
+
+                                <button type="submit" class="btn btn-primary mt-2">Save</button>
+
+                            </form>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- TABLE -->
+            <div class="container-fluid px-3 px-md-4 pb-4 admin-content">
+                <div class="row row-gap-3 mb-4">
+                    <div class="col-12">
+
+                        <div class="card p-3 bg-dark text-white border border-secondary border-opacity-25 mb-4">
+
+                            <h6>Year List</h6>
+
+                            <div class="d-flex justify-content-between my-3">
+                                <div>
+                                    <select id="entries"
+                                            class="form-select bg-dark text-white border-secondary border-opacity-25 shadow-none">
+                                        <option value="10">Show 10</option>
+                                        <option value="25">Show 25</option>
+                                        <option value="50">Show 50</option>
+                                        <option value="all">Show All</option>
+                                    </select>
+                                </div>
+
+                                <input type="text" id="search"
+                                       class="form-control bg-transparent border-secondary border-opacity-25 shadow-none text-white w-25"
+                                       placeholder="Search...">
+                            </div>
+
+                            <div class="table-responsive">
+
+                                <table class="table data-table table-bordered table-hover table-dark border-secondary border-opacity-25">
+
+                                    <thead>
+                                        <tr>
+                                            <th>Year</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody>
+                                        @foreach (var item in Model)
+                                        {
+                                            <tr>
+                                                <td>@item.YearNo</td>
+                                                <td>
+                                                    <button class="btn btn-warning btn-sm"
+                                                            onclick="edit(@item.YearID)">
+                                                        Edit
+                                                    </button>
+
+                                                    <button class="btn btn-danger btn-sm"
+                                                            onclick="confirmDelete(@item.YearID)">
+                                                        Delete
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        }
+                                    </tbody>
+
+                                </table>
+                            </div>
+
+                            <div class="row mt-3">
+                                <div class="col-md-6"><div id="info"></div></div>
+                                <div class="col-md-6">
+                                    <ul class="pagination d-flex justify-content-end" id="pagination"></ul>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+</body>
+
+<!-- DELETE MODAL SAME -->
+<div id="deleteModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:#00000080; z-index:9999;">
+    <div style="background:#fff; width:320px; margin:15% auto; padding:20px; border-radius:10px; text-align:center;">
+        <h5 style="color:black;">Are you sure?</h5>
+        <p style="color:black;">Do you really want to delete this record?</p>
+        <input type="hidden" id="deleteId" />
+        <button onclick="deleteNow()" class="btn btn-danger">Yes</button>
+        <button onclick="closeModal()" class="btn btn-secondary">Cancel</button>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+    function edit(id) {
+        $.get('/Year/Edit/' + id, function (data) {
+            $('#YearID').val(data.yearID || data.YearID);
+            $('#YearNo').val(data.yearNo || data.YearNo);
+        });
+    }
+
+    function confirmDelete(id) {
+        $('#deleteId').val(id);
+        $('#deleteModal').show();
+    }
+
+    function closeModal() {
+        $('#deleteModal').hide();
+    }
+
+    function deleteNow() {
+        var id = $('#deleteId').val();
+        window.location.href = '/Year/Delete/' + id;
+    }
+</script>
+
+<script>
+    let rowsPerPage = 10;
+    let currentPage = 1;
+
+    const table = document.querySelector(".data-table tbody");
+    const rows = Array.from(table.querySelectorAll("tr"));
+
+    const searchInput = document.getElementById("search");
+    const entriesSelect = document.getElementById("entries");
+    const pagination = document.getElementById("pagination");
+    const info = document.getElementById("info");
+
+    let filteredRows = [...rows];
+
+    // ===== RENDER TABLE =====
+    function renderTable() {
+        table.innerHTML = "";
+
+        let start = (currentPage - 1) * rowsPerPage;
+        let end = rowsPerPage === "all" ? filteredRows.length : start + rowsPerPage;
+
+        let pageRows = rowsPerPage === "all"
+            ? filteredRows
+            : filteredRows.slice(start, end);
+
+        pageRows.forEach(row => table.appendChild(row));
+
+        updateInfo(start, end);
+        renderPagination();
+    }
+
+    // ===== INFO =====
+    function updateInfo(start, end) {
+        if (filteredRows.length === 0) {
+            info.innerHTML = "No entries found";
+            return;
+        }
+
+        info.innerHTML = `Showing ${start + 1} to ${Math.min(end, filteredRows.length)} of ${filteredRows.length} entries`;
+    }
+
+    // ===== PAGINATION =====
+    function renderPagination() {
+        pagination.innerHTML = "";
+
+        if (rowsPerPage === "all") return;
+
+        let totalPages = Math.ceil(filteredRows.length / rowsPerPage);
+
+        // Previous
+        pagination.innerHTML += `
+            <li class="page-item ${currentPage === 1 ? "disabled" : ""}">
+                <a class="page-link" href="#" onclick="changePage(${currentPage - 1})">Prev</a>
+            </li>`;
+
+        // Pages
+        for (let i = 1; i <= totalPages; i++) {
+            pagination.innerHTML += `
+                <li class="page-item ${i === currentPage ? "active" : ""}">
+                    <a class="page-link" href="#" onclick="changePage(${i})">${i}</a>
+                </li>`;
+        }
+
+        // Next
+        pagination.innerHTML += `
+            <li class="page-item ${currentPage === totalPages ? "disabled" : ""}">
+                <a class="page-link" href="#" onclick="changePage(${currentPage + 1})">Next</a>
+            </li>`;
+    }
+
+    // ===== CHANGE PAGE =====
+    function changePage(page) {
+        let totalPages = Math.ceil(filteredRows.length / rowsPerPage);
+        if (page < 1 || page > totalPages) return;
+
+        currentPage = page;
+        renderTable();
+    }
+
+    // ===== SEARCH =====
+    searchInput.addEventListener("keyup", function () {
+        let value = this.value.toLowerCase();
+
+        filteredRows = rows.filter(row =>
+            row.innerText.toLowerCase().includes(value)
+        );
+
+        currentPage = 1;
+        renderTable();
+    });
+
+    // ===== ENTRIES =====
+    entriesSelect.addEventListener("change", function () {
+        rowsPerPage = this.value === "all" ? "all" : parseInt(this.value);
+
+        currentPage = 1;
+        renderTable();
+    });
+
+    // ===== INIT =====
+    renderTable();
+</script>

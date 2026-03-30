@@ -1,0 +1,660 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trake Flow</title>
+    <link rel="icon" type="image/x-icon" href="~/TrakeFlow.ico" />
+
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap"
+          rel="stylesheet">
+    <link href="~/css/main.css" rel="stylesheet" />
+</head>
+
+<body>
+    <div id="cur"></div>
+    <div id="cur2"></div>
+    <canvas id="cvs"></canvas>
+
+    <!-- NAV -->
+    <nav id="nav">
+        <div class="nlogo">
+            <div class="nlogo-icon">💼</div>
+            <span class="nlogo-txt"><em>Trake Flow</em> </span>
+        </div>
+        <ul class="nlinks">
+            <li><a href="#bento">Features</a></li>
+            <li><a href="#mods">Modules</a></li>
+            <li><a href="#panels">Panels</a></li>
+            <li><a href="#tslider">Reviews</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+        </ul>
+        <div class="ncta">
+            <a asp-area="" asp-action="login" asp-controller="Customer" class="nb o">Login</a>
+            @* <a href="register.html" class="nb p">Start Free →</a> *@
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-glow"></div>
+        <div class="hero-glow2"></div>
+        <div class="hero-stripe"></div>
+        <div class="hero-left">
+            <div class="hero-chip"><span class="chip-dot"></span><span>COMPLETE BUSINESS MANAGEMENT PLATFORM</span></div>
+            <h1 class="hero-h1">
+                <span class="l1">Manage Your</span>
+                <span class="l2">Business</span>
+                <span class="l3">SMARTER.</span>
+            </h1>
+            <p class="hero-p">
+                Sales, Payments aur Expenses — sab kuch ek jagah. Real-time reports, team targets aur birthday
+                reminders ke saath apna business aage badhao.
+            </p>
+            <div class="hero-btns">
+                <a href="register.html" class="hbtn a">Start Free Trial →</a>
+                <a href="#mods" class="hbtn b">Explore Features ↓</a>
+            </div>
+            <div class="hero-nums">
+                <div>
+                    <div class="hn-val" id="c1">0</div>
+                    <div class="hn-lbl">BUSINESSES REGISTERED</div>
+                </div>
+                <div>
+                    <div class="hn-val" id="c2">0</div>
+                    <div class="hn-lbl">MODULES INCLUDED</div>
+                </div>
+                <div>
+                    <div class="hn-val" id="c3">0</div>
+                    <div class="hn-lbl">% UPTIME</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DASHBOARD CARD -->
+        <div class="hero-right">
+            <div class="card3d" id="card3d">
+                <div class="c3-top">
+                    <div class="c3-dots">
+                        <div class="c3-dot" style="background:#FF5F57"></div>
+                        <div class="c3-dot" style="background:#FEBC2E"></div>
+                        <div class="c3-dot" style="background:#28C840"></div>
+                    </div>
+                    <span class="c3-tag">ADMIN DASHBOARD</span>
+                </div>
+                <div class="c3-band">
+                    <div>
+                        <div class="c3-band-l">Total Sales — June</div>
+                        <div class="c3-band-v">₹14,20,000</div>
+                    </div>
+                    <div style="text-align:right">
+                        <div class="c3-band-l">Profit</div>
+                        <div class="c3-band-v">₹2,18,500</div>
+                    </div>
+                </div>
+                <div class="c3-stats">
+                    <div class="c3-s">
+                        <div class="c3-sv"
+                             style="background:linear-gradient(135deg,#7B2FF7,#F107A3);-webkit-background-clip:text;-webkit-text-fill-color:transparent">
+                            ₹4.2L
+                        </div>
+                        <div class="c3-sl">Today Sales</div>
+                    </div>
+                    <div class="c3-s">
+                        <div class="c3-sv" style="color:var(--cy)">₹1.8L</div>
+                        <div class="c3-sl">Payment Due</div>
+                    </div>
+                    <div class="c3-s">
+                        <div class="c3-sv" style="color:#52C41A">87%</div>
+                        <div class="c3-sl">Target Hit</div>
+                    </div>
+                </div>
+                <div class="c3-chart">
+                    <div class="c3-cl">MONTHLY SALES OVERVIEW</div>
+                    <div class="bars">
+                        <div class="bar" style="height:40%;background:rgba(123,47,247,.4)"></div>
+                        <div class="bar" style="height:62%;background:rgba(123,47,247,.5)"></div>
+                        <div class="bar" style="height:50%;background:rgba(241,7,163,.4)"></div>
+                        <div class="bar" style="height:80%;background:rgba(241,7,163,.6)"></div>
+                        <div class="bar" style="height:60%;background:rgba(123,47,247,.5)"></div>
+                        <div class="bar" style="height:100%;background:linear-gradient(to top,#7B2FF7,#F107A3)"></div>
+                        <div class="bar" style="height:70%;background:rgba(241,7,163,.5)"></div>
+                    </div>
+                </div>
+                <div class="c3-list">
+                    <div class="c3-row">
+                        <span>Rahul Sharma</span><span style="background:linear-gradient(135deg,#7B2FF7,#F107A3);-webkit-background-clip:text;-webkit-text-fill-color:transparent">₹82,000</span>
+                    </div>
+                    <div class="c3-row"><span>Priya Patel</span><span style="color:var(--cy)">₹76,500</span></div>
+                    <div class="c3-row"><span>Amit Singh</span><span style="color:rgba(255,255,255,.45)">₹45,200</span></div>
+                </div>
+            </div>
+            <div class="floater fl1">
+                <span class="f-ico">🎂</span>
+                <div>
+                    <div style="font-size:11px;color:#fff">Birthday Today!</div>
+                    <div style="font-size:9.5px;color:rgba(255,255,255,.4)">Ravi Kumar – ABC Traders</div>
+                </div>
+            </div>
+            <div class="floater fl2">
+                <span class="f-ico">📈</span>
+                <div>
+                    <div style="font-size:11px;background:linear-gradient(135deg,#7B2FF7,#F107A3);-webkit-background-clip:text;-webkit-text-fill-color:transparent">
+                        Target Achieved!
+                    </div>
+                    <div style="font-size:9.5px;color:rgba(255,255,255,.4)">Sales Team — 95%</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="mq">
+        <div class="mq-track" id="mqt"></div>
+    </div>
+
+    <!-- BENTO -->
+    <section class="bento" id="bento">
+        <div class="rv">
+            <div class="sec-lbl">Why MyBusiness Suite</div>
+            <h2 class="sec-h">Ek Platform, <span>Poora Control</span></h2>
+            <p class="sec-sub">Alag-alag apps ki zaroorat nahi — sales se leke expenses tak sab yahan.</p>
+        </div>
+        <div class="bgrid">
+            <div class="bc s2 rv">
+                <div class="bi">📊</div>
+                <div class="bt">Real-Time Reports & Charts</div>
+                <div class="bd">Daily, monthly aur team-wise sales aur payment reports charts ke saath instantly dekho.</div>
+                <div class="mini-bar-wrap">
+                    <div class="mb" style="height:45%;background:linear-gradient(to top,#7B2FF7,#F107A3)"></div>
+                    <div class="mb" style="height:70%;background:linear-gradient(to top,#7B2FF7,#F107A3)"></div>
+                    <div class="mb" style="height:55%;background:linear-gradient(to top,#7B2FF7,#F107A3)"></div>
+                    <div class="mb" style="height:85%;background:linear-gradient(to top,#7B2FF7,#F107A3)"></div>
+                    <div class="mb" style="height:62%;background:linear-gradient(to top,#7B2FF7,#F107A3)"></div>
+                    <div class="mb" style="height:95%;background:linear-gradient(to top,#7B2FF7,#F107A3)"></div>
+                    <div class="mb" style="height:73%;background:linear-gradient(to top,#7B2FF7,#F107A3)"></div>
+                    <div class="mb" style="height:80%;background:linear-gradient(to top,#7B2FF7,#F107A3)"></div>
+                </div>
+                <span class="btag">ALL MODULES</span>
+            </div>
+            <div class="bc rv d1">
+                <div class="bi">🎯</div>
+                <div class="bt">Target Management</div>
+                <div class="bd">
+                    Har team member ko monthly target assign karo aur unki progress monitor karo real-time mein.
+                </div><span class="btag">SALES MODULE</span>
+            </div>
+            <div class="bc rv d2">
+                <div class="bi">🎂</div>
+                <div class="bt">Birthday Reminders</div>
+                <div class="bd">Team & party ke birthdays — automatic reminder, kabhi bhi miss mat karo ek bhi occasion.</div>
+                <span class="btag">CRM</span>
+            </div>
+            <div class="bc rv d1">
+                <div class="bi">📥</div>
+                <div class="bt">One-Click Export</div>
+                <div class="bd">Excel, PDF ya CSV mein ek click mein pura data export karo. Anytime, anywhere.</div><span class="btag">ALL MODULES</span>
+            </div>
+            <div class="bc s2 rv d2">
+                <div class="bi">💰</div>
+                <div class="bt">Income & Expense Tracker</div>
+                <div class="bd">
+                    Roz ki income-expense entry karo aur month end mein profit ka clear picture dekho. Category-wise
+                    breakdown ke saath — apna business financially healthy rakho.
+                </div><span class="btag">FINANCE MODULE</span>
+            </div>
+            <div class="bc rv">
+                <div class="bi">🔐</div>
+                <div class="bt">Role-Based Access</div>
+                <div class="bd">Admin, Team, Partner — har koi sirf apna data dekhe. Fully secure & private.</div><span class="btag">SECURITY</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="tslider" id="tslider">
+        <div class="rv">
+            <div class="sec-lbl">Customer Stories</div>
+            <h2 class="sec-h">Unka <span>Experience</span>, Aapka Bharosa</h2>
+        </div>
+        <div style="margin-top:48px" class="rv">
+            <div class="strack" id="stk"></div>
+            <div class="s-nav">
+                <button class="snb" id="spv">←</button>
+                <div class="sdots" id="sdts"></div>
+                <button class="snb" id="snx">→</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODULES -->
+    <section class="mods" id="mods">
+        <div class="rv">
+            <div class="sec-lbl">3 Core Modules</div>
+            <h2 class="sec-h">Business ke <span>Teen Pillars</span></h2>
+        </div>
+        <div class="mtabs">
+            <button class="mtab a" onclick="mswitch(0)">📈 Sales</button>
+            <button class="mtab" onclick="mswitch(1)">💳 Payment</button>
+            <button class="mtab" onclick="mswitch(2)">📒 Income-Expense</button>
+        </div>
+        <div class="mcon a" id="mc0">
+            <div>
+                <h3 class="mh">Sales Module</h3>
+                <p class="mp">
+                    Poori sales team aur unke clients ko ek jagah manage karo. Targets set karo, daily entries dekho,
+                    charts mein performance track karo.
+                </p>
+                <ul class="mfl">
+                    <li><span class="mck">✓</span>Party-wise aur team-wise sales entry</li>
+                    <li><span class="mck">✓</span>Daily, weekly aur monthly sales reports</li>
+                    <li><span class="mck">✓</span>Target vs achievement chart</li>
+                    <li><span class="mck">✓</span>Party birthday reminder</li>
+                    <li><span class="mck">✓</span>Team member performance comparison</li>
+                    <li><span class="mck">✓</span>Export to Excel / PDF</li>
+                </ul>
+                <a href="register.html" class="mebtn">Start Using Sales Module →</a>
+            </div>
+            <div class="mvis">
+                <div class="mvt">SALES REPORT — JUNE 2025</div>
+                <table class="mt">
+                    <thead>
+                        <tr>
+                            <th>Member</th>
+                            <th>Sales</th>
+                            <th>Target</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Rahul Sharma</td>
+                            <td>₹82,000</td>
+                            <td>₹80,000</td>
+                            <td><span class="bg">Achieved</span></td>
+                        </tr>
+                        <tr>
+                            <td>Priya Patel</td>
+                            <td>₹61,500</td>
+                            <td>₹75,000</td>
+                            <td><span class="by">In Progress</span></td>
+                        </tr>
+                        <tr>
+                            <td>Amit Singh</td>
+                            <td>₹45,000</td>
+                            <td>₹70,000</td>
+                            <td><span class="br">Below</span></td>
+                        </tr>
+                        <tr>
+                            <td>Neha Gupta</td>
+                            <td>₹93,200</td>
+                            <td>₹90,000</td>
+                            <td><span class="bg">Achieved</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="mcon" id="mc1">
+            <div>
+                <h3 class="mh">Payment Module</h3>
+                <p class="mp">
+                    Party-wise payment collection track karo. Pending dues, received amounts aur collection reports —
+                    sab ek jagah.
+                </p>
+                <ul class="mfl">
+                    <li><span class="mck">✓</span>Party-wise payment entry</li>
+                    <li><span class="mck">✓</span>Pending vs received reports</li>
+                    <li><span class="mck">✓</span>Daily collection summary</li>
+                    <li><span class="mck">✓</span>Team-wise collection view</li>
+                    <li><span class="mck">✓</span>Monthly payment charts</li>
+                    <li><span class="mck">✓</span>Export to Excel / PDF</li>
+                </ul>
+                <a href="register.html" class="mebtn">Start Using Payment Module →</a>
+            </div>
+            <div class="mvis">
+                <div class="mvt">PAYMENT STATUS — JUNE 2025</div>
+                <table class="mt">
+                    <thead>
+                        <tr>
+                            <th>Party</th>
+                            <th>Total</th>
+                            <th>Received</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>ABC Traders</td>
+                            <td>₹1,20,000</td>
+                            <td>₹1,20,000</td>
+                            <td><span class="bg">Cleared</span></td>
+                        </tr>
+                        <tr>
+                            <td>Mehta & Sons</td>
+                            <td>₹85,000</td>
+                            <td>₹60,000</td>
+                            <td><span class="by">Partial</span></td>
+                        </tr>
+                        <tr>
+                            <td>Krishna Stores</td>
+                            <td>₹45,000</td>
+                            <td>₹0</td>
+                            <td><span class="br">Pending</span></td>
+                        </tr>
+                        <tr>
+                            <td>Patel Pharma</td>
+                            <td>₹2,00,000</td>
+                            <td>₹1,50,000</td>
+                            <td><span class="by">Partial</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="mcon" id="mc2">
+            <div>
+                <h3 class="mh">Income & Expense</h3>
+                <p class="mp">
+                    Roz ki income aur expenses enter karo. Month end mein profit-loss ka clear summary apne aap taiyar
+                    ho jata hai.
+                </p>
+                <ul class="mfl">
+                    <li><span class="mck">✓</span>Daily income & expense entry</li>
+                    <li><span class="mck">✓</span>Category-wise expense breakdown</li>
+                    <li><span class="mck">✓</span>Monthly P&L summary</li>
+                    <li><span class="mck">✓</span>Chart-based visual overview</li>
+                    <li><span class="mck">✓</span>Month-over-month comparison</li>
+                    <li><span class="mck">✓</span>Export to Excel / PDF</li>
+                </ul>
+                <a href="register.html" class="mebtn">Start Using Finance Module →</a>
+            </div>
+            <div class="mvis">
+                <div class="mvt">P&L SUMMARY — JUNE 2025</div>
+                <table class="mt">
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Amount</th>
+                            <th>Type</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Product Sales</td>
+                            <td>₹3,20,000</td>
+                            <td><span class="bg">Income</span></td>
+                        </tr>
+                        <tr>
+                            <td>Commission</td>
+                            <td>₹18,500</td>
+                            <td><span class="bg">Income</span></td>
+                        </tr>
+                        <tr>
+                            <td>Office Rent</td>
+                            <td>₹25,000</td>
+                            <td><span class="br">Expense</span></td>
+                        </tr>
+                        <tr>
+                            <td>Staff Salary</td>
+                            <td>₹95,000</td>
+                            <td><span class="br">Expense</span></td>
+                        </tr>
+                        <tr>
+                            <td style="color:#B48CFF;font-weight:600">Net Profit</td>
+                            <td style="color:#B48CFF;font-weight:600">₹2,18,500</td>
+                            <td><span class="by">Profit</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- PANELS -->
+    <section class="panels" id="panels">
+        <div class="rv">
+            <div class="sec-lbl">3 User Roles</div>
+            <h2 class="sec-h">Har Role ke liye <span>Alag Panel</span></h2>
+        </div>
+        <div class="pgrid">
+            <div class="pc ad rv">
+                <div class="pc-icon">⚙️</div>
+                <div class="pc-n" style="background:var(--gr);-webkit-background-clip:text;-webkit-text-fill-color:transparent">
+                    Admin Panel
+                </div>
+                <div class="pc-s">Company owner ka complete control center</div>
+                <div class="pc-feats">
+                    <div class="pf">Full team management</div>
+                    <div class="pf">All 3 modules access</div>
+                    <div class="pf">Reports & charts</div>
+                    <div class="pf">Target assignment</div>
+                    <div class="pf">Birthday reminders & data export</div>
+                </div>
+            </div>
+            <div class="pc tm rv d1">
+                <div class="pc-icon">👥</div>
+                <div class="pc-n" style="color:var(--pk)">Team Panel</div>
+                <div class="pc-s">Sales team ka daily workspace</div>
+                <div class="pc-feats">
+                    <div class="pf">Daily sales entry</div>
+                    <div class="pf">Add new parties</div>
+                    <div class="pf">View own target</div>
+                    <div class="pf">Personal reports</div>
+                    <div class="pf">Performance tracker</div>
+                </div>
+            </div>
+            <div class="pc pt rv d2">
+                <div class="pc-icon">🤝</div>
+                <div class="pc-n" style="color:var(--cy)">Partner Panel</div>
+                <div class="pc-s">Sales partner ka lead management tool</div>
+                <div class="pc-feats">
+                    <div class="pf">Add new customers</div>
+                    <div class="pf">Track own leads</div>
+                    <div class="pf">Commission overview</div>
+                    <div class="pf">Conversion status</div>
+                    <div class="pf">Personal dashboard</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="pricing" id="pricing">
+        <div class="rv" style="text-align:center">
+            <div class="sec-lbl">Transparent Pricing</div>
+            <h2 class="sec-h">Simple, <span>Fair Plans</span></h2>
+            <p class="sec-sub" style="margin:0 auto;max-width:480px">
+                Apne business size ke hisaab se plan chuno. Koi hidden
+                charges nahi.
+            </p>
+        </div>
+        <div class="pgri">
+            <div class="prc rv">
+                <div class="prc-lbl">Starter</div>
+                <div class="prc-amt">₹999</div>
+                <div class="prc-per">per month + GST</div>
+                <div class="prc-div"></div>
+                <ul class="prc-feats">
+                    <li>1 Admin account</li>
+                    <li>Up to 5 team members</li>
+                    <li>All 3 modules</li>
+                    <li>Basic reports</li>
+                    <li>Email support</li>
+                </ul><a href="register.html" class="prc-btn">Get Started</a>
+            </div>
+            <div class="prc feat rv d1">
+                <div class="prc-pop">⭐ MOST POPULAR</div>
+                <div class="prc-lbl">Business</div>
+                <div class="prc-amt">₹2,499</div>
+                <div class="prc-per">per month + GST</div>
+                <div class="prc-div"></div>
+                <ul class="prc-feats">
+                    <li>1 Admin account</li>
+                    <li>Up to 20 team members</li>
+                    <li>All 3 modules</li>
+                    <li>Advanced charts & reports</li>
+                    <li>Data export (Excel/PDF)</li>
+                    <li>Priority support</li>
+                </ul><a href="register.html" class="prc-btn">Start Now</a>
+            </div>
+            <div class="prc rv d2">
+                <div class="prc-lbl">Enterprise</div>
+                <div class="prc-amt" style="font-size:38px;padding-top:8px">Custom</div>
+                <div class="prc-per">contact us for pricing</div>
+                <div class="prc-div"></div>
+                <ul class="prc-feats">
+                    <li>Multiple admin accounts</li>
+                    <li>Unlimited team members</li>
+                    <li>All modules + custom features</li>
+                    <li>Dedicated account manager</li>
+                    <li>API access</li>
+                    <li>24/7 support</li>
+                </ul><a href="mailto:support@webvisioninfotech.com" class="prc-btn">Contact Us</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <div class="cta-orb"></div>
+        <div class="cta-rays"></div>
+        <div class="cta-inner rv">
+            <h2 class="cta-h">Business Ko <span>Next Level</span> Pe Le Jao</h2>
+            <p class="cta-p">
+                Aaj hi MyBusiness Suite try karo. Free trial ke saath shuru karo — koi credit card nahi chahiye.
+            </p>
+            <div class="cta-row">
+                <a href="register.html" class="hbtn a">Start Free Trial →</a>
+                <a href="tel:+919512913875" class="hbtn b">📞 +91 95129 13875</a>
+            </div>
+            <p style="margin-top:22px;font-size:12px;color:rgba(255,255,255,.22)">
+                support@webvisioninfotech.com &nbsp;•&nbsp;
+                Powered by WebVision Infotech
+            </p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="fg">
+            <div class="fb-brand">
+                <div class="nlogo">
+                    <div class="nlogo-icon">💼</div><span class="nlogo-txt">MY<em>BUSINESS</em> SUITE</span>
+                </div>
+                <p>Apne business ko smartly manage karne ka sabse aasan tarika. Sales, Payments aur Expenses — sab ek jagah.</p>
+            </div>
+            <div class="fc">
+                <h4>Modules</h4>
+                <ul>
+                    <li><a href="#">Sales Module</a></li>
+                    <li><a href="#">Payment Module</a></li>
+                    <li><a href="#">Income & Expense</a></li>
+                </ul>
+            </div>
+            <div class="fc">
+                <h4>Panels</h4>
+                <ul>
+                    <li><a href="#">Admin Panel</a></li>
+                    <li><a href="#">Team Panel</a></li>
+                    <li><a href="#">Partner Panel</a></li>
+                </ul>
+            </div>
+            <div class="fc">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Pricing</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="mailto:support@webvisioninfotech.com">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="fbot">
+            <span>© 2025 MyBusiness Suite. All rights reserved.</span><span>
+                By <a href="#">WEBIXA</a> | <a href="tel:+919512913875">+91 95129 13875</a>
+            </span>
+        </div>
+    </footer>
+
+    <script>
+        // CURSOR
+        const cur = document.getElementById('cur'), cur2 = document.getElementById('cur2');
+        let mx = 0, my = 0, fx = 0, fy = 0;
+        document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cur.style.left = mx + 'px'; cur.style.top = my + 'px' });
+        (function af() { fx += (mx - fx) * .1; fy += (my - fy) * .1; cur2.style.left = fx + 'px'; cur2.style.top = fy + 'px'; requestAnimationFrame(af) })();
+        document.querySelectorAll('a,button').forEach(el => {
+          el.addEventListener('mouseenter', () => { document.body.classList.add('hov'); cur2.style.width = '56px'; cur2.style.height = '56px'; cur2.style.borderColor = 'rgba(241,7,163,.6)' });
+          el.addEventListener('mouseleave', () => { document.body.classList.remove('hov'); cur2.style.width = '38px'; cur2.style.height = '38px'; cur2.style.borderColor = 'rgba(241,7,163,.5)' });
+        });
+
+        // PARTICLES
+        const cvs = document.getElementById('cvs'), ctx = cvs.getContext('2d');
+        let W, H, pts = [];
+        function resize() { W = cvs.width = innerWidth; H = cvs.height = innerHeight }
+        resize(); window.addEventListener('resize', resize);
+        const colors = ['rgba(123,47,247,', 'rgba(241,7,163,', 'rgba(0,212,255,'];
+        for (let i = 0; i < 80; i++)pts.push({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35, r: Math.random() * 1.4 + .4, o: Math.random() * .45 + .1, c: colors[Math.floor(Math.random() * 3)] });
+        (function draw() {
+          ctx.clearRect(0, 0, W, H);
+          pts.forEach(p => { p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fillStyle = p.c + p.o + ')'; ctx.fill() });
+          pts.forEach((a, i) => pts.slice(i + 1).forEach(b => { const d = Math.hypot(a.x - b.x, a.y - b.y); if (d < 110) { ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.strokeStyle = `rgba(123,47,247,${.1 * (1 - d / 110)})`; ctx.lineWidth = .5; ctx.stroke() } }));
+          requestAnimationFrame(draw);
+        })();
+
+        // 3D CARD
+        const card = document.getElementById('card3d');
+        if (card) document.addEventListener('mousemove', e => { const r = card.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, dx = (e.clientX - cx) / cx * 10, dy = (e.clientY - cy) / cy * -8; card.style.transform = `rotateY(${-14 + dx}deg) rotateX(${6 + dy}deg)` });
+
+        // NAV
+        const nav = document.getElementById('nav');
+        window.addEventListener('scroll', () => nav.classList.toggle('s', scrollY > 60));
+
+        // COUNT UP
+        function count(el, end, suf, dur = 2000) { let s = 0, st = end / dur * 16; const t = setInterval(() => { s = Math.min(s + st, end); el.textContent = Math.floor(s) + suf; if (s >= end) clearInterval(t) }, 16) }
+        let counted = false;
+        new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting && !counted) { counted = true; count(document.getElementById('c1'), 500, '+'); count(document.getElementById('c2'), 3, ''); count(document.getElementById('c3'), 99, '%') } }) }, { threshold: .5 }).observe(document.getElementById('c1'));
+
+        // MARQUEE
+        const mqitems = ['Sales Management', 'Payment Tracking', 'Income & Expenses', 'Birthday Reminders', 'Team Targets', 'Export to Excel', 'Real-Time Reports', 'Role-Based Access', 'Partner Panel', 'Team Dashboard', 'Profit Tracking', 'Party Management'];
+        const mqt = document.getElementById('mqt');
+        if (mqt) { [...mqitems, ...mqitems].forEach(t => { const d = document.createElement('div'); d.className = 'mq-item'; d.innerHTML = t + '<span class="mq-sep"></span>'; mqt.appendChild(d) }) }
+
+        // SLIDER
+        const testimonials = [
+          { q: 'MyBusiness Suite ne hamara pura business badal diya! Ab hum targets track karte hain aur team ki performance instantly dekh sakte hain.', name: 'Rajesh Mehta', role: 'MD, Mehta & Sons', init: 'RM' },
+          { q: 'Team targets aur birthday reminders — ye features ek game changer hain. Ek bhi party ka birthday miss nahi kiya pichhle 6 mahine mein.', name: 'Priya Shah', role: 'Owner, Shah Traders', init: 'PS' },
+          { q: 'Income-expense tracker se ab hume pata hai ki actual profit kitna hai. Pehle sirf andaza lagata tha, ab data dekh ke decision leta hoon.', name: 'Amit Patel', role: 'CEO, Patel Pharma', init: 'AP' },
+          { q: 'Sales report export karna itna aasaan pehle kabhi nahi tha. Ek click mein Excel aa jaata hai — superb feature!', name: 'Neha Gupta', role: 'Partner, Gupta Associates', init: 'NG' },
+          { q: 'Payment tracking module ne humari collection efficiency 40% badha di. Pending dues ab kabhi nahi chhutte.', name: 'Suresh Kumar', role: 'Director, Krishna Stores', init: 'SK' },
+        ];
+        const stk = document.getElementById('stk'), sdts = document.getElementById('sdts');
+        let si = 0;
+        if (stk) {
+          testimonials.forEach((s, i) => {
+            const el = document.createElement('div'); el.className = 'slide';
+            el.innerHTML = `<div class="s-stars">★★★★★</div><div class="s-qt">"</div><p class="s-txt">${s.q}</p><div class="s-pers"><div class="s-av">${s.init}</div><div><div class="s-nm">${s.name}</div><div class="s-rl">${s.role}</div></div></div>`;
+            stk.appendChild(el);
+            const dot = document.createElement('div'); dot.className = 'sdot' + (i === 0 ? ' a' : ''); dot.onclick = () => go(i); sdts.appendChild(dot);
+          });
+          function go(n) { si = n; stk.style.transform = `translateX(-${n * 388}px)`; document.querySelectorAll('.sdot').forEach((d, i) => d.classList.toggle('a', i === n)) }
+          document.getElementById('spv').onclick = () => go((si - 1 + testimonials.length) % testimonials.length);
+          document.getElementById('snx').onclick = () => go((si + 1) % testimonials.length);
+          setInterval(() => go((si + 1) % testimonials.length), 4500);
+        }
+
+        // MODULE TABS
+        function mswitch(n) { document.querySelectorAll('.mtab').forEach((t, i) => t.classList.toggle('a', i === n));['mc0', 'mc1', 'mc2'].forEach((id, i) => document.getElementById(id).classList.toggle('a', i === n)) }
+
+        // REVEAL
+        const rvObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vi'); rvObs.unobserve(e.target) } }), { threshold: .08 });
+        document.querySelectorAll('.rv').forEach(el => rvObs.observe(el));
+    </script>
+</body>
+
+</html>
