@@ -209,6 +209,11 @@
             $('#MonthID').val(data.monthID || data.MonthID);
             $('#MonName').val(data.monName || data.MonName);
             $('#MonthNumber').val(data.monthNumber || data.MonthNumber);
+
+
+            setTimeout(() => {
+        document.getElementById("MonthNumber").focus();
+    }, 100);
         });
     }
 
@@ -221,6 +226,11 @@
         $('#MonthID').val('');
         $('#MonthNumber').val('');
         $('#MonName').val('');
+
+
+            setTimeout(() => {
+        document.getElementById("MonthNumber").focus();
+    }, 100);
     }
 
 

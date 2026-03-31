@@ -72,16 +72,11 @@
                                     <small class="text-danger">* indicates required fields</small>
 
                                     <div class="col-md-6 mb-3">
-                                        <label class="small">User Name <span style="color:red">*</span></label>
+                                        <label class="small">Full Name <span style="color:red">*</span></label>
                                         <input type="text" id="UserName" name="UserName"
                                                class="form-control bg-transparent text-white border-secondary" required />
                                     </div>
 
-                                    <div class="col-md-6 mb-3">
-                                        <label class="small">Password <span style="color:red">*</span></label>
-                                        <input type="text" id="UserPassword" name="UserPassword"
-                                               class="form-control bg-transparent text-white border-secondary" required />
-                                    </div>
 
                                     <div class="col-md-6 mb-3">
                                         <label class="small">Team Name <span style="color:red">*</span></label>
@@ -158,6 +153,12 @@
                                     </div>
 
 
+                                    <div class="col-md-6 mb-3">
+                                        <label class="small">Password <span style="color:red">*</span></label>
+                                        <input type="text" id="UserPassword" name="UserPassword"
+                                               class="form-control bg-transparent text-white border-secondary" required />
+                                    </div>
+
                                 </div>
 
                                 <button type="submit" class="btn btn-primary mt-2">Save</button>
@@ -198,7 +199,7 @@
 
                                     <thead>
                                         <tr>
-                                            <th>User</th>
+                                            <th>Name</th>
                                             <th>Team</th>
                                             <th>Mobile</th>
                                             <th>Email</th>
@@ -320,6 +321,10 @@
             $('#BankName').val(data.bankName || data.BankName);
             $('#AccountNumber').val(data.accountNumber || data.AccountNumber);
             $('#IFSCCode').val(data.ifscCode || data.IFSCCode);
+
+                setTimeout(() => {
+        document.getElementById("UserName").focus();
+    }, 100);
         });
     }
 
@@ -355,6 +360,10 @@
         $('#BankName').val('');
         $('#AccountNumber').val('');
         $('#IFSCCode').val('');
+
+            setTimeout(() => {
+        document.getElementById("UserName").focus();
+    }, 100);
     }
 
 

@@ -58,21 +58,50 @@ namespace WEBIXAProduct.Repository
         {
             using (SqlConnection con = new SqlConnection(_con))
             {
-                string query = @"INSERT INTO tblDailySales
-        (LogDate, TeamID, PartyID, SalesAmount, Remarks)
-        VALUES
-        (@LogDate, @TeamID, @PartyID, @SalesAmount, @Remarks)";
-
-                SqlCommand cmd = new SqlCommand(query, con);
-
-                cmd.Parameters.AddWithValue("@LogDate", DateTime.Now);
-                cmd.Parameters.AddWithValue("@TeamID", model.TeamID);
-                cmd.Parameters.AddWithValue("@PartyID", model.PartyID);
-                cmd.Parameters.AddWithValue("@SalesAmount", model.SalesAmount);
-                cmd.Parameters.AddWithValue("@Remarks", model.Remarks ?? "");
-
                 con.Open();
-                return cmd.ExecuteNonQuery() > 0;
+
+                SqlTransaction trans = con.BeginTransaction();
+
+                try
+                {
+                    // 1. Insert into tblDailySales
+                    string insertQuery = @"INSERT INTO tblDailySales
+            (LogDate, TeamID, PartyID, SalesAmount, Remarks)
+            VALUES
+            (@LogDate, @TeamID, @PartyID, @SalesAmount, @Remarks)";
+
+                    SqlCommand cmd = new SqlCommand(insertQuery, con, trans);
+
+                    cmd.Parameters.AddWithValue("@LogDate", DateTime.Now);
+                    cmd.Parameters.AddWithValue("@TeamID", model.TeamID);
+                    cmd.Parameters.AddWithValue("@PartyID", model.PartyID);
+                    cmd.Parameters.AddWithValue("@SalesAmount", model.SalesAmount);
+                    cmd.Parameters.AddWithValue("@Remarks", model.Remarks ?? "");
+
+                    cmd.ExecuteNonQuery();
+
+                    // 2. Update TotalBusiness in tblSalesParty
+                    string updateQuery = @"UPDATE tblSalesParty
+                                   SET TotalBusiness = ISNULL(TotalBusiness,0) + @SalesAmount
+                                   WHERE PartyID = @PartyID";
+
+                    SqlCommand cmdUpdate = new SqlCommand(updateQuery, con, trans);
+
+                    cmdUpdate.Parameters.AddWithValue("@SalesAmount", model.SalesAmount);
+                    cmdUpdate.Parameters.AddWithValue("@PartyID", model.PartyID);
+
+                    cmdUpdate.ExecuteNonQuery();
+
+                    // Commit both
+                    trans.Commit();
+
+                    return true;
+                }
+                catch
+                {
+                    trans.Rollback();
+                    return false;
+                }
             }
         }
 

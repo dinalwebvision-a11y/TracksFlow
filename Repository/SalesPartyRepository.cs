@@ -19,7 +19,7 @@ namespace WEBIXAProduct.Repository
 
             using (SqlConnection con = new SqlConnection(_con))
             {
-                SqlCommand cmd = new SqlCommand("SELECT * FROM tblSalesParty WHERE IsDisable = 0", con);
+                SqlCommand cmd = new SqlCommand("SELECT * FROM tblSalesParty WHERE IsDisable = 0 ORDER BY PartyName ASC", con);
                 con.Open();
 
                 SqlDataReader dr = cmd.ExecuteReader();

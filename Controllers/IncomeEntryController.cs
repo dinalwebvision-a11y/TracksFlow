@@ -25,6 +25,17 @@ namespace WEBIXAProduct.Controllers
 
                 return View(vm);
             }
+        public IActionResult Edit(int id)
+        {
+            var data = _repo.GetById(id);
+
+            if (data == null)
+            {
+                return NotFound();
+            }
+
+            return Json(data);
+        }
 
         [HttpPost]
         public IActionResult Save(AccountVM vm)
@@ -33,16 +44,27 @@ namespace WEBIXAProduct.Controllers
 
             if (customerId == null)
             {
-                return RedirectToAction("Login", "Account"); // safety
+                return RedirectToAction("Login", "Account");
             }
 
             vm.Account.CustomerID = customerId.Value;
 
-            _repo.Insert(vm.Account);
+            if (vm.Account.LogID == 0)
+            {
+                // INSERT
+                _repo.Insert(vm.Account);
+                TempData["Success"] = "Data added successfully!";
+            }
+            else
+            {
+                // UPDATE
+                _repo.Update(vm.Account);
+                TempData["Success"] = "Data updated successfully!";
+            }
 
-            TempData["Success"] = "Data added successfully!";
             return RedirectToAction("IncomeEntry");
         }
+
 
         public IActionResult ExpenseEntry()
         {

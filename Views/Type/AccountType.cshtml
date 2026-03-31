@@ -228,6 +228,10 @@
         document.getElementById("TypeID").value = "";
         document.getElementById("TypeName").value = "";
         document.getElementById("TypeMode").value = "";
+
+            setTimeout(() => {
+        document.getElementById("TypeName").focus();
+    }, 100);
     });
 </script>
 
@@ -253,6 +257,10 @@
             $('#TypeID').val(data.typeID || data.TypeID);
             $('#TypeName').val(data.typeName || data.TypeName);
             $('#TypeMode').val(mode);
+
+            setTimeout(() => {
+        document.getElementById("TypeName").focus();
+    }, 100);
         });
     }
 

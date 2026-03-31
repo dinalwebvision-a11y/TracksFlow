@@ -184,6 +184,11 @@
         $.get('/Year/Edit/' + id, function (data) {
             $('#YearID').val(data.yearID || data.YearID);
             $('#YearNo').val(data.yearNo || data.YearNo);
+
+
+            setTimeout(() => {
+        document.getElementById("YearNo").focus();
+    }, 100);
         });
     }
 
@@ -193,6 +198,11 @@
         // Reset fields
         $('#YearID').val('');
         $('#YearNo').val('');
+
+
+            setTimeout(() => {
+        document.getElementById("YearNo").focus();
+    }, 100);
     }
 
 

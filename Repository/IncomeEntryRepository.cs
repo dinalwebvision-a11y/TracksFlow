@@ -89,6 +89,58 @@ namespace WEBIXAProduct.Repository
             }
         }
 
+        public AccountModel GetById(int id)
+        {
+            using (SqlConnection con = new SqlConnection(_con))
+            {
+                string query = @"SELECT LogID, TypeID, Amount, Remarks
+                         FROM TblAccount
+                         WHERE LogID = @LogID";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.AddWithValue("@LogID", id);
+
+                con.Open();
+                SqlDataReader reader = cmd.ExecuteReader();
+
+                if (reader.Read())
+                {
+                    return new AccountModel
+                    {
+                        LogID = Convert.ToInt32(reader["LogID"]),
+                        TypeID = Convert.ToInt32(reader["TypeID"]),
+                        Amount = Convert.ToDecimal(reader["Amount"]),
+                        Remarks = reader["Remarks"].ToString()
+                    };
+                }
+            }
+
+            return null;
+        }
+
+        public bool Update(AccountModel model)
+        {
+            using (SqlConnection con = new SqlConnection(_con))
+            {
+                string query = @"UPDATE TblAccount
+                         SET TypeID = @TypeID,
+                             Amount = @Amount,
+                             Remarks = @Remarks
+                         WHERE LogID = @LogID";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+
+                cmd.Parameters.AddWithValue("@LogID", model.LogID);
+                cmd.Parameters.AddWithValue("@TypeID", model.TypeID);
+                cmd.Parameters.AddWithValue("@Amount", model.Amount);
+                cmd.Parameters.AddWithValue("@Remarks", model.Remarks ?? "");
+
+                con.Open();
+                return cmd.ExecuteNonQuery() > 0;
+            }
+        }
+
+
         public List<AccountModel> GetIncomeAll()
         {
             List<AccountModel> list = new List<AccountModel>();

@@ -76,7 +76,7 @@
                                         </label>
                                         <input type="text" id="PartyName" name="PartyName"
                                                class="form-control bg-transparent text-white border-secondary"
-                                               required />
+                                               required autofocus/>
                                     </div>
                                     <div class="col-md-6 mb-3">
                                         <label class="small">Mobile <span style="color:red;">*</span></label>
@@ -102,9 +102,9 @@
                                     </div>
 
                                     <div class="col-md-6 mb-3">
-                                        <label class="small">GST Number <span style="color:red;">*</span></label>
+                                        <label class="small">GST Number</label>
                                         <input type="text" id="GSTNumber" name="GSTNumber"
-                                               class="form-control bg-transparent text-white border-secondary" required />
+                                               class="form-control bg-transparent text-white border-secondary" />
                                     </div>
 
                                     <div class="col-md-6 mb-3">
@@ -254,6 +254,11 @@
             $('#GSTNumber').val(data.gstNumber || data.GSTNumber);
             $('#DOB').val(data.dob ? data.dob.split('T')[0] : '');
             $('#OfficeAddress').val(data.officeAddress || data.OfficeAddress);
+
+                setTimeout(() => {
+        document.getElementById("PartyName").focus();
+    }, 100);
+
         });
     }
 
@@ -271,6 +276,11 @@
         $('#GSTNumber').val('');
         $('#DOB').val('');
         $('#OfficeAddress').val('');
+
+            setTimeout(() => {
+        document.getElementById("PartyName").focus();
+    }, 100);
+
     }
 
 

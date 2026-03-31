@@ -7,6 +7,8 @@ namespace WEBIXAProduct.Repository.IRepository
         List<TypeModel> GetIncomeTypes();
         List<TypeModel> GetExpenseTypes();
         void Insert(AccountModel model);
+        bool Update(AccountModel model);
+        AccountModel GetById(int id);
         List<AccountModel> GetIncomeAll();
         List<AccountModel> GetExpenseAll();
         bool IncomeDelete(int logId, int customerId);

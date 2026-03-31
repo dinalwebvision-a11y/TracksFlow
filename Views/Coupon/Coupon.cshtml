@@ -205,6 +205,11 @@
             $('#CouponName').val(data.couponName || data.CouponName);
             $('#Discount').val(data.discount || data.Discount);
             $('#ExpiredDate').val(data.expiredDate.split('T')[0]);
+
+
+            setTimeout(() => {
+        document.getElementById("CouponName").focus();
+    }, 100);
         });
     }
 
@@ -218,6 +223,11 @@
         $('#CouponName').val('');
         $('#Discount').val('');
         $('#ExpiredDate').val('');
+
+
+            setTimeout(() => {
+        document.getElementById("CouponName").focus();
+    }, 100);
     }
 
 

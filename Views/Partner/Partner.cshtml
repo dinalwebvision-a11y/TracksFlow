@@ -261,6 +261,11 @@
             $('#AdharNumber').val(data.adharNumber);
             $('#PanNumber').val(data.panNumber);
             $('#PartnerPer').val(data.partnerPer);
+
+
+            setTimeout(() => {
+        document.getElementById("PartnerName").focus();
+    }, 100);
         });
     }
 
@@ -281,6 +286,11 @@
         $('#AdharNumber').val('');
         $('#PanNumber').val('');
         $('#PartnerPer').val('');
+
+
+            setTimeout(() => {
+        document.getElementById("PartnerName").focus();
+    }, 100);
     }
 
 

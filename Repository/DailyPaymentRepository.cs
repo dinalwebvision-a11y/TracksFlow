@@ -72,6 +72,8 @@ namespace WEBIXAProduct.Repository
                 cmd.Parameters.AddWithValue("@Remarks", model.Remarks ?? "");
 
                 con.Open();
+
+
                 return cmd.ExecuteNonQuery() > 0;
             }
         }

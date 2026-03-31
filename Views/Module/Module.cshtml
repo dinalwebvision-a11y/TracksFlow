@@ -211,6 +211,11 @@
             $('#ModuleID').val(data.moduleID || data.ModuleID);
             $('#ModuleName').val(data.moduleName || data.ModuleName);
             $('#Price').val(data.price || data.Price);
+
+
+            setTimeout(() => {
+        document.getElementById("ModuleName").focus();
+    }, 100);
         })
         .fail(function (err) {
             console.log("Error:", err);
@@ -226,6 +231,10 @@
         $('#ModuleID').val('');
         $('#ModuleName').val('');
         $('#Price').val('');
+
+            setTimeout(() => {
+        document.getElementById("ModuleName").focus();
+    }, 100);
     }
 
 
