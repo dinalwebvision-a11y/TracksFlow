@@ -71,7 +71,36 @@ namespace WEBIXAProduct.Controllers
 
         public IActionResult Dashboard()
         {
-            return View();
+            int customerId = HttpContext.Session.GetInt32("CustomerID") ?? 0;
+            SalesChartVM vm = new SalesChartVM
+            {
+                TargetVsAchieved = _repo.GetTargetVsAchieved(customerId),
+                TeamContribution = _repo.GetTeamContribution(customerId),
+                PartyContribution = _repo.GetPartyContribution(customerId),
+
+                TotalTarget = _repo.GetTotalTarget(customerId),
+                TotalAchieved = _repo.GetTotalAchieved(customerId),
+                TotalSales = _repo.GetTotalSales(customerId),
+
+                TargetVsAchievedPayment = _repo.GetPaymentTargetVsAchieved(customerId),
+                TeamContributionPayment = _repo.GetPaymentTeamContribution(customerId),
+                PartyContributionPayment = _repo.GetPaymentPartyContribution(customerId),
+
+                TotalTargetPayment = _repo.GetTotalPaymentTarget(customerId),
+                TotalAchievedPayment = _repo.GetTotalPaymentAchieved(customerId),
+                TotalSalesPayment = _repo.GetTotalPaymentSales(customerId),
+
+                        // ✅ Accounting
+                IncomeVsExpense = _repo.GetIncomeVsExpense(customerId),
+                IncomeCategory = _repo.GetIncomeCategoryWise(customerId),
+                ExpenseCategory = _repo.GetExpenseCategoryWise(customerId),
+
+                TotalIncome = _repo.GetTotalIncome(customerId),
+                TotalExpense = _repo.GetTotalExpense(customerId)
+
+            };
+
+            return View(vm);
         }
 
     }

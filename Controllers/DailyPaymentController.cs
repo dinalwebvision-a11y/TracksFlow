@@ -17,8 +17,18 @@ namespace WEBIXAProduct.Controllers
         }
         public IActionResult AddDailyPayment()
         {
+            int teamId = HttpContext.Session.GetInt32("TeamID") ?? 0;
+
+
             var list = _repo.GetAll(); // this includes PartyName via JOIN
             ViewBag.PartyList = _partyRepo.GetAll(); // fetch from tblSalesParty
+
+            var dashboard = _repo.GetCurrentMonthTarget(teamId);
+
+            ViewBag.Target = dashboard.TargetAmount;
+            ViewBag.Achieved = dashboard.Achieved;
+            ViewBag.Percentage = dashboard.AchievedPer;
+
             return View(list);
         }
         [HttpPost]

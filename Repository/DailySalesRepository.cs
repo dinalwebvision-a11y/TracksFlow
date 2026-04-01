@@ -13,25 +13,27 @@ namespace WEBIXAProduct.Repository
             _con = configuration.GetConnectionString("CRMDatabase");
         }
 
-        public List<SalesLog> GetAll()
+        public List<SalesLog> GetAll(int teamId)
         {
             List<SalesLog> list = new List<SalesLog>();
 
             using (SqlConnection con = new SqlConnection(_con))
             {
                 string query = @"SELECT 
-                            l.LogID,
-                            l.LogDate,
-                            l.TeamID,
-                            l.PartyID,
-                            p.PartyName,
-                            l.SalesAmount,
-                            l.Remarks
-                         FROM tblDailySales l
-                         INNER JOIN tblSalesParty p 
-                         ON l.PartyID = p.PartyID";
+                        l.LogID,
+                        l.LogDate,
+                        l.TeamID,
+                        l.PartyID,
+                        p.PartyName,
+                        l.SalesAmount,
+                        l.Remarks
+                     FROM tblDailySales l
+                     INNER JOIN tblSalesParty p 
+                        ON l.PartyID = p.PartyID
+                     WHERE l.TeamID = @TeamID";   // ✅ FILTER ADDED
 
                 SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.AddWithValue("@TeamID", teamId); // ✅ PARAMETER
 
                 con.Open();
                 SqlDataReader reader = cmd.ExecuteReader();
@@ -44,7 +46,7 @@ namespace WEBIXAProduct.Repository
                         LogDate = Convert.ToDateTime(reader["LogDate"]),
                         TeamID = Convert.ToInt32(reader["TeamID"]),
                         PartyID = Convert.ToInt32(reader["PartyID"]),
-                        PartyName = reader["PartyName"].ToString(), // 👈 ADD THIS
+                        PartyName = reader["PartyName"].ToString(),
                         SalesAmount = Convert.ToDecimal(reader["SalesAmount"]),
                         Remarks = reader["Remarks"].ToString()
                     });
@@ -53,7 +55,6 @@ namespace WEBIXAProduct.Repository
 
             return list;
         }
-
         public bool Insert(SalesLog model)
         {
             using (SqlConnection con = new SqlConnection(_con))
@@ -66,9 +67,9 @@ namespace WEBIXAProduct.Repository
                 {
                     // 1. Insert into tblDailySales
                     string insertQuery = @"INSERT INTO tblDailySales
-            (LogDate, TeamID, PartyID, SalesAmount, Remarks)
-            VALUES
-            (@LogDate, @TeamID, @PartyID, @SalesAmount, @Remarks)";
+                (LogDate, TeamID, PartyID, SalesAmount, Remarks)
+                VALUES
+                (@LogDate, @TeamID, @PartyID, @SalesAmount, @Remarks)";
 
                     SqlCommand cmd = new SqlCommand(insertQuery, con, trans);
 
@@ -81,18 +82,44 @@ namespace WEBIXAProduct.Repository
                     cmd.ExecuteNonQuery();
 
                     // 2. Update TotalBusiness in tblSalesParty
-                    string updateQuery = @"UPDATE tblSalesParty
-                                   SET TotalBusiness = ISNULL(TotalBusiness,0) + @SalesAmount
-                                   WHERE PartyID = @PartyID";
+                    string updateParty = @"UPDATE tblSalesParty
+                                  SET TotalBusiness = ISNULL(TotalBusiness,0) + @SalesAmount
+                                  WHERE PartyID = @PartyID";
 
-                    SqlCommand cmdUpdate = new SqlCommand(updateQuery, con, trans);
+                    SqlCommand cmdUpdateParty = new SqlCommand(updateParty, con, trans);
+                    cmdUpdateParty.Parameters.AddWithValue("@SalesAmount", model.SalesAmount);
+                    cmdUpdateParty.Parameters.AddWithValue("@PartyID", model.PartyID);
 
-                    cmdUpdate.Parameters.AddWithValue("@SalesAmount", model.SalesAmount);
-                    cmdUpdate.Parameters.AddWithValue("@PartyID", model.PartyID);
+                    cmdUpdateParty.ExecuteNonQuery();
 
-                    cmdUpdate.ExecuteNonQuery();
+                    // 3. Update tblTarget (Achieved)
+                    string updateTarget = @"
+UPDATE t
+SET 
+    t.Achieved = ISNULL(t.Achieved,0) + @SalesAmount,
+    t.AchievedPer = 
+        CASE 
+            WHEN t.TargetAmount = 0 THEN 0
+            ELSE ((ISNULL(t.Achieved,0) + @SalesAmount) * 100.0) / t.TargetAmount
+        END
+FROM tblTarget t
+JOIN tblYear y ON t.YearID = y.YearID
+JOIN tblMonth m ON t.MonthID = m.MonthID
+WHERE t.TeamID = @TeamID
+AND m.MonthNumber = @MonthNumber
+AND y.YearNo = @YearNo";
 
-                    // Commit both
+                    SqlCommand cmdTarget = new SqlCommand(updateTarget, con, trans);
+
+                    cmdTarget.Parameters.AddWithValue("@SalesAmount", model.SalesAmount);
+                    cmdTarget.Parameters.AddWithValue("@TeamID", model.TeamID);
+                    cmdTarget.Parameters.AddWithValue("@MonthNumber", DateTime.Now.Month);
+                    cmdTarget.Parameters.AddWithValue("@YearNo", DateTime.Now.Year);
+
+                    cmdTarget.ExecuteNonQuery();
+
+
+                    // Commit
                     trans.Commit();
 
                     return true;
@@ -104,6 +131,45 @@ namespace WEBIXAProduct.Repository
                 }
             }
         }
+        public SalesLogVM GetCurrentMonthTarget(int teamId)
+        {
+            using (SqlConnection con = new SqlConnection(_con))
+            {
+                string query = @"
+SELECT 
+    t.TargetAmount,
+    t.Achieved,
+    t.AchievedPer
+FROM tblTarget t
+JOIN tblMonth m ON t.MonthID = m.MonthID
+JOIN tblYear y ON t.YearID = y.YearID
+WHERE t.TeamID = @TeamID
+AND m.MonthNumber = @MonthNumber
+AND y.YearNo = @YearNo";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+
+                cmd.Parameters.AddWithValue("@TeamID", teamId);
+                cmd.Parameters.AddWithValue("@MonthNumber", DateTime.Now.Month);
+                cmd.Parameters.AddWithValue("@YearNo", DateTime.Now.Year);
+
+                con.Open();
+
+                SqlDataReader dr = cmd.ExecuteReader();
+
+                SalesLogVM vm = new SalesLogVM();
+
+                if (dr.Read())
+                {
+                    vm.TargetAmount = Convert.ToDecimal(dr["TargetAmount"]);
+                    vm.Achieved = Convert.ToDecimal(dr["Achieved"]);
+                    vm.AchievedPer = Convert.ToDecimal(dr["AchievedPer"]);
+                }
+
+                return vm;
+            }
+        }
+
 
     }
 }

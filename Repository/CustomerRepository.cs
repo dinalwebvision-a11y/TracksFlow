@@ -121,6 +121,549 @@ namespace WEBIXAProduct.Repository
             }
         }
 
-    }
 
+        public ChartDataVM GetTargetVsAchieved(int customerId)
+        {
+            ChartDataVM data = new ChartDataVM()
+            {
+                Labels = new List<string>(),
+                Values = new List<decimal>()
+            };
+
+            using (SqlConnection con = new SqlConnection(_con))
+            {
+                string query = @"
+        SELECT 
+            SUM(t.TargetAmount) AS TotalTarget,
+            SUM(t.Achieved) AS TotalAchieved
+        FROM tblTarget t
+        INNER JOIN tblSalesTeam st ON t.TeamID = st.TeamID
+        WHERE st.CustomerID = @CustomerID
+        AND t.MonthID = (
+            SELECT MonthID FROM tblMonth WHERE MonthNumber = MONTH(GETDATE())
+        )
+        AND t.YearID = (
+            SELECT YearID FROM tblYear WHERE YearNo = YEAR(GETDATE())
+        )";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.AddWithValue("@CustomerID", customerId);
+
+                con.Open();
+                SqlDataReader dr = cmd.ExecuteReader();
+
+                if (dr.Read())
+                {
+                    decimal target = dr["TotalTarget"] != DBNull.Value ? Convert.ToDecimal(dr["TotalTarget"]) : 0;
+                    decimal achieved = dr["TotalAchieved"] != DBNull.Value ? Convert.ToDecimal(dr["TotalAchieved"]) : 0;
+
+                    data.Labels.Add("Achieved");
+                    data.Values.Add(achieved);
+
+                    data.Labels.Add("Remaining");
+                    data.Values.Add(target - achieved);
+                }
+            }
+
+            return data;
+        }
+        public ChartDataVM GetTeamContribution(int customerId)
+        {
+            ChartDataVM data = new ChartDataVM()
+            {
+                Labels = new List<string>(),
+                Values = new List<decimal>()
+            };
+
+            using (SqlConnection con = new SqlConnection(_con))
+            {
+                string query = @"
+        SELECT st.UserName, SUM(t.Achieved) AS TotalAchieved
+        FROM tblTarget t
+        INNER JOIN tblSalesTeam st ON t.TeamID = st.TeamID
+        WHERE st.CustomerID = @CustomerID
+        AND t.MonthID = (
+            SELECT MonthID FROM tblMonth WHERE MonthNumber = MONTH(GETDATE())
+        )
+        AND t.YearID = (
+            SELECT YearID FROM tblYear WHERE YearNo = YEAR(GETDATE())
+        )
+        GROUP BY st.UserName";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.AddWithValue("@CustomerID", customerId);
+
+                con.Open();
+                SqlDataReader dr = cmd.ExecuteReader();
+
+                while (dr.Read())
+                {
+                    data.Labels.Add(dr["UserName"].ToString());
+                    data.Values.Add(Convert.ToDecimal(dr["TotalAchieved"]));
+                }
+            }
+
+            return data;
+        }
+        public ChartDataVM GetPartyContribution(int customerId)
+        {
+            ChartDataVM data = new ChartDataVM()
+            {
+                Labels = new List<string>(),
+                Values = new List<decimal>()
+            };
+
+            using (SqlConnection con = new SqlConnection(_con))
+            {
+                string query = @"
+        SELECT sp.PartyName, SUM(ds.SalesAmount) AS TotalSales
+        FROM tblDailySales ds
+        INNER JOIN tblSalesParty sp ON ds.PartyID = sp.PartyID
+        INNER JOIN tblSalesTeam st ON ds.TeamID = st.TeamID
+        INNER JOIN tblTarget t ON ds.TeamID = t.TeamID
+        WHERE st.CustomerID = @CustomerID
+        AND t.MonthID = (
+            SELECT MonthID FROM tblMonth WHERE MonthNumber = MONTH(GETDATE())
+        )
+        AND t.YearID = (
+            SELECT YearID FROM tblYear WHERE YearNo = YEAR(GETDATE())
+        )
+        GROUP BY sp.PartyName";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.AddWithValue("@CustomerID", customerId);
+
+                con.Open();
+                SqlDataReader dr = cmd.ExecuteReader();
+
+                while (dr.Read())
+                {
+                    data.Labels.Add(dr["PartyName"].ToString());
+                    data.Values.Add(Convert.ToDecimal(dr["TotalSales"]));
+                }
+            }
+
+            return data;
+        }
+        public decimal GetTotalTarget(int customerId)
+        {
+            using (SqlConnection con = new SqlConnection(_con))
+            {
+                string query = @"
+        SELECT ISNULL(SUM(t.TargetAmount), 0)
+        FROM tblTarget t
+        INNER JOIN tblSalesTeam st ON t.TeamID = st.TeamID
+        WHERE st.CustomerID = @CustomerID
+        AND t.MonthID = (SELECT MonthID FROM tblMonth WHERE MonthNumber = MONTH(GETDATE()))
+        AND t.YearID = (SELECT YearID FROM tblYear WHERE YearNo = YEAR(GETDATE()))";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.AddWithValue("@CustomerID", customerId);
+
+                con.Open();
+                return Convert.ToDecimal(cmd.ExecuteScalar());
+            }
+        }
+        public decimal GetTotalAchieved(int customerId)
+        {
+            using (SqlConnection con = new SqlConnection(_con))
+            {
+                string query = @"
+        SELECT ISNULL(SUM(t.Achieved), 0)
+        FROM tblTarget t
+        INNER JOIN tblSalesTeam st ON t.TeamID = st.TeamID
+        WHERE st.CustomerID = @CustomerID
+        AND t.MonthID = (SELECT MonthID FROM tblMonth WHERE MonthNumber = MONTH(GETDATE()))
+        AND t.YearID = (SELECT YearID FROM tblYear WHERE YearNo = YEAR(GETDATE()))";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.AddWithValue("@CustomerID", customerId);
+
+                con.Open();
+                return Convert.ToDecimal(cmd.ExecuteScalar());
+            }
+        }
+        public decimal GetTotalSales(int customerId)
+        {
+            using (SqlConnection con = new SqlConnection(_con))
+            {
+                string query = @"
+        SELECT ISNULL(SUM(ds.SalesAmount),0)
+        FROM tblDailySales ds
+        INNER JOIN tblSalesTeam st ON ds.TeamID = st.TeamID
+        INNER JOIN tblTarget t ON ds.TeamID = t.TeamID
+        WHERE st.CustomerID = @CustomerID
+        AND t.MonthID = (SELECT MonthID FROM tblMonth WHERE MonthNumber = MONTH(GETDATE()))
+        AND t.YearID = (SELECT YearID FROM tblYear WHERE YearNo = YEAR(GETDATE()))";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.AddWithValue("@CustomerID", customerId);
+
+                con.Open();
+                return Convert.ToDecimal(cmd.ExecuteScalar());
+            }
+        }
+        public PaymentDataVM GetPaymentTargetVsAchieved(int customerId)
+        {
+            PaymentDataVM data = new PaymentDataVM()
+            {
+                Labels = new List<string>(),
+                Values = new List<decimal>()
+            };
+
+            using (SqlConnection con = new SqlConnection(_con))
+            {
+                string query = @"
+        SELECT 
+            SUM(t.TargetAmount) AS TotalTarget,
+            SUM(t.Achieved) AS TotalAchieved
+        FROM tblPaymentTarget t
+        INNER JOIN tblSalesTeam st ON t.TeamID = st.TeamID
+        WHERE st.CustomerID = @CustomerID
+        AND t.MonthID = (
+            SELECT MonthID FROM tblMonth WHERE MonthNumber = MONTH(GETDATE())
+        )
+        AND t.YearID = (
+            SELECT YearID FROM tblYear WHERE YearNo = YEAR(GETDATE())
+        )";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.AddWithValue("@CustomerID", customerId);
+
+                con.Open();
+                SqlDataReader dr = cmd.ExecuteReader();
+
+                if (dr.Read())
+                {
+                    decimal target = dr["TotalTarget"] != DBNull.Value ? Convert.ToDecimal(dr["TotalTarget"]) : 0;
+                    decimal achieved = dr["TotalAchieved"] != DBNull.Value ? Convert.ToDecimal(dr["TotalAchieved"]) : 0;
+
+                    data.Labels.Add("Achieved");
+                    data.Values.Add(achieved);
+
+                    data.Labels.Add("Remaining");
+                    data.Values.Add(target - achieved);
+                }
+            }
+
+            return data;
+        }
+        public PaymentDataVM GetPaymentTeamContribution(int customerId)
+        {
+            PaymentDataVM data = new PaymentDataVM()
+            {
+                Labels = new List<string>(),
+                Values = new List<decimal>()
+            };
+
+            using (SqlConnection con = new SqlConnection(_con))
+            {
+                string query = @"
+        SELECT pt.UserName, SUM(t.Achieved) AS TotalAchieved
+        FROM tblPaymentTarget t
+        INNER JOIN tblPaymentTeam pt ON t.TeamID = pt.TeamID
+        INNER JOIN tblSalesTeam st ON t.TeamID = st.TeamID
+        WHERE st.CustomerID = @CustomerID
+        AND t.MonthID = (
+            SELECT MonthID FROM tblMonth WHERE MonthNumber = MONTH(GETDATE())
+        )
+        AND t.YearID = (
+            SELECT YearID FROM tblYear WHERE YearNo = YEAR(GETDATE())
+        )
+        GROUP BY pt.UserName";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.AddWithValue("@CustomerID", customerId);
+
+                con.Open();
+                SqlDataReader dr = cmd.ExecuteReader();
+
+                while (dr.Read())
+                {
+                    data.Labels.Add(dr["UserName"].ToString());
+                    data.Values.Add(Convert.ToDecimal(dr["TotalAchieved"]));
+                }
+            }
+
+            return data;
+        }
+        public PaymentDataVM GetPaymentPartyContribution(int customerId)
+        {
+            PaymentDataVM data = new PaymentDataVM()
+            {
+                Labels = new List<string>(),
+                Values = new List<decimal>()
+            };
+
+            using (SqlConnection con = new SqlConnection(_con))
+            {
+                string query = @"
+        SELECT 
+            sp.PartyName, 
+            SUM(dp.PaymentAmount) AS TotalSales
+        FROM tblDailyPayment dp
+        INNER JOIN tblSalesParty sp ON dp.PartyID = sp.PartyID
+        INNER JOIN tblSalesTeam st ON dp.TeamID = st.TeamID
+        INNER JOIN tblPaymentTarget t ON dp.TeamID = t.TeamID
+        WHERE st.CustomerID = @CustomerID
+        AND t.MonthID = (
+            SELECT MonthID FROM tblMonth WHERE MonthNumber = MONTH(GETDATE())
+        )
+        AND t.YearID = (
+            SELECT YearID FROM tblYear WHERE YearNo = YEAR(GETDATE())
+        )
+        GROUP BY sp.PartyName";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.AddWithValue("@CustomerID", customerId);
+
+                con.Open();
+                SqlDataReader dr = cmd.ExecuteReader();
+
+                while (dr.Read())
+                {
+                    data.Labels.Add(dr["PartyName"].ToString());
+                    data.Values.Add(Convert.ToDecimal(dr["TotalSales"]));
+                }
+            }
+
+            return data;
+        }
+        public decimal GetTotalPaymentTarget(int customerId)
+        {
+            using (SqlConnection con = new SqlConnection(_con))
+            {
+                string query = @"
+        SELECT ISNULL(SUM(t.TargetAmount), 0)
+        FROM tblPaymentTarget t
+        INNER JOIN tblSalesTeam st ON t.TeamID = st.TeamID
+        WHERE st.CustomerID = @CustomerID
+        AND t.MonthID = (
+            SELECT MonthID FROM tblMonth WHERE MonthNumber = MONTH(GETDATE())
+        )
+        AND t.YearID = (
+            SELECT YearID FROM tblYear WHERE YearNo = YEAR(GETDATE())
+        )";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.AddWithValue("@CustomerID", customerId);
+
+                con.Open();
+                return Convert.ToDecimal(cmd.ExecuteScalar());
+            }
+        }
+        public decimal GetTotalPaymentAchieved(int customerId)
+        {
+            using (SqlConnection con = new SqlConnection(_con))
+            {
+                string query = @"
+        SELECT ISNULL(SUM(t.Achieved), 0)
+        FROM tblPaymentTarget t
+        INNER JOIN tblSalesTeam st ON t.TeamID = st.TeamID
+        WHERE st.CustomerID = @CustomerID
+        AND t.MonthID = (
+            SELECT MonthID FROM tblMonth WHERE MonthNumber = MONTH(GETDATE())
+        )
+        AND t.YearID = (
+            SELECT YearID FROM tblYear WHERE YearNo = YEAR(GETDATE())
+        )";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.AddWithValue("@CustomerID", customerId);
+
+                con.Open();
+                return Convert.ToDecimal(cmd.ExecuteScalar());
+            }
+        }
+        public decimal GetTotalPaymentSales(int customerId)
+        {
+            using (SqlConnection con = new SqlConnection(_con))
+            {
+                string query = @"
+        SELECT ISNULL(SUM(dp.PaymentAmount), 0)
+        FROM tblDailyPayment dp
+        INNER JOIN tblSalesTeam st ON dp.TeamID = st.TeamID
+        INNER JOIN tblPaymentTarget t ON dp.TeamID = t.TeamID
+        WHERE st.CustomerID = @CustomerID
+        AND t.MonthID = (
+            SELECT MonthID FROM tblMonth WHERE MonthNumber = MONTH(GETDATE())
+        )
+        AND t.YearID = (
+            SELECT YearID FROM tblYear WHERE YearNo = YEAR(GETDATE())
+        )";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.AddWithValue("@CustomerID", customerId);
+
+                con.Open();
+                return Convert.ToDecimal(cmd.ExecuteScalar());
+            }
+        }
+
+
+        public AccountentryVM GetIncomeVsExpense(int customerId)
+        {
+            AccountentryVM data = new AccountentryVM()
+            {
+                Labels = new List<string>(),
+                Values = new List<decimal>()
+            };
+
+            using (SqlConnection con = new SqlConnection(_con))
+            {
+                string query = @"
+            SELECT 
+                t.TypeMode,
+                ISNULL(SUM(l.Amount),0) AS TotalAmount
+            FROM tblAccount l
+            INNER JOIN tblType t ON l.TypeID = t.TypeID
+            WHERE l.CustomerID = @CustomerID
+            GROUP BY t.TypeMode";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.AddWithValue("@CustomerID", customerId);
+
+                con.Open();
+                SqlDataReader dr = cmd.ExecuteReader();
+
+                decimal income = 0;
+                decimal expense = 0;
+
+                while (dr.Read())
+                {
+                    string mode = dr["TypeMode"].ToString();
+                    decimal amount = Convert.ToDecimal(dr["TotalAmount"]);
+
+                    if (mode == "Income")
+                        income = amount;
+                    else if (mode == "Expense")
+                        expense = amount;
+                }
+
+                data.Labels.Add("Income");
+                data.Values.Add(income);
+
+                data.Labels.Add("Expense");
+                data.Values.Add(expense);
+            }
+
+            return data;
+        }
+
+        // ✅ 2. Income Category-wise
+        public AccountentryVM GetIncomeCategoryWise(int customerId)
+        {
+            AccountentryVM data = new AccountentryVM()
+            {
+                Labels = new List<string>(),
+                Values = new List<decimal>()
+            };
+
+            using (SqlConnection con = new SqlConnection(_con))
+            {
+                string query = @"
+            SELECT 
+                t.TypeName,
+                ISNULL(SUM(l.Amount),0) AS TotalAmount
+            FROM tblAccount l
+            INNER JOIN tblType t ON l.TypeID = t.TypeID
+            WHERE t.TypeMode = 'Income'
+            AND l.CustomerID = @CustomerID
+            GROUP BY t.TypeName";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.AddWithValue("@CustomerID", customerId);
+
+                con.Open();
+                SqlDataReader dr = cmd.ExecuteReader();
+
+                while (dr.Read())
+                {
+                    data.Labels.Add(dr["TypeName"].ToString());
+                    data.Values.Add(Convert.ToDecimal(dr["TotalAmount"]));
+                }
+            }
+
+            return data;
+        }
+
+        // ✅ 3. Expense Category-wise
+        public AccountentryVM GetExpenseCategoryWise(int customerId)
+        {
+            AccountentryVM data = new AccountentryVM()
+            {
+                Labels = new List<string>(),
+                Values = new List<decimal>()
+            };
+
+            using (SqlConnection con = new SqlConnection(_con))
+            {
+                string query = @"
+            SELECT 
+                t.TypeName,
+                ISNULL(SUM(l.Amount),0) AS TotalAmount
+            FROM tblAccount l
+            INNER JOIN tblType t ON l.TypeID = t.TypeID
+            WHERE t.TypeMode = 'Expense'
+            AND l.CustomerID = @CustomerID
+            GROUP BY t.TypeName";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.AddWithValue("@CustomerID", customerId);
+
+                con.Open();
+                SqlDataReader dr = cmd.ExecuteReader();
+
+                while (dr.Read())
+                {
+                    data.Labels.Add(dr["TypeName"].ToString());
+                    data.Values.Add(Convert.ToDecimal(dr["TotalAmount"]));
+                }
+            }
+
+            return data;
+        }
+
+        public decimal GetTotalIncome(int customerId)
+        {
+            using (SqlConnection con = new SqlConnection(_con))
+            {
+                string query = @"
+        SELECT ISNULL(SUM(l.Amount),0)
+        FROM tblAccount l
+        INNER JOIN tblType t ON l.TypeID = t.TypeID
+        WHERE t.TypeMode = 'Income'
+        AND l.CustomerID = @CustomerID";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.AddWithValue("@CustomerID", customerId);
+
+                con.Open();
+                return Convert.ToDecimal(cmd.ExecuteScalar());
+            }
+        }
+
+        public decimal GetTotalExpense(int customerId)
+        {
+            using (SqlConnection con = new SqlConnection(_con))
+            {
+                string query = @"
+        SELECT ISNULL(SUM(l.Amount),0)
+        FROM tblAccount l
+        INNER JOIN tblType t ON l.TypeID = t.TypeID
+        WHERE t.TypeMode = 'Expense'
+        AND l.CustomerID = @CustomerID";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.AddWithValue("@CustomerID", customerId);
+
+                con.Open();
+                return Convert.ToDecimal(cmd.ExecuteScalar());
+            }
+        }
+
+    }
 }
+
+
+

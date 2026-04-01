@@ -24,6 +24,8 @@ builder.Services.AddScoped<ITeamPanelRepository, TeamPanelRepository>();
 builder.Services.AddScoped<IAddSalesPartyByTeamRepository, AddSalesPartyByTeamRepository>();
 builder.Services.AddScoped<IDailySalesRepository, DailySalesRepository>();
 builder.Services.AddScoped<IDailyPaymentRepository, DailyPaymentRepository>();
+builder.Services.AddScoped<IPartnerAddCustomerReository, PartnerAddCustomerReository>();
+builder.Services.AddScoped<IPartnerPanelRepository, PartnerPanelRepository>();
 
 
 builder.Services.AddSession();                 // ? Add this line

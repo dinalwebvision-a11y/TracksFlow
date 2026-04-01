@@ -1,4 +1,215 @@
-﻿@Html.Partial("_CustomerHeader")
+﻿@model SalesChartVM
+@Html.Partial("_CustomerHeader")
+
+<style>
+    .chart-container {
+        width: 100%;
+        max-width: 300px; /* controls chart size */
+        height: 300px;
+        margin: auto; /* center horizontally */
+    }
+
+    canvas {
+        width: 100% !important;
+        height: 100% !important;
+    }
+
+    .card {
+        padding-bottom: 15px;
+        border-radius: 10px;
+    }
+</style>
 
 
-<center>hello World</center>
+<body>
+    <main>
+        <div class="main">
+            <div class="row p-4 g-4">
+
+                <!-- 1. Target vs Achieved -->
+                <div class="col-xl-4 d-flex justify-content-center">
+                    <div class="card bg-dark text-white">
+                        <h6 class="p-3">Target vs Achieved(Total Target :- @Model.TotalTarget)</h6>
+                        <div class="chart-container">
+                            <canvas id="chart1"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Team Contribution -->
+                <div class="col-xl-4 d-flex justify-content-center">
+                    <div class="card bg-dark text-white">
+                        <h6 class="p-3">Team Contribution (Total Archived :- @Model.TotalAchieved)</h6>
+                        <div class="chart-container">
+                            <canvas id="chart2"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Party Contribution -->
+                <div class="col-xl-4 d-flex justify-content-center">
+                    <div class="card bg-dark text-white">
+                        <h6 class="p-3">Party Contribution (Total Sales :- @Model.TotalSales)</h6>
+                        <div class="chart-container">
+                            <canvas id="chart3"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="row p-4 g-4">
+
+                <!-- 4. Target vs Achieved -->
+                <div class="col-xl-4 d-flex justify-content-center">
+                    <div class="card bg-dark text-white">
+                        <h6 class="p-3">Target vs Achieved(Total Payment Target :- @Model.TotalTargetPayment)</h6>
+                        <div class="chart-container">
+                            <canvas id="chart4"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. Team Contribution -->
+                <div class="col-xl-4 d-flex justify-content-center">
+                    <div class="card bg-dark text-white">
+                        <h6 class="p-3">Team Contribution (Total Payment  Archived :- @Model.TotalAchievedPayment)</h6>
+                        <div class="chart-container">
+                            <canvas id="chart5"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6. Party Contribution -->
+                <div class="col-xl-4 d-flex justify-content-center">
+                    <div class="card bg-dark text-white">
+                        <h6 class="p-3">Party Contribution (Total Payment Collect :- @Model.TotalSalesPayment)</h6>
+                        <div class="chart-container">
+                            <canvas id="chart6"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="row p-4 g-4">
+
+                <!-- 4. Target vs Achieved -->
+                <div class="col-xl-4 d-flex justify-content-center">
+                    <div class="card bg-dark text-white">
+                        <h6 class="p-3">Income vs Expense</h6>
+                        <div class="chart-container">
+                            <canvas id="chart7"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. Team Contribution -->
+                <div class="col-xl-4 d-flex justify-content-center">
+                    <div class="card bg-dark text-white">
+                        <h6 class="p-3">Total Income @Model.TotalIncome</h6>
+                        <div class="chart-container">
+                            <canvas id="chart8"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6. Party Contribution -->
+                <div class="col-xl-4 d-flex justify-content-center">
+                    <div class="card bg-dark text-white">
+                        <h6 class="p-3">Total Expense @Model.TotalExpense</h6>
+                        <div class="chart-container">
+                            <canvas id="chart9"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        
+        </div>
+    </main>
+</body>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    function createPieChart(id, labels, data) {
+        new Chart(document.getElementById(id), {
+            type: "pie",
+            data: {
+                labels: labels,
+                datasets: [{
+                    data: data,
+                    backgroundColor: [
+                        "#ff6f91", "#4d96ff", "#ffc75f",
+                        "#00c9a7", "#845ec2", "#f9f871"
+                    ]
+                }]
+            },
+            options: { responsive: true }
+        });
+    }
+
+    // Chart 1
+    createPieChart(
+        "chart1",
+    @Html.Raw(Json.Serialize(Model.TargetVsAchieved.Labels)),
+    @Html.Raw(Json.Serialize(Model.TargetVsAchieved.Values))
+    );
+
+    // Chart 2
+    createPieChart(
+        "chart2",
+    @Html.Raw(Json.Serialize(Model.TeamContribution.Labels)),
+    @Html.Raw(Json.Serialize(Model.TeamContribution.Values))
+    );
+
+    // Chart 3
+    createPieChart(
+        "chart3",
+    @Html.Raw(Json.Serialize(Model.PartyContribution.Labels)),
+    @Html.Raw(Json.Serialize(Model.PartyContribution.Values))
+    );
+
+    // Chart 4
+    createPieChart(
+        "chart4",
+    @Html.Raw(Json.Serialize(Model.TargetVsAchievedPayment.Labels)),
+    @Html.Raw(Json.Serialize(Model.TargetVsAchievedPayment.Values))
+    );
+
+    // Chart 5
+    createPieChart(
+        "chart5",
+    @Html.Raw(Json.Serialize(Model.TeamContributionPayment.Labels)),
+    @Html.Raw(Json.Serialize(Model.TeamContributionPayment.Values))
+    );
+
+    // Chart 6
+    createPieChart(
+        "chart6",
+    @Html.Raw(Json.Serialize(Model.PartyContributionPayment.Labels)),
+    @Html.Raw(Json.Serialize(Model.PartyContributionPayment.Values))
+    );
+
+    // Chart 7
+    createPieChart(
+        "chart7",
+    @Html.Raw(Json.Serialize(Model.IncomeVsExpense.Labels)),
+    @Html.Raw(Json.Serialize(Model.IncomeVsExpense.Values))
+    );
+
+    // Chart 8
+    createPieChart(
+        "chart8",
+    @Html.Raw(Json.Serialize(Model.IncomeCategory.Labels)),
+    @Html.Raw(Json.Serialize(Model.IncomeCategory.Values))
+    );
+
+    // Chart 9
+    createPieChart(
+        "chart9",
+    @Html.Raw(Json.Serialize(Model.ExpenseCategory.Labels)),
+    @Html.Raw(Json.Serialize(Model.ExpenseCategory.Values))
+    );
+</script>

@@ -11,4 +11,11 @@
         public string PartyName { get; set; }
     }
 
+    public class SalesLogVM
+    {
+        public decimal TargetAmount { get; set; }
+        public decimal Achieved { get; set; }
+        public decimal AchievedPer { get; set; }
+    }
+
 }

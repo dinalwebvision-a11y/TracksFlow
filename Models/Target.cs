@@ -16,6 +16,7 @@
         // For display
         public string UserName { get; set; }
         public string MonthName { get; set; }
+        public string MonthNumber { get; set; }
         public string YearNo { get; set; }
     }
 

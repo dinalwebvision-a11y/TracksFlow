@@ -20,5 +20,11 @@
         public int? SponsorID { get; set; }
         public string UserPassword { get; set; }
     }
+    public class State
+    {
+        public int StateID { get; set; }
+        public string StateName { get; set; }
+    }
+
 
 }

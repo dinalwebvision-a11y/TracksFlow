@@ -13,7 +13,8 @@
 
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap"
           rel="stylesheet">
-    <link href="~/css/main.css" rel="stylesheet" />
+    @* <link href="~/css/main.css" rel="stylesheet" /> *@
+    <link rel="stylesheet" href="~/css/main.css" asp-append-version="true" />
 </head>
 
 <body>
@@ -31,12 +32,13 @@
             <li><a href="#bento">Features</a></li>
             <li><a href="#mods">Modules</a></li>
             <li><a href="#panels">Panels</a></li>
-            <li><a href="#tslider">Reviews</a></li>
             <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#tslider">Reviews</a></li>
         </ul>
         <div class="ncta">
             <a asp-area="" asp-action="login" asp-controller="Customer" class="nb o">Login</a>
             @* <a href="register.html" class="nb p">Start Free →</a> *@
+            <div class="hamburger" onclick="document.querySelector('.nlinks').classList.toggle('show')">☰</div>
         </div>
     </nav>
 
@@ -53,11 +55,10 @@
                 <span class="l3">SMARTER.</span>
             </h1>
             <p class="hero-p">
-                Sales, Payments aur Expenses — sab kuch ek jagah. Real-time reports, team targets aur birthday
-                reminders ke saath apna business aage badhao.
+                “Sales, payments, and expenses — everything in one place. Grow your business with real-time reports, team targets, and birthday reminders.”
             </p>
             <div class="hero-btns">
-                <a href="register.html" class="hbtn a">Start Free Trial →</a>
+                <a href="register.html" class="hbtn a">Get started now →</a>
                 <a href="#mods" class="hbtn b">Explore Features ↓</a>
             </div>
             <div class="hero-nums">
@@ -161,15 +162,15 @@
     <!-- BENTO -->
     <section class="bento" id="bento">
         <div class="rv">
-            <div class="sec-lbl">Why MyBusiness Suite</div>
-            <h2 class="sec-h">Ek Platform, <span>Poora Control</span></h2>
-            <p class="sec-sub">Alag-alag apps ki zaroorat nahi — sales se leke expenses tak sab yahan.</p>
+            <div class="sec-lbl">Why Track Flows</div>
+            <h2 class="sec-h">Single Platform, <span>Total Control</span></h2>
+            <p class="sec-sub">No need for different apps — everything from sales to expenses is right here.</p>
         </div>
         <div class="bgrid">
             <div class="bc s2 rv">
                 <div class="bi">📊</div>
                 <div class="bt">Real-Time Reports & Charts</div>
-                <div class="bd">Daily, monthly aur team-wise sales aur payment reports charts ke saath instantly dekho.</div>
+                <div class="bd">Track daily, monthly, and team-wise sales & payment reports instantly with visual charts.</div>
                 <div class="mini-bar-wrap">
                     <div class="mb" style="height:45%;background:linear-gradient(to top,#7B2FF7,#F107A3)"></div>
                     <div class="mb" style="height:70%;background:linear-gradient(to top,#7B2FF7,#F107A3)"></div>
@@ -186,48 +187,31 @@
                 <div class="bi">🎯</div>
                 <div class="bt">Target Management</div>
                 <div class="bd">
-                    Har team member ko monthly target assign karo aur unki progress monitor karo real-time mein.
+                    Assign monthly targets to every team member and monitor their progress in real time.
                 </div><span class="btag">SALES MODULE</span>
             </div>
             <div class="bc rv d2">
                 <div class="bi">🎂</div>
                 <div class="bt">Birthday Reminders</div>
-                <div class="bd">Team & party ke birthdays — automatic reminder, kabhi bhi miss mat karo ek bhi occasion.</div>
+                <div class="bd">Team and client birthdays — automatic reminders so you never miss a single occasion.</div>
                 <span class="btag">CRM</span>
             </div>
             <div class="bc rv d1">
                 <div class="bi">📥</div>
                 <div class="bt">One-Click Export</div>
-                <div class="bd">Excel, PDF ya CSV mein ek click mein pura data export karo. Anytime, anywhere.</div><span class="btag">ALL MODULES</span>
+                <div class="bd">Export all your data in Excel, PDF, or CSV with one click. Anytime, anywhere.</div><span class="btag">ALL MODULES</span>
             </div>
             <div class="bc s2 rv d2">
                 <div class="bi">💰</div>
                 <div class="bt">Income & Expense Tracker</div>
                 <div class="bd">
-                    Roz ki income-expense entry karo aur month end mein profit ka clear picture dekho. Category-wise
-                    breakdown ke saath — apna business financially healthy rakho.
+                    Record daily income and expense entries, and get a clear picture of your profit at month-end. Keep your business financially healthy with a category-wise breakdown.
                 </div><span class="btag">FINANCE MODULE</span>
             </div>
             <div class="bc rv">
                 <div class="bi">🔐</div>
                 <div class="bt">Role-Based Access</div>
-                <div class="bd">Admin, Team, Partner — har koi sirf apna data dekhe. Fully secure & private.</div><span class="btag">SECURITY</span>
-            </div>
-        </div>
-    </section>
-
-    <!-- TESTIMONIALS -->
-    <section class="tslider" id="tslider">
-        <div class="rv">
-            <div class="sec-lbl">Customer Stories</div>
-            <h2 class="sec-h">Unka <span>Experience</span>, Aapka Bharosa</h2>
-        </div>
-        <div style="margin-top:48px" class="rv">
-            <div class="strack" id="stk"></div>
-            <div class="s-nav">
-                <button class="snb" id="spv">←</button>
-                <div class="sdots" id="sdts"></div>
-                <button class="snb" id="snx">→</button>
+                <div class="bd">Admin, team, and partners — everyone sees only their own data. Fully secure and private.</div><span class="btag">SECURITY</span>
             </div>
         </div>
     </section>
@@ -236,7 +220,7 @@
     <section class="mods" id="mods">
         <div class="rv">
             <div class="sec-lbl">3 Core Modules</div>
-            <h2 class="sec-h">Business ke <span>Teen Pillars</span></h2>
+            <h2 class="sec-h">The Three Pillars <span>of Business</span></h2>
         </div>
         <div class="mtabs">
             <button class="mtab a" onclick="mswitch(0)">📈 Sales</button>
@@ -247,8 +231,7 @@
             <div>
                 <h3 class="mh">Sales Module</h3>
                 <p class="mp">
-                    Poori sales team aur unke clients ko ek jagah manage karo. Targets set karo, daily entries dekho,
-                    charts mein performance track karo.
+                    Manage your entire sales team and their clients in one place. Set targets, view daily entries, and track performance with charts.
                 </p>
                 <ul class="mfl">
                     <li><span class="mck">✓</span>Party-wise aur team-wise sales entry</li>
@@ -262,50 +245,51 @@
             </div>
             <div class="mvis">
                 <div class="mvt">SALES REPORT — JUNE 2025</div>
-                <table class="mt">
-                    <thead>
-                        <tr>
-                            <th>Member</th>
-                            <th>Sales</th>
-                            <th>Target</th>
-                            <th>Status</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Rahul Sharma</td>
-                            <td>₹82,000</td>
-                            <td>₹80,000</td>
-                            <td><span class="bg">Achieved</span></td>
-                        </tr>
-                        <tr>
-                            <td>Priya Patel</td>
-                            <td>₹61,500</td>
-                            <td>₹75,000</td>
-                            <td><span class="by">In Progress</span></td>
-                        </tr>
-                        <tr>
-                            <td>Amit Singh</td>
-                            <td>₹45,000</td>
-                            <td>₹70,000</td>
-                            <td><span class="br">Below</span></td>
-                        </tr>
-                        <tr>
-                            <td>Neha Gupta</td>
-                            <td>₹93,200</td>
-                            <td>₹90,000</td>
-                            <td><span class="bg">Achieved</span></td>
-                        </tr>
-                    </tbody>
-                </table>
+                <div class="table-responsive">
+                    <table class="mt">
+                        <thead>
+                            <tr>
+                                <th>Member</th>
+                                <th>Sales</th>
+                                <th>Target</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Rahul Sharma</td>
+                                <td>₹82,000</td>
+                                <td>₹80,000</td>
+                                <td><span class="bg">Achieved</span></td>
+                            </tr>
+                            <tr>
+                                <td>Priya Patel</td>
+                                <td>₹61,500</td>
+                                <td>₹75,000</td>
+                                <td><span class="by">In Progress</span></td>
+                            </tr>
+                            <tr>
+                                <td>Amit Singh</td>
+                                <td>₹45,000</td>
+                                <td>₹70,000</td>
+                                <td><span class="br">Below</span></td>
+                            </tr>
+                            <tr>
+                                <td>Neha Gupta</td>
+                                <td>₹93,200</td>
+                                <td>₹90,000</td>
+                                <td><span class="bg">Achieved</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
         <div class="mcon" id="mc1">
             <div>
                 <h3 class="mh">Payment Module</h3>
                 <p class="mp">
-                    Party-wise payment collection track karo. Pending dues, received amounts aur collection reports —
-                    sab ek jagah.
+                    Track payment collections party-wise. Pending dues, received amounts, and collection reports — all in one place.
                 </p>
                 <ul class="mfl">
                     <li><span class="mck">✓</span>Party-wise payment entry</li>
@@ -361,8 +345,7 @@
             <div>
                 <h3 class="mh">Income & Expense</h3>
                 <p class="mp">
-                    Roz ki income aur expenses enter karo. Month end mein profit-loss ka clear summary apne aap taiyar
-                    ho jata hai.
+                    Enter daily income and expenses. A clear profit-loss summary is automatically prepared at month-end.
                 </p>
                 <ul class="mfl">
                     <li><span class="mck">✓</span>Daily income & expense entry</li>
@@ -420,7 +403,7 @@
     <section class="panels" id="panels">
         <div class="rv">
             <div class="sec-lbl">3 User Roles</div>
-            <h2 class="sec-h">Har Role ke liye <span>Alag Panel</span></h2>
+            <h2 class="sec-h">A Dedicated Panel for <span>Every Role</span></h2>
         </div>
         <div class="pgrid">
             <div class="pc ad rv">
@@ -428,7 +411,7 @@
                 <div class="pc-n" style="background:var(--gr);-webkit-background-clip:text;-webkit-text-fill-color:transparent">
                     Admin Panel
                 </div>
-                <div class="pc-s">Company owner ka complete control center</div>
+                <div class="pc-s">The Company Owner’s Complete Control Center</div>
                 <div class="pc-feats">
                     <div class="pf">Full team management</div>
                     <div class="pf">All 3 modules access</div>
@@ -440,7 +423,7 @@
             <div class="pc tm rv d1">
                 <div class="pc-icon">👥</div>
                 <div class="pc-n" style="color:var(--pk)">Team Panel</div>
-                <div class="pc-s">Sales team ka daily workspace</div>
+                <div class="pc-s">The Sales Team’s Daily Workspace</div>
                 <div class="pc-feats">
                     <div class="pf">Daily sales entry</div>
                     <div class="pf">Add new parties</div>
@@ -449,18 +432,18 @@
                     <div class="pf">Performance tracker</div>
                 </div>
             </div>
-            <div class="pc pt rv d2">
-                <div class="pc-icon">🤝</div>
-                <div class="pc-n" style="color:var(--cy)">Partner Panel</div>
-                <div class="pc-s">Sales partner ka lead management tool</div>
-                <div class="pc-feats">
-                    <div class="pf">Add new customers</div>
-                    <div class="pf">Track own leads</div>
-                    <div class="pf">Commission overview</div>
-                    <div class="pf">Conversion status</div>
-                    <div class="pf">Personal dashboard</div>
-                </div>
-            </div>
+            @* <div class="pc pt rv d2"> *@
+            @*     <div class="pc-icon">🤝</div> *@
+            @*     <div class="pc-n" style="color:var(--cy)">Partner Panel</div> *@
+            @*     <div class="pc-s">The Sales Partner’s Lead Management Tool</div> *@
+            @*     <div class="pc-feats"> *@
+            @*         <div class="pf">Add new customers</div> *@
+            @*         <div class="pf">Track own leads</div> *@
+            @*         <div class="pf">Commission overview</div> *@
+            @*         <div class="pf">Conversion status</div> *@
+            @*         <div class="pf">Personal dashboard</div> *@
+            @*     </div> *@
+            @* </div> *@
         </div>
     </section>
 
@@ -470,8 +453,7 @@
             <div class="sec-lbl">Transparent Pricing</div>
             <h2 class="sec-h">Simple, <span>Fair Plans</span></h2>
             <p class="sec-sub" style="margin:0 auto;max-width:480px">
-                Apne business size ke hisaab se plan chuno. Koi hidden
-                charges nahi.
+                Choose a plan based on your business size. No hidden charges.
             </p>
         </div>
         <div class="pgri">
@@ -520,6 +502,22 @@
         </div>
     </section>
 
+    <!-- TESTIMONIALS -->
+    <section class="tslider" id="tslider">
+        <div class="rv">
+            <div class="sec-lbl">Customer Stories</div>
+            <h2 class="sec-h">Trusted by Their <span>Experience</span></h2>
+        </div>
+        <div style="margin-top:48px" class="rv">
+            <div class="strack" id="stk"></div>
+            <div class="s-nav">
+                <button class="snb" id="spv">←</button>
+                <div class="sdots" id="sdts"></div>
+                <button class="snb" id="snx">→</button>
+            </div>
+        </div>
+    </section>
+
     <!-- CTA -->
     <section class="cta">
         <div class="cta-orb"></div>
@@ -527,15 +525,15 @@
         <div class="cta-inner rv">
             <h2 class="cta-h">Business Ko <span>Next Level</span> Pe Le Jao</h2>
             <p class="cta-p">
-                Aaj hi MyBusiness Suite try karo. Free trial ke saath shuru karo — koi credit card nahi chahiye.
+                Try Track Flows today. Start with a free trial — no credit card required.
             </p>
             <div class="cta-row">
                 <a href="register.html" class="hbtn a">Start Free Trial →</a>
                 <a href="tel:+919512913875" class="hbtn b">📞 +91 95129 13875</a>
             </div>
-            <p style="margin-top:22px;font-size:12px;color:rgba(255,255,255,.22)">
+            <p style="margin-top:22px;font-size: 14px;color: rgb(170 170 171);">
                 support@webvisioninfotech.com &nbsp;•&nbsp;
-                Powered by WebVision Infotech
+                Powered by <a href="https://thewebixa.com/" style="color:#e20cad">WEBIXA<sup>TM</sup></a>
             </p>
         </div>
     </section>
@@ -545,24 +543,26 @@
         <div class="fg">
             <div class="fb-brand">
                 <div class="nlogo">
-                    <div class="nlogo-icon">💼</div><span class="nlogo-txt">MY<em>BUSINESS</em> SUITE</span>
+                    <div class="nlogo-icon">💼</div><span class="nlogo-txt">
+                        <em> Trake Flow </em>
+                    </span>
                 </div>
-                <p>Apne business ko smartly manage karne ka sabse aasan tarika. Sales, Payments aur Expenses — sab ek jagah.</p>
+                <p>“The easiest way to manage your business smartly. Sales, payments, and expenses — all in one place.”</p>
             </div>
             <div class="fc">
-                <h4>Modules</h4>
+                <h4>Latest News</h4>
                 <ul>
-                    <li><a href="#">Sales Module</a></li>
-                    <li><a href="#">Payment Module</a></li>
-                    <li><a href="#">Income & Expense</a></li>
+                    @* <li><a href="#">Sales Module</a></li> *@
+                    @* <li><a href="#">Payment Module</a></li> *@
+                    @* <li><a href="#">Income & Expense</a></li> *@
                 </ul>
             </div>
             <div class="fc">
-                <h4>Panels</h4>
+                <h4>Our Policy</h4>
                 <ul>
-                    <li><a href="#">Admin Panel</a></li>
-                    <li><a href="#">Team Panel</a></li>
-                    <li><a href="#">Partner Panel</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Refund Policy</a></li>
+                    @* <li><a href="#">Partner Panel</a></li> *@
                 </ul>
             </div>
             <div class="fc">
@@ -576,9 +576,10 @@
             </div>
         </div>
         <div class="fbot">
-            <span>© 2025 MyBusiness Suite. All rights reserved.</span><span>
-                By <a href="#">WEBIXA</a> | <a href="tel:+919512913875">+91 95129 13875</a>
-            </span>
+            <span>© 2026 Track Flows. All rights reserved.</span>
+            <p>
+                By <a href="https://thewebixa.com/">WEBIXA <sup>TM</sup></a> | <a href="tel:+919512913875">+91 95129 13875</a>
+            </p>
         </div>
     </footer>
 
@@ -627,11 +628,11 @@
 
         // SLIDER
         const testimonials = [
-          { q: 'MyBusiness Suite ne hamara pura business badal diya! Ab hum targets track karte hain aur team ki performance instantly dekh sakte hain.', name: 'Rajesh Mehta', role: 'MD, Mehta & Sons', init: 'RM' },
-          { q: 'Team targets aur birthday reminders — ye features ek game changer hain. Ek bhi party ka birthday miss nahi kiya pichhle 6 mahine mein.', name: 'Priya Shah', role: 'Owner, Shah Traders', init: 'PS' },
-          { q: 'Income-expense tracker se ab hume pata hai ki actual profit kitna hai. Pehle sirf andaza lagata tha, ab data dekh ke decision leta hoon.', name: 'Amit Patel', role: 'CEO, Patel Pharma', init: 'AP' },
-          { q: 'Sales report export karna itna aasaan pehle kabhi nahi tha. Ek click mein Excel aa jaata hai — superb feature!', name: 'Neha Gupta', role: 'Partner, Gupta Associates', init: 'NG' },
-          { q: 'Payment tracking module ne humari collection efficiency 40% badha di. Pending dues ab kabhi nahi chhutte.', name: 'Suresh Kumar', role: 'Director, Krishna Stores', init: 'SK' },
+          { q: 'Track Flows completely transformed our business! Now we can track targets and instantly monitor our team’s performance.', name: 'Rajesh Mehta', role: 'MD, Mehta & Sons', init: 'RM' },
+          { q: 'Team targets and birthday reminders — these features are true game changers. We haven’t missed a single client birthday in the last 6 months.', name: 'Priya Shah', role: 'Owner, Shah Traders', init: 'PS' },
+          { q: 'With the income-expense tracker, we now know our actual profit. Earlier, I used to rely on guesswork, but now I make decisions based on real data.', name: 'Amit Patel', role: 'CEO, Patel Pharma', init: 'AP' },
+          { q: 'Exporting sales reports has never been this easy before. With one click, the Excel file is ready — a superb feature!', name: 'Neha Gupta', role: 'Partner, Gupta Associates', init: 'NG' },
+          { q: 'The payment tracking module has increased our collection efficiency by 40%. Pending dues are never left unpaid now.', name: 'Suresh Kumar', role: 'Director, Krishna Stores', init: 'SK' },
         ];
         const stk = document.getElementById('stk'), sdts = document.getElementById('sdts');
         let si = 0;

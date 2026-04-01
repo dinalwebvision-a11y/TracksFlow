@@ -5,7 +5,33 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - Track Flows</title>
     <link rel="icon" type="image/x-icon" href="~/TrakeFlow.ico" />
+    <!-- CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 
+    <!-- JS -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <style>
+        .select2-container--default .select2-selection--single {
+            background-color: #212529;
+            color: white;
+            border: 1px solid #6c757d;
+            height: 38px;
+        }
+
+        .select2-selection__rendered {
+            color: white !important;
+        }
+
+        .select2-dropdown {
+            background-color: #212529;
+            color: white;
+        }
+
+        .select2-results__option {
+            color: white;
+        }
+    </style>
 </head>
 <body>
     <div class="layout-wrapper">
@@ -22,3 +48,15 @@
 
 </body>
 </html>
+<script>
+    $(document).ready(function () {
+
+        // Apply Select2 to ALL dropdowns
+        $('select').select2({
+            placeholder: "Search...",
+            allowClear: true,
+            width: '100%'
+        });
+
+    });
+</script>
