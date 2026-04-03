@@ -80,9 +80,10 @@ namespace WEBIXAProduct.Repository
 
             using (SqlConnection con = new SqlConnection(_con))
             {
-                string query = @"SELECT * FROM TblCustomer
-                             WHERE MobileNumber = @MobileNumber 
-                             AND UserPassword = @UserPassword";
+                string query = @"SELECT CustomerID, CustomerName, MobileNumber
+                         FROM TblCustomer
+                         WHERE MobileNumber = @MobileNumber 
+                         AND UserPassword = @UserPassword";
 
                 SqlCommand cmd = new SqlCommand(query, con);
                 cmd.Parameters.AddWithValue("@MobileNumber", mobile);
@@ -661,6 +662,113 @@ namespace WEBIXAProduct.Repository
                 return Convert.ToDecimal(cmd.ExecuteScalar());
             }
         }
+
+
+        public List<Module> GetModules()
+        {
+            List<Module> list = new List<Module>();
+
+            using (SqlConnection con = new SqlConnection(_con))
+            {
+                string query = "SELECT * FROM tblModule";
+                SqlCommand cmd = new SqlCommand(query, con);
+
+                con.Open();
+                SqlDataReader dr = cmd.ExecuteReader();
+
+                while (dr.Read())
+                {
+                    list.Add(new Module
+                    {
+                        ModuleID = Convert.ToInt32(dr["ModuleID"]),
+                        ModuleName = dr["ModuleName"].ToString(),
+                        Price = Convert.ToDecimal(dr["Price"]),
+                        Yearly = Convert.ToDecimal(dr["Yearly"])
+                    });
+                }
+            }
+
+            return list;
+        }
+
+        public void ActivateModule(int customerId, int moduleId, string plan, string orderId, string paymentId, string ipAddress)
+        {
+            using (SqlConnection con = new SqlConnection(_con))
+            {
+                // Get Module Name
+                var module = GetModules().FirstOrDefault(x => x.ModuleID == moduleId);
+
+                string moduleName = module?.ModuleName ?? "Unknown";
+
+                // Expiry Logic
+                DateTime expiryDate;
+
+                if (plan == "yearly")
+                {
+                    expiryDate = DateTime.Now.AddYears(1);
+                }
+                else
+                {
+                    expiryDate = DateTime.Now.AddMonths(1);
+                }
+
+                string query = @"INSERT INTO tblTopup
+        (TopupDate, CustomerID, ModuleID, TopupType, ExpiredDate, OrderID, TransactionID, CreateDate, IPAddress)
+        VALUES
+        (@TopupDate, @CustomerID, @ModuleID, @TopupType, @ExpiredDate, @OrderID, @TransactionID, @CreateDate, @IPAddress)";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+
+                cmd.Parameters.AddWithValue("@TopupDate", DateTime.Now);
+                cmd.Parameters.AddWithValue("@CustomerID", customerId);
+                cmd.Parameters.AddWithValue("@ModuleID", moduleId);
+                cmd.Parameters.AddWithValue("@TopupType", moduleName);
+                cmd.Parameters.AddWithValue("@ExpiredDate", expiryDate);
+                cmd.Parameters.AddWithValue("@OrderID", orderId);
+                cmd.Parameters.AddWithValue("@TransactionID", paymentId);
+                cmd.Parameters.AddWithValue("@CreateDate", DateTime.Now);
+                cmd.Parameters.AddWithValue("@IPAddress", ipAddress ?? "");
+
+                con.Open();
+                cmd.ExecuteNonQuery();
+            }
+        }
+
+
+        public List<int> GetCustomerModules(int customerId)
+        {
+            List<int> modules = new List<int>();
+
+            using (SqlConnection con = new SqlConnection(_con))
+            {
+                string query = @"
+SELECT ModuleID
+FROM tblTopup t1
+WHERE CustomerID = @CustomerID
+AND ExpiredDate = (
+    SELECT MAX(ExpiredDate)
+    FROM tblTopup t2
+    WHERE t2.CustomerID = t1.CustomerID
+    AND t2.ModuleID = t1.ModuleID
+)
+AND ExpiredDate >= GETDATE()";
+
+
+                SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.AddWithValue("@CustomerID", customerId);
+
+                con.Open();
+                SqlDataReader dr = cmd.ExecuteReader();
+
+                while (dr.Read())
+                {
+                    modules.Add(Convert.ToInt32(dr["ModuleID"]));
+                }
+            }
+
+            return modules;
+        }
+
 
     }
 }

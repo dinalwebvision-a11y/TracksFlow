@@ -1,0 +1,243 @@
+﻿@model TeamDailyRitualsVM
+@Html.Partial("_CustomerHeader")
+
+<body>
+    <main>
+        <div class="main">
+
+            <!-- HEADER -->
+            <div class="top-content">
+                <div class="top-header px-4 py-4">
+                    <h4 class="text-capitalize">Team Daily Rituals</h4>
+                    <nav>
+                        <ol class="breadcrumb pt-3">
+                            <li class="breadcrumb-item">
+                                <a href="#" class="nav-link text-capitalize">Team</a>
+                            </li>
+                            <li class="breadcrumb-item active text-white text-capitalize">
+                                Add + List
+                            </li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+
+            <!-- SUCCESS -->
+            @if (TempData["Success"] != null)
+            {
+                <div id="successMessage"
+                     class="alert alert-success text-center"
+                     style="position:fixed; top:20px; right:20px; z-index:9999;">
+                    @TempData["Success"]
+                </div>
+            }
+
+            <script>
+                setTimeout(() => {
+                    let msg = document.getElementById("successMessage");
+                    if (msg) {
+                        msg.style.opacity = "0";
+                        setTimeout(() => msg.remove(), 500);
+                    }
+                }, 4000);
+            </script>
+
+            <!-- FORM -->
+            <div class="container-fluid px-3 px-md-4 pb-4 admin-content">
+                <div class="row">
+                    <div class="col-xl-6">
+
+                        <button id="toggleFormBtn" class="btn btn-success mb-3">
+                            + Add Team Ritual
+                        </button>
+
+                        <div id="ritualFormCard"
+                             class="card bg-dark text-white border border-secondary mb-4"
+                             style="display:none;">
+
+                            <h6 class="p-3 border-bottom border-secondary">Add Team Ritual</h6>
+
+                            <form asp-action="Save" method="post" class="p-3">
+
+                                <input type="hidden" asp-for="Ritual.LogID" id="LogID" />
+                                <input type="hidden" asp-for="Ritual.CustomerID" />
+
+                                <div class="row">
+
+                                    <!-- TEAM DROPDOWN -->
+                                    <div class="col-md-12 mb-3">
+                                        <label>Team</label>
+                                        <select asp-for="Ritual.TeamID"
+                                                asp-items="Model.TeamList"
+                                                id="TeamID"
+                                                class="form-control bg-transparent text-white border-secondary">
+                                            <option value="">-- Select Team --</option>
+                                        </select>
+                                    </div>
+
+                                    <!-- TASK -->
+                                    <div class="col-md-12 mb-3">
+                                        <label>Task</label>
+                                        <input type="text" asp-for="Ritual.Task" id="Task"
+                                               class="form-control bg-transparent text-white border-secondary" />
+                                    </div>
+
+                                </div>
+
+                                <button type="submit" class="btn btn-primary mt-2">Save</button>
+
+                            </form>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- TABLE -->
+            <div class="container-fluid px-3 px-md-4 pb-4 admin-content">
+                <div class="row">
+                    <div class="col-12">
+
+                        <div class="card p-3 bg-dark text-white border border-secondary">
+
+                            <h6>Team Ritual List</h6>
+
+                            <div class="d-flex justify-content-between my-3">
+                                <select id="entries" class="form-select bg-dark text-white border-secondary w-auto">
+                                    <option value="10">Show 10</option>
+                                    <option value="25">Show 25</option>
+                                    <option value="50">Show 50</option>
+                                    <option value="all">Show All</option>
+                                </select>
+
+                                <input type="text" id="search"
+                                       class="form-control bg-transparent text-white border-secondary w-25"
+                                       placeholder="Search...">
+                            </div>
+
+                            <div class="table-responsive">
+                                <table class="table table-dark table-bordered table-hover border-secondary data-table">
+
+                                    <thead>
+                                        <tr>
+                                            <th>Date</th>
+                                            <th>Team</th>
+                                            <th>Task</th>
+                                            <th>Status</th>
+                                            <th>Completed On</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody id="tableBody">
+                                        @foreach (var item in Model.TaskList)
+                                        {
+                                            <tr>
+                                                <td>@item.TaskDate.ToString("dd-MM-yyyy")</td>
+                                                <td>@item.TeamName</td>
+                                                <td>@item.Task</td>
+
+                                                <td>
+                                                    @if (item.IsCompleted)
+                                                    {
+                                                        <span class="badge bg-success">Completed</span>
+                                                    }
+                                                    else
+                                                    {
+                                                        <span class="badge bg-danger">Pending</span>
+                                                    }
+                                                </td>
+
+                                                <td>
+                                                    @(item.CompleteDate != null
+                                                        ? item.CompleteDate.Value.ToString("dd-MM-yyyy hh:mm tt")
+                                                        : "-")
+                                                </td>
+                                            </tr>
+                                        }
+
+                                    </tbody>
+
+                                </table>
+                            </div>
+
+                            <div class="row mt-3">
+                                <div class="col-md-6" id="info"></div>
+                                <div class="col-md-6 text-end">
+                                    <ul class="pagination" id="pagination"></ul>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+</body>
+
+<!-- DELETE MODAL -->
+<div id="deleteModal"
+     style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:#00000080; z-index:9999;">
+    <div style="background:#fff; width:320px; margin:15% auto; padding:20px; border-radius:10px; text-align:center;">
+        <h5 style="color:black;">Are you sure?</h5>
+        <input type="hidden" id="deleteId" />
+
+        <div class="mt-3">
+            <button onclick="deleteNow()" class="btn btn-danger">Yes</button>
+            <button onclick="closeModal()" class="btn btn-secondary">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const form = document.getElementById("ritualFormCard");
+    const toggleBtn = document.getElementById("toggleFormBtn");
+
+    const logId = document.getElementById("LogID");
+    const task = document.getElementById("Task");
+    const team = document.getElementById("TeamID");
+
+    function openAddForm() {
+        form.style.display = "block";
+        logId.value = "";
+        task.value = "";
+        team.value = "";
+    }
+
+    toggleBtn.addEventListener("click", openAddForm);
+
+    document.querySelectorAll(".edit-btn").forEach(btn => {
+        btn.addEventListener("click", function () {
+            logId.value = this.dataset.id;
+            task.value = this.dataset.task;
+            team.value = this.dataset.team;
+            form.style.display = "block";
+        });
+    });
+
+    function confirmDelete(id) {
+        document.getElementById("deleteId").value = id;
+        document.getElementById("deleteModal").style.display = "block";
+    }
+
+    function closeModal() {
+        document.getElementById("deleteModal").style.display = "none";
+    }
+
+    function deleteNow() {
+        var id = document.getElementById("deleteId").value;
+        window.location.href = '/TeamDailyRituals/Delete/' + id;
+    }
+</script>
+
+<!-- SEARCH -->
+<script>
+    document.getElementById("search").addEventListener("keyup", function () {
+        let value = this.value.toLowerCase();
+        document.querySelectorAll("#tableBody tr").forEach(row => {
+            row.style.display = row.innerText.toLowerCase().includes(value) ? "" : "none";
+        });
+    });
+</script>

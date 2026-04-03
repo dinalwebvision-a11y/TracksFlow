@@ -1,0 +1,384 @@
+﻿@model List<Module>
+@Html.Partial("_CustomerHeader")
+
+@{
+    List<int> purchased = ViewBag.PurchasedModules as List<int> ?? new List<int>();
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Pricing</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: #0f172a; /* dark background */
+            color: #fff;
+        }
+
+        .main {
+            background: #0f172a;
+        }
+
+        .top-header h4,
+        .breadcrumb,
+        .breadcrumb a {
+            color: #fff !important;
+        }
+
+        .pricing-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            padding: 40px;
+        }
+
+        .card {
+            background: #1e293b; /* dark card */
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid #334155;
+            display: flex;
+            flex-direction: column;
+            transition: 0.3s;
+        }
+
+            .card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+            }
+
+        .highlight {
+            border: 2px solid #22c55e;
+        }
+
+        .card h3 {
+            color: #e2e8f0;
+            font-size: 16px;
+        }
+
+        .price {
+            font-size: 30px;
+            font-weight: bold;
+            color: #38bdf8;
+        }
+
+        .subtitle {
+            font-size: 13px;
+            color: #94a3b8;
+            margin-bottom: 10px;
+        }
+
+        .features {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 15px;
+        }
+
+            .features li {
+                margin: 8px 0;
+                font-size: 14px;
+                color: #cbd5f5;
+            }
+
+                .features li::before {
+                    content: "✓ ";
+                    color: #22c55e;
+                    font-weight: bold;
+                }
+
+        .btn {
+            margin-top: auto;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: #fff;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+            .btn:hover {
+                background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            }
+
+            .btn:disabled {
+                background: #22c55e;
+                cursor: not-allowed;
+            }
+
+        input[type="radio"],
+        input[type="checkbox"] {
+            accent-color: #3b82f6;
+        }
+
+        label {
+            color: #e2e8f0;
+        }
+
+        /* Buy Selected Button */
+        #buySelected {
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+        }
+
+            #buySelected:hover {
+                background: linear-gradient(135deg, #16a34a, #15803d);
+            }
+
+        .card.selected {
+            border: 2px solid #3b82f6; /* blue border */
+            box-shadow: 0 0 10px rgba(59,130,246,0.6);
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <!-- Main -->
+        <div class="main">
+            <!-- Topbar -->
+
+            <div class="top-content">
+                <div class="top-header px-4 py-4">
+                    <h4 class="text-capitalize">Module</h4>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb pt-3">
+                            <li class="breadcrumb-item">
+                                <a href="#" class="nav-link text-capitalize">Module</a>
+                            </li>
+                            <li class="breadcrumb-item active text-white text-capitalize" aria-current="page">
+                                
+                            </li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+
+            <!-- PLAN SWITCH -->
+    <div style="text-align:center; margin-top:20px;">
+        <label>
+            <input type="radio" name="plan" value="monthly" checked onclick="switchPlan()"> Monthly
+        </label>
+
+        <label style="margin-left:20px;">
+            <input type="radio" name="plan" value="yearly" onclick="switchPlan()"> Yearly
+        </label>
+    </div>
+
+    <!-- CARDS -->
+    <div class="pricing-container">
+
+        @foreach (var item in Model)
+        {
+            bool isPurchased = purchased.Contains(7) || purchased.Contains(item.ModuleID);
+
+            <div class="card @(isPurchased ? "highlight" : "")">
+
+                <h3>@item.ModuleName.ToUpper()</h3>
+
+                <div class="price">
+                    ₹<span class="amount"
+                           data-month="@item.Price"
+                           data-year="@item.Yearly">
+                        @item.Price
+                    </span>
+                </div>
+
+                <div class="subtitle">per <span class="plan-text">month</span></div>
+
+                @if (isPurchased)
+                {
+                    <button class="btn" disabled>Purchased ✔</button>
+                }
+                else
+                {
+                    <label>
+                                <input type="hidden" class="module-checkbox" value="@item.ModuleID" />                        
+                    </label>
+
+                    <button class="btn buy-single" data-id="@item.ModuleID">
+                        Buy Now
+                    </button>
+                }
+
+            </div>
+        }
+
+    </div>
+
+    <!-- MULTI BUY -->
+    <div style="text-align:center; margin:20px;">
+                <div id="selectedModulesBox" style="text-align:center; margin-top:20px; display:none;">
+                    <h4>Selected Modules:</h4>
+                    <div id="selectedModulesList" style="color:#38bdf8;"></div>
+                </div>
+        <button id="buySelected" class="btn">Buy Selected Modules</button>
+    </div>
+</div>
+</main>
+</body>
+</html>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const selectedBox = document.getElementById("selectedModulesBox");
+        const selectedList = document.getElementById("selectedModulesList");
+
+        // ✅ Store selected modules
+        let selectedModules = [];
+
+        // ✅ CARD CLICK (MAIN LOGIC)
+        document.querySelectorAll(".card").forEach(card => {
+
+            // skip purchased cards
+            if (card.querySelector(".btn[disabled]")) return;
+
+            card.addEventListener("click", function (e) {
+
+                // prevent click on Buy button
+                if (e.target.classList.contains("buy-single")) return;
+
+                let moduleId = parseInt(card.querySelector(".module-checkbox").value);
+                let moduleName = card.querySelector("h3").innerText;
+
+                if (selectedModules.includes(moduleId)) {
+                    // ❌ remove
+                    selectedModules = selectedModules.filter(x => x !== moduleId);
+                    card.classList.remove("selected");
+                } else {
+                    // ✅ add
+                    selectedModules.push(moduleId);
+                    card.classList.add("selected");
+                }
+
+                updateSelectedModules();
+            });
+        });
+
+        // ✅ Update UI list
+        function updateSelectedModules() {
+
+            if (selectedModules.length === 0) {
+                selectedBox.style.display = "none";
+                return;
+            }
+
+            selectedBox.style.display = "block";
+
+            let names = [];
+
+            document.querySelectorAll(".card.selected").forEach(card => {
+                names.push(card.querySelector("h3").innerText);
+            });
+
+            selectedList.innerHTML = names.join(", ");
+        }
+
+        // ✅ Plan switch
+        window.switchPlan = function () {
+
+            let plan = document.querySelector('input[name="plan"]:checked').value;
+
+            document.querySelectorAll(".amount").forEach(el => {
+                el.innerText = (plan === "monthly")
+                    ? el.getAttribute("data-month")
+                    : el.getAttribute("data-year");
+            });
+
+            document.querySelectorAll(".plan-text").forEach(el => {
+                el.innerText = (plan === "monthly") ? "month" : "year";
+            });
+        };
+
+        // ✅ Single Buy (no conflict)
+        document.querySelectorAll(".buy-single").forEach(btn => {
+
+            btn.addEventListener("click", function (e) {
+
+                e.stopPropagation(); // 🔥 prevent card click
+
+                let moduleId = parseInt(this.dataset.id);
+                let plan = document.querySelector('input[name="plan"]:checked').value;
+
+                createOrder([moduleId], plan);
+            });
+        });
+
+        // ✅ Multi Buy
+        document.getElementById("buySelected").addEventListener("click", function () {
+
+            if (selectedModules.length === 0) {
+                alert("Select at least one module");
+                return;
+            }
+
+            let plan = document.querySelector('input[name="plan"]:checked').value;
+
+            createOrder(selectedModules, plan);
+        });
+
+        // ✅ Create Order
+        function createOrder(moduleIds, plan) {
+
+            fetch('/PricingCustomer/CreateOrderMulti', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ moduleIds, plan })
+            })
+            .then(res => res.json())
+            .then(data => {
+
+                var options = {
+                    key: data.key,
+                    amount: data.amount,
+                    currency: "INR",
+                    name: "WEBIXA",
+                    order_id: data.orderId,
+
+                    handler: function (response) {
+                        verifyPayment(response, moduleIds, plan);
+                    }
+                };
+
+                var rzp = new Razorpay(options);
+                rzp.open();
+            });
+        }
+
+        // ✅ Verify Payment
+        function verifyPayment(response, moduleIds, plan) {
+
+            fetch('/PricingCustomer/VerifyPayment', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    razorpay_payment_id: response.razorpay_payment_id,
+                    razorpay_order_id: response.razorpay_order_id,
+                    razorpay_signature: response.razorpay_signature,
+                    moduleIds,
+                    plan
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+
+                if (data.success) {
+                    alert("Payment Successful ✅");
+                    location.reload();
+                } else {
+                    alert("Payment Failed ❌");
+                }
+            });
+        }
+
+    });
+</script>
+

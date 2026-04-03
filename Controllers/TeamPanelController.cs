@@ -13,11 +13,15 @@ namespace WEBIXAProduct.Controllers
         }
 
         [HttpGet]
+        [Route("Team")]
+
         public IActionResult TeamLogin()
         {
             return View();
         }
         [HttpPost]
+        [Route("Team")]
+
         public IActionResult TeamLogin(string MobileNumber, string Password)
         {
             var user = _repo.Login(MobileNumber, Password);

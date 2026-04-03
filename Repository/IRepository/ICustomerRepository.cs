@@ -35,6 +35,10 @@ namespace WEBIXAProduct.Repository.IRepository
         decimal GetTotalIncome(int customerId);
         decimal GetTotalExpense(int customerId);
 
+        // Pring Page 
+        List<Module> GetModules();
 
+        void ActivateModule(int customerId, int moduleId, string plan, string orderId, string paymentId, string ipAddress);
+        List<int> GetCustomerModules(int customerId);
     }
 }

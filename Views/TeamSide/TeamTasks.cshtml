@@ -1,0 +1,294 @@
+﻿@* 
+@{
+    Layout = null;
+}
+@model List<TeamTaskVM>
+
+<table class="table table-dark table-bordered">
+    <thead>
+        <tr>
+            <th>Status</th>
+            <th>Task</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    <input type="checkbox"
+                           class="task-check"
+                           data-id="@item.LogID"
+                    @(item.IsCompleted ? "checked" : "") />
+                </td>
+                <td>@item.Task</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+
+<script>
+        document.addEventListener("change", function (e) {
+        if (e.target.classList.contains("task-check")) {
+
+            let id = e.target.dataset.id;
+            let isChecked = e.target.checked;
+
+            fetch('/TeamSide/UpdateStatus', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    LogID: parseInt(id),
+                    IsCompleted: isChecked
+                })
+            });
+        }
+    });
+
+</script> *@
+
+
+
+@model List<TeamTaskVM>
+@Html.Partial("_SalesTeamHeader")
+
+<body>
+    <main>
+        <div class="main">
+
+            <!-- HEADER -->
+            <div class="top-content">
+                <div class="top-header px-4 py-4">
+                    <h4 class="text-capitalize">Daily Task</h4>
+                    <nav>
+                        <ol class="breadcrumb pt-3">
+                            <li class="breadcrumb-item">
+                                <a href="#" class="nav-link text-capitalize">Daily Task</a>
+                            </li>
+                            <li class="breadcrumb-item active text-white text-capitalize">
+                                
+                            </li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+
+            
+            <!-- TABLE -->
+            <div class="container-fluid px-3 px-md-4 pb-4 admin-content">
+                <div class="row">
+                    <div class="col-12">
+
+                        <div class="card p-3 bg-dark text-white border border-secondary">
+
+                            <h6>Daily Task List</h6>
+
+
+                            <div class="d-flex justify-content-between my-3">
+                                <div>
+                                    <select id="entries"
+                                            class="form-select bg-dark text-white border-secondary border-opacity-25 shadow-none">
+                                        <option value="10">Show 10</option>
+                                        <option value="25">Show 25</option>
+                                        <option value="50">Show 50</option>
+                                        <option value="all">Show All</option>
+                                    </select>
+                                </div>
+                                <input type="text" id="search"
+                                       class="form-control bg-transparent border-secondary border-opacity-25 shadow-none text-white w-25"
+                                       placeholder="Search...">
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table data-table table-dark table-bordered table-hover border-secondary">
+
+                                    <thead>
+                                        <tr>
+                                            <th>Status</th>
+                                            <th>Task</th>
+                                            <th>Date</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody id="tableBody">
+                                        @foreach (var item in Model)
+                                        {
+                                            <tr>
+
+                                                <td>
+                                                    <input type="checkbox"
+                                                           class="task-check"
+                                                           data-id="@item.LogID"
+                                                    @(item.IsCompleted ? "checked" : "") />
+                                                </td>
+                                                <td>@item.Task</td>
+                                                <td>@item.TaskDate.ToString("dd-MM-yyyy")</td>
+                                            </tr>
+                                        }
+                                    </tbody>
+
+                                </table>
+                            </div>
+                            <div class="row row-gap-3 align-items-center mt-3">
+                                <div class="col-md-6">
+                                    <div id="info"></div>
+                                </div>
+                                <div class="col-md-6">
+                                    <ul class="pagination gap-1 d-flex justify-content-end" id="pagination"></ul>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+</body>
+
+
+
+
+<script>
+        document.addEventListener("change", function (e) {
+        if (e.target.classList.contains("task-check")) {
+
+            let id = e.target.dataset.id;
+            let isChecked = e.target.checked;
+
+            fetch('/TeamSide/UpdateStatus', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    LogID: parseInt(id),
+                    IsCompleted: isChecked
+                })
+            });
+        }
+    });
+
+</script>
+<!-- SEARCH FILTER -->
+<script>
+    document.getElementById("search").addEventListener("keyup", function () {
+
+        let value = this.value.toLowerCase();
+        let rows = document.querySelectorAll("#tableBody tr");
+
+        rows.forEach(row => {
+            row.style.display = row.innerText.toLowerCase().includes(value)
+                ? ""
+                : "none";
+        });
+    });
+</script>
+
+<script>
+    let rowsPerPage = 10;
+    let currentPage = 1;
+
+    const table = document.querySelector(".data-table tbody");
+    const rows = Array.from(table.querySelectorAll("tr"));
+
+    const searchInput = document.getElementById("search");
+    const entriesSelect = document.getElementById("entries");
+    const pagination = document.getElementById("pagination");
+    const info = document.getElementById("info");
+
+    let filteredRows = [...rows];
+
+    // ===== RENDER TABLE =====
+    function renderTable() {
+        table.innerHTML = "";
+
+        let start = (currentPage - 1) * rowsPerPage;
+        let end = rowsPerPage === "all" ? filteredRows.length : start + rowsPerPage;
+
+        let pageRows = rowsPerPage === "all"
+            ? filteredRows
+            : filteredRows.slice(start, end);
+
+        pageRows.forEach(row => table.appendChild(row));
+
+        updateInfo(start, end);
+        renderPagination();
+    }
+
+    // ===== INFO =====
+    function updateInfo(start, end) {
+        if (filteredRows.length === 0) {
+            info.innerHTML = "No entries found";
+            return;
+        }
+
+        info.innerHTML = `Showing ${start + 1} to ${Math.min(end, filteredRows.length)} of ${filteredRows.length} entries`;
+    }
+
+    // ===== PAGINATION =====
+    function renderPagination() {
+        pagination.innerHTML = "";
+
+        if (rowsPerPage === "all") return;
+
+        let totalPages = Math.ceil(filteredRows.length / rowsPerPage);
+
+        // Previous
+        pagination.innerHTML += `
+            <li class="page-item ${currentPage === 1 ? "disabled" : ""}">
+                <a class="page-link" href="#" onclick="changePage(${currentPage - 1})">Prev</a>
+            </li>`;
+
+        // Pages
+        for (let i = 1; i <= totalPages; i++) {
+            pagination.innerHTML += `
+                <li class="page-item ${i === currentPage ? "active" : ""}">
+                    <a class="page-link" href="#" onclick="changePage(${i})">${i}</a>
+                </li>`;
+        }
+
+        // Next
+        pagination.innerHTML += `
+            <li class="page-item ${currentPage === totalPages ? "disabled" : ""}">
+                <a class="page-link" href="#" onclick="changePage(${currentPage + 1})">Next</a>
+            </li>`;
+    }
+
+    // ===== CHANGE PAGE =====
+    function changePage(page) {
+        let totalPages = Math.ceil(filteredRows.length / rowsPerPage);
+        if (page < 1 || page > totalPages) return;
+
+        currentPage = page;
+        renderTable();
+    }
+
+    // ===== SEARCH =====
+    searchInput.addEventListener("keyup", function () {
+        let value = this.value.toLowerCase();
+
+        filteredRows = rows.filter(row =>
+            row.innerText.toLowerCase().includes(value)
+        );
+
+        currentPage = 1;
+        renderTable();
+    });
+
+    // ===== ENTRIES =====
+    entriesSelect.addEventListener("change", function () {
+        rowsPerPage = this.value === "all" ? "all" : parseInt(this.value);
+
+        currentPage = 1;
+        renderTable();
+    });
+
+    // ===== INIT =====
+    renderTable();
+</script>

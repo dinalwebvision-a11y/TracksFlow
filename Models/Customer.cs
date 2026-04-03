@@ -25,6 +25,22 @@
         public int StateID { get; set; }
         public string StateName { get; set; }
     }
+    public class PaymentsVM
+    {
+        public string razorpay_payment_id { get; set; }
+        public string razorpay_order_id { get; set; }
+        public string razorpay_signature { get; set; }
 
+        public int moduleId { get; set; }
+        public List<int> moduleIds { get; set; }
+
+        public string plan { get; set; }
+    }
+
+    public class MultiOrderRequest
+    {
+        public List<int> moduleIds { get; set; }
+        public string plan { get; set; }
+    }
 
 }

@@ -1,0 +1,232 @@
+﻿@model List<Module>
+
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Pricing</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: #f5f6fa;
+            color: #333;
+        }
+
+        .pricing-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            padding: 40px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 10px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            display: flex;
+            flex-direction: column;
+        }
+
+            .card h3 {
+                font-size: 14px;
+                margin-bottom: 10px;
+                color: #666;
+            }
+
+        .price {
+            font-size: 28px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .subtitle {
+            font-size: 13px;
+            color: #888;
+            margin-bottom: 15px;
+        }
+
+        .features {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 20px;
+        }
+
+            .features li {
+                margin: 8px 0;
+                font-size: 14px;
+            }
+
+                .features li::before {
+                    content: "✓";
+                    color: green;
+                    margin-right: 8px;
+                }
+
+        .btn {
+            margin-top: auto;
+            text-align: center;
+            padding: 10px;
+            border-radius: 5px;
+            background: #007bff;
+            color: #fff;
+            text-decoration: none;
+        }
+
+            .btn:hover {
+                background: #0056b3;
+            }
+
+        /* Simple highlight */
+        .highlight {
+            border: 2px solid #007bff;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #007bff;
+            color: #fff;
+            font-size: 11px;
+            padding: 3px 8px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+
+    </style>
+</head>
+<body>
+
+
+    <div style="text-align:center; margin-top:20px;">
+        <label>
+            <input type="radio" name="plan" value="monthly" checked onclick="switchPlan()"> Monthly
+        </label>
+
+        <label style="margin-left:20px;">
+            <input type="radio" name="plan" value="yearly" onclick="switchPlan()"> Yearly
+        </label>
+    </div>
+
+    <div class="pricing-container">
+
+        @foreach (var item in Model)
+        {
+            <div class="card">
+                <h3>@item.ModuleName.ToUpper()</h3>
+
+                <div class="price">
+                    ₹<span class="amount"
+                           data-month="@item.Price"
+                           data-year="@item.Yearly">
+                        @item.Price
+                    </span>
+                </div>
+
+                <div class="subtitle">per <span class="plan-text">month</span></div>
+
+                <ul class="features">
+                    <li>Feature 1</li>
+                    <li>Feature 2</li>
+                    <li>Feature 3</li>
+                </ul>
+
+                <button class="btn buy-btn"
+                        data-id="@item.ModuleID">
+                    Buy Now
+                </button>
+            </div>
+        }
+
+    </div>
+
+</body>
+</html>
+
+<script>
+    document.querySelectorAll(".buy-btn").forEach(btn => {
+
+        btn.addEventListener("click", function () {
+
+            let moduleId = this.getAttribute("data-id");
+            let plan = document.querySelector('input[name="plan"]:checked').value;
+
+                fetch('/Customer/CreateOrder?moduleId=' + moduleId + '&plan=' + plan, {
+        method: 'POST'
+    })
+
+            .then(res => res.json())
+            .then(data => {
+
+                var options = {
+                    "key": data.key,
+                    "amount": data.amount,
+                    "currency": "INR",
+                    "name": "Your Company",
+                    "description": "Module Purchase",
+                    "order_id": data.orderId,
+
+                    "handler": function (response) {
+                        // success
+                        verifyPayment(response, data.moduleId, data.plan);
+                    }
+                };
+
+                var rzp = new Razorpay(options);
+                rzp.open();
+            });
+        });
+    });
+
+    function verifyPayment(response, moduleId, plan) {
+
+        fetch('/Customer/VerifyPayment', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                razorpay_payment_id: response.razorpay_payment_id,
+                razorpay_order_id: response.razorpay_order_id,
+                razorpay_signature: response.razorpay_signature,
+                moduleId: moduleId,
+                plan: plan
+            })
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                window.location.href = '/Customer/Dashboard';
+            } else {
+                alert("Payment verification failed");
+            }
+        });
+    }
+</script>
+
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+    function switchPlan() {
+        let plan = document.querySelector('input[name="plan"]:checked').value;
+
+        document.querySelectorAll(".amount").forEach(el => {
+            if (plan === "monthly") {
+                el.innerText = el.getAttribute("data-month");
+            } else {
+                el.innerText = el.getAttribute("data-year");
+            }
+        });
+
+        document.querySelectorAll(".plan-text").forEach(el => {
+            el.innerText = (plan === "monthly") ? "month" : "year";
+        });
+    }
+</script>

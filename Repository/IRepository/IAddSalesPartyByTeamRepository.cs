@@ -6,5 +6,6 @@ namespace WEBIXAProduct.Repository.IRepository
     {
         bool Insert(SalesParty model);
         int GetCustomerIdByTeam(int teamId);
+        List<SalesParty> GetPartyByUser(string username);
     }
 }

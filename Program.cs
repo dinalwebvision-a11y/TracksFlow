@@ -26,6 +26,10 @@ builder.Services.AddScoped<IDailySalesRepository, DailySalesRepository>();
 builder.Services.AddScoped<IDailyPaymentRepository, DailyPaymentRepository>();
 builder.Services.AddScoped<IPartnerAddCustomerReository, PartnerAddCustomerReository>();
 builder.Services.AddScoped<IPartnerPanelRepository, PartnerPanelRepository>();
+builder.Services.AddScoped<IDailyRitualsRepository, DailyRitualsRepository>();
+builder.Services.AddScoped<ITeamDailyRitualsRepository, TeamDailyRitualsRepository>();
+builder.Services.AddScoped<ITeamSideRepository, TeamSideRepository>();
+
 
 
 builder.Services.AddSession();                 // ? Add this line
@@ -53,5 +57,6 @@ app.UseAuthorization();
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Main}/{action=Home}/{id?}");
+
 
 app.Run();

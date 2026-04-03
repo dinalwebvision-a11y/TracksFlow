@@ -11,13 +11,16 @@ namespace WEBIXAProduct.Controllers
         {
             _repo = repo;
         }
-
+        [HttpGet]
+        [Route("GROW")]
         public IActionResult GROW()
         {
             return View();
         }
 
         [HttpPost]
+        [Route("GROW")]
+
         public IActionResult GROW(string UserName, string UserPassword)
         {
             var user = _repo.Login(UserName, UserPassword);

@@ -42,6 +42,8 @@ namespace WEBIXAProduct.Controllers
             TempData["Success"] = "Module deleted successfully!";
             return RedirectToAction("Module");
         }
+
+
     }
 
 }
