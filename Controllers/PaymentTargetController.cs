@@ -32,7 +32,13 @@ namespace WEBIXAProduct.Controllers
             int customerId = HttpContext.Session.GetInt32("CustomerID") ?? 0;
             string ip = HttpContext.Connection.RemoteIpAddress?.ToString();
 
-            _repo.Insert(model, customerId, ip);
+            bool result = _repo.Insert(model, customerId, ip);
+
+            if (!result)
+            {
+                TempData["Error"] = "Target already exists for this Team, Month, and Year!";
+                return RedirectToAction("PaymentTarget");
+            }
 
             TempData["Success"] = "Target Added Successfully";
             return RedirectToAction("PaymentTarget");

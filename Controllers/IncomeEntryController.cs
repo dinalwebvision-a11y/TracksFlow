@@ -16,11 +16,13 @@ namespace WEBIXAProduct.Controllers
 
             public IActionResult IncomeEntry()
             {
-                AccountVM vm = new AccountVM
+            int customerId = HttpContext.Session.GetInt32("CustomerID") ?? 0;
+
+            AccountVM vm = new AccountVM
                 {
                     Account = new AccountModel(),
-                    AccountList = _repo.GetIncomeAll(),
-                    TypeList = _repo.GetIncomeTypes()
+                    AccountList = _repo.GetIncomeAll(customerId),
+                    TypeList = _repo.GetIncomeTypes(customerId)
                 };
 
                 return View(vm);
@@ -68,11 +70,13 @@ namespace WEBIXAProduct.Controllers
 
         public IActionResult ExpenseEntry()
         {
+            int customerId = HttpContext.Session.GetInt32("CustomerID") ?? 0;
+
             AccountVM vm = new AccountVM
             {
                 Account = new AccountModel(),
-                AccountList = _repo.GetExpenseAll(),
-                TypeList = _repo.GetExpenseTypes()
+                AccountList = _repo.GetExpenseAll(customerId),
+                TypeList = _repo.GetExpenseTypes(customerId)
             };
 
             return View(vm);

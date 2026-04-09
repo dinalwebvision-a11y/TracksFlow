@@ -43,7 +43,7 @@
             </script>
 
             <!-- FORM -->
-            <div class="container-fluid px-3 px-md-4 pb-4 admin-content">
+            <div class="container-fluid px-3 px-md-4 pb-4 form-content">
                 <div class="row">
                     <div class="col-xl-6">
 
@@ -59,7 +59,7 @@
 
                             <form asp-action="Save" method="post" class="p-3">
 
-                                <input type="hidden" asp-for="Ritual.LogID" id="LogID" />
+                                <input type="hidden" name="Ritual.LogID" id="LogID" />
                                 <input type="hidden" asp-for="Ritual.CustomerID" />
 
                                 <div class="row">
@@ -103,56 +103,66 @@
                             <h6>Team Ritual List</h6>
 
                             <div class="d-flex justify-content-between my-3">
-                                <select id="entries" class="form-select bg-dark text-white border-secondary w-auto">
-                                    <option value="10">Show 10</option>
-                                    <option value="25">Show 25</option>
-                                    <option value="50">Show 50</option>
-                                    <option value="all">Show All</option>
-                                </select>
+                                <div>
+                                    <select id="entries"
+                                            class="form-select bg-dark text-white border-secondary border-opacity-25 shadow-none">
+                                        <option value="10">Show 10</option>
+                                        <option value="25">Show 25</option>
+                                        <option value="50">Show 50</option>
+                                        <option value="all">Show All</option>
+                                    </select>
+                                </div>
 
                                 <input type="text" id="search"
-                                       class="form-control bg-transparent text-white border-secondary w-25"
+                                       class="form-control bg-transparent border-secondary border-opacity-25 shadow-none text-white w-25"
                                        placeholder="Search...">
                             </div>
 
                             <div class="table-responsive">
-                                <table class="table table-dark table-bordered table-hover border-secondary data-table">
+                                <table class="table data-table table-dark table-bordered table-hover border-secondary data-table">
 
                                     <thead>
                                         <tr>
+                                            <th>#</th> <!-- ✅ NEW -->
                                             <th>Date</th>
                                             <th>Team</th>
                                             <th>Task</th>
-                                            <th>Status</th>
-                                            <th>Completed On</th>
+                                             <th>Action</th> 
+
                                         </tr>
                                     </thead>
 
                                     <tbody id="tableBody">
-                                        @foreach (var item in Model.TaskList)
+                                        @{
+                                            int i = 1;
+                                        }
+
+                                        @foreach (var item in Model.RitualList)
                                         {
                                             <tr>
-                                                <td>@item.TaskDate.ToString("dd-MM-yyyy")</td>
+                                                <td>@i</td> <!-- ✅ SERIAL NUMBER -->
+
+                                                <td>@item.CreateDate.ToString("dd-MM-yyyy")</td>
                                                 <td>@item.TeamName</td>
                                                 <td>@item.Task</td>
 
-                                                <td>
-                                                    @if (item.IsCompleted)
-                                                    {
-                                                        <span class="badge bg-success">Completed</span>
-                                                    }
-                                                    else
-                                                    {
-                                                        <span class="badge bg-danger">Pending</span>
-                                                    }
-                                                </td>
-
-                                                <td>
-                                                    @(item.CompleteDate != null
-                                                        ? item.CompleteDate.Value.ToString("dd-MM-yyyy hh:mm tt")
-                                                        : "-")
-                                                </td>
+                                                 <td>
+                                                    <button type="button"
+                                                            class="btn btn-primary btn-sm edit-btn"
+                                                            data-id="@item.LogID"
+                                                            data-task="@item.Task"
+                                                            data-team="@item.TeamID">
+                                                        Edit
+                                                    </button>
+                                                    <button type="button"
+                                                            class="btn btn-danger btn-sm"
+                                                            onclick="confirmDelete(@item.LogID)">
+                                                        Delete
+                                                    </button>
+                                                </td> 
                                             </tr>
+                                            i++;
+
                                         }
 
                                     </tbody>
@@ -160,10 +170,13 @@
                                 </table>
                             </div>
 
-                            <div class="row mt-3">
-                                <div class="col-md-6" id="info"></div>
-                                <div class="col-md-6 text-end">
-                                    <ul class="pagination" id="pagination"></ul>
+
+                            <div class="row row-gap-3 align-items-center mt-3">
+                                <div class="col-md-6">
+                                    <div id="info"></div>
+                                </div>
+                                <div class="col-md-6">
+                                    <ul class="pagination gap-1 d-flex justify-content-end" id="pagination"></ul>
                                 </div>
                             </div>
 
@@ -208,11 +221,15 @@
 
     toggleBtn.addEventListener("click", openAddForm);
 
-    document.querySelectorAll(".edit-btn").forEach(btn => {
+        document.querySelectorAll(".edit-btn").forEach(btn => {
         btn.addEventListener("click", function () {
+
+            console.log("Edit ID:", this.dataset.id); // 🔥 DEBUG
+
             logId.value = this.dataset.id;
             task.value = this.dataset.task;
             team.value = this.dataset.team;
+
             form.style.display = "block";
         });
     });
@@ -226,10 +243,25 @@
         document.getElementById("deleteModal").style.display = "none";
     }
 
-    function deleteNow() {
+         function deleteNow() {
         var id = document.getElementById("deleteId").value;
-        window.location.href = '/TeamDailyRituals/Delete/' + id;
+
+        fetch('/TeamDailyRituals/Delete', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ id: parseInt(id) })
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                location.reload();
+            }
+        });
     }
+
+
 </script>
 
 <!-- SEARCH -->
@@ -240,4 +272,106 @@
             row.style.display = row.innerText.toLowerCase().includes(value) ? "" : "none";
         });
     });
+</script>
+<script>
+    let rowsPerPage = 10;
+    let currentPage = 1;
+
+    const table = document.querySelector(".data-table tbody");
+    const rows = Array.from(table.querySelectorAll("tr"));
+
+    const searchInput = document.getElementById("search");
+    const entriesSelect = document.getElementById("entries");
+    const pagination = document.getElementById("pagination");
+    const info = document.getElementById("info");
+
+    let filteredRows = [...rows];
+
+    // ===== RENDER TABLE =====
+    function renderTable() {
+        table.innerHTML = "";
+
+        let start = (currentPage - 1) * rowsPerPage;
+        let end = rowsPerPage === "all" ? filteredRows.length : start + rowsPerPage;
+
+        let pageRows = rowsPerPage === "all"
+            ? filteredRows
+            : filteredRows.slice(start, end);
+
+        pageRows.forEach(row => table.appendChild(row));
+
+        updateInfo(start, end);
+        renderPagination();
+    }
+
+    // ===== INFO =====
+    function updateInfo(start, end) {
+        if (filteredRows.length === 0) {
+            info.innerHTML = "No entries found";
+            return;
+        }
+
+        info.innerHTML = `Showing ${start + 1} to ${Math.min(end, filteredRows.length)} of ${filteredRows.length} entries`;
+    }
+
+    // ===== PAGINATION =====
+    function renderPagination() {
+        pagination.innerHTML = "";
+
+        if (rowsPerPage === "all") return;
+
+        let totalPages = Math.ceil(filteredRows.length / rowsPerPage);
+
+        // Previous
+        pagination.innerHTML += `
+            <li class="page-item ${currentPage === 1 ? "disabled" : ""}">
+                <a class="page-link" href="#" onclick="changePage(${currentPage - 1})">Prev</a>
+            </li>`;
+
+        // Pages
+        for (let i = 1; i <= totalPages; i++) {
+            pagination.innerHTML += `
+                <li class="page-item ${i === currentPage ? "active" : ""}">
+                    <a class="page-link" href="#" onclick="changePage(${i})">${i}</a>
+                </li>`;
+        }
+
+        // Next
+        pagination.innerHTML += `
+            <li class="page-item ${currentPage === totalPages ? "disabled" : ""}">
+                <a class="page-link" href="#" onclick="changePage(${currentPage + 1})">Next</a>
+            </li>`;
+    }
+
+    // ===== CHANGE PAGE =====
+    function changePage(page) {
+        let totalPages = Math.ceil(filteredRows.length / rowsPerPage);
+        if (page < 1 || page > totalPages) return;
+
+        currentPage = page;
+        renderTable();
+    }
+
+    // ===== SEARCH =====
+    searchInput.addEventListener("keyup", function () {
+        let value = this.value.toLowerCase();
+
+        filteredRows = rows.filter(row =>
+            row.innerText.toLowerCase().includes(value)
+        );
+
+        currentPage = 1;
+        renderTable();
+    });
+
+    // ===== ENTRIES =====
+    entriesSelect.addEventListener("change", function () {
+        rowsPerPage = this.value === "all" ? "all" : parseInt(this.value);
+
+        currentPage = 1;
+        renderTable();
+    });
+
+    // ===== INIT =====
+    renderTable();
 </script>

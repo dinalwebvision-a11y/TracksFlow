@@ -17,27 +17,37 @@ namespace WEBIXAProduct.Controllers
 
         public IActionResult AccountType()
         {
-            var list = _repo.GetAll();
-            return View(list);
-        }
+            int customerId = HttpContext.Session.GetInt32("CustomerID") ?? 0;
 
+            var list = _repo.GetAll(customerId);
+
+            return View(list);
+
+        }
 
         [HttpPost]
         public IActionResult Save(TypeModel model)
         {
-            int? customerId = HttpContext.Session.GetInt32("CustomerID");
+            int customerId = HttpContext.Session.GetInt32("CustomerID") ?? 0;
 
             if (model.TypeID == 0)
             {
-                _repo.Insert(model, customerId.Value);
-                TempData["Success"] = "Type added successfully!";
+                // ✅ INSERT
+                bool result = _repo.Insert(model, customerId);
 
+                if (!result)
+                {
+                    TempData["Error"] = "This type already exists in selected category!";
+                    return RedirectToAction("AccountType");
+                }
+
+                TempData["Success"] = "Type added successfully!";
             }
             else
             {
+                // ✅ UPDATE
                 _repo.Update(model);
-                TempData["Success"] = "Type Updated successfully!";
-
+                TempData["Success"] = "Type updated successfully!";
             }
 
             return RedirectToAction("AccountType");

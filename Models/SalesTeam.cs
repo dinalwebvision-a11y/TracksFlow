@@ -4,6 +4,7 @@
     {
         public int TeamID { get; set; }
         public string UserName { get; set; }
+        public string TeamType { get; set; }
         public string UserPassword { get; set; }
         public string TeamName { get; set; }
         public string MobileNumber { get; set; }

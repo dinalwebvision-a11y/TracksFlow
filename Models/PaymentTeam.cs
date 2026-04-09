@@ -2,7 +2,7 @@
 {
     public class PaymentTeam
     {
-
+        public string TeamType { get; set; }
         public int TeamID { get; set; }
         public string UserName { get; set; }
         public string UserPassword { get; set; }

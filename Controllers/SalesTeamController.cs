@@ -26,13 +26,24 @@ namespace WEBIXAProduct.Controllers
             int? customerId = HttpContext.Session.GetInt32("CustomerID");
 
             if (model.TeamID == 0)
-                _repo.Insert(model, customerId);
+            {
+                string result = _repo.Insert(model, customerId);
+
+                if (result == "Mobile number already in use")
+                {
+                    TempData["Error"] = result;
+                    return RedirectToAction("SalesTeam");
+                }
+            }
             else
+            {
                 _repo.Update(model);
+            }
 
             TempData["Success"] = "Saved Successfully";
             return RedirectToAction("SalesTeam");
         }
+
 
         public IActionResult Edit(int id)
         {

@@ -33,6 +33,15 @@
                 </div>
             }
 
+            @if (TempData["Error"] != null)
+            {
+                <div id="successMessage"
+                     class="alert alert-danger text-center"
+                     style="position:fixed; top:20px; right:20px; z-index:9999; min-width:250px;">
+                    @TempData["Error"]
+                </div>
+            }
+
             <script>
                 setTimeout(function () {
                     var msg = document.getElementById("successMessage");
@@ -45,7 +54,7 @@
             </script>
 
             <!-- FORM -->
-            <div class="container-fluid px-3 px-md-4 pb-4 admin-content">
+            <div class="container-fluid px-3 px-md-4 pb-4 form-content">
                 <div class="row">
 
                     <div class="col-xl-6">
@@ -80,19 +89,21 @@
                                     </div>
                                     <div class="col-md-6 mb-3">
                                         <label class="small">Mobile <span style="color:red;">*</span></label>
-                                        <input type="text" id="MobileNumber" name="MobileNumber"
-                                               minlength="10" maxlength="10"
-                                               pattern="[0-9]{10}"
-                                               inputmode="numeric"
+                                        <input type="text" id="MobileNumber" name="MobileNumber" minlength ="10"
+
+                                               maxlength="10"
+                                               onkeypress="return event.charCode >= 48 && event.charCode <= 57"
                                                class="form-control bg-transparent text-white border-secondary"
                                                required />
+
+
                                     </div>
 
 
                                     <div class="col-md-6 mb-3">
-                                        <label class="small">Email <span style="color:red;">*</span></label>
+                                        <label class="small">Email </label>
                                         <input type="email" id="EmailID" name="EmailID" 
-                                               class="form-control bg-transparent text-white border-secondary" required />
+                                               class="form-control bg-transparent text-white border-secondary"  />
                                     </div>
 
                                     <div class="col-md-6 mb-3">
@@ -161,6 +172,7 @@
 
                                     <thead>
                                         <tr>
+                                                    <th>#</th> <!-- ✅ NEW -->
                                             <th>Name</th>
                                             <th>Mobile</th>
                                             <th>Company</th>
@@ -170,9 +182,14 @@
                                     </thead>
 
                                     <tbody>
+                                        @{
+                                            int i = 1;
+                                        }
+
                                         @foreach (var item in Model)
                                         {
                                             <tr>
+                                                <td>@i</td> <!-- ✅ SERIAL NUMBER -->
                                                 <td>@item.PartyName</td>
                                                 <td>@item.MobileNumber</td>
                                                 <td>@item.CompanyName</td>
@@ -190,9 +207,10 @@
                                                     </button>
                                                 </td>
                                             </tr>
+    
+                                            i++;
                                         }
                                     </tbody>
-
                                 </table>
                             </div>
 

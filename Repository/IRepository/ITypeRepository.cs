@@ -4,9 +4,9 @@ namespace WEBIXAProduct.Repository.IRepository
 {
     public interface ITypeRepository
     {
-        List<TypeModel> GetAll();
+        List<TypeModel> GetAll(int customerId);
         TypeModel GetById(int id);
-        void Insert(TypeModel model, int customerId);
+        bool Insert(TypeModel model, int customerId);
         void Update(TypeModel model);
         string Delete(int id);   
             }

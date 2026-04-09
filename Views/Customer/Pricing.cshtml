@@ -1,4 +1,4 @@
-﻿@model List<Module>
+﻿@model List<ModuleVM>
 
 
 @{
@@ -132,10 +132,19 @@
                 <div class="subtitle">per <span class="plan-text">month</span></div>
 
                 <ul class="features">
-                    <li>Feature 1</li>
-                    <li>Feature 2</li>
-                    <li>Feature 3</li>
+                    @if (item.Features != null && item.Features.Count > 0)
+                    {
+                        foreach (var f in item.Features)
+                        {
+                            <li>@f</li>
+                        }
+                    }
+                    else
+                    {
+                        <li>No Features Available</li>
+                    }
                 </ul>
+
 
                 <button class="btn buy-btn"
                         data-id="@item.ModuleID">

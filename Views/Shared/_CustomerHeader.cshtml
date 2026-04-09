@@ -21,8 +21,8 @@
 
     <link href="~/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
-    <link rel="stylesheet" href="~/css/responsive.css">
-    <link rel="stylesheet" href="~/css/admin.css">
+    <link rel="stylesheet" href="~/css/responsive.css" asp-append-version="true">
+    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true">
 
 </head>
 
@@ -31,7 +31,9 @@
     <!-- Sidebar -->
     <div class="sidebar bg-dark border-end border-1 border-white border-opacity-10 position-fixed text-white vh-100 ps-0 p-3 z-3">
 
-        <h4 class="mb-4 text-center">Customer</h4>
+        <h4 class="mb-4 text-center">
+            @(Context.Session.GetString("CompanyName") ?? "Customer Panel")
+        </h4>
 
         <!-- User -->
         <div class="text-center py-4">
@@ -40,7 +42,9 @@
                 <h6 class="py-1">
                     @(Context.Session.GetString("UserName") ?? "Guest")
                 </h6>
-                <p class="text-light small">Administrator</p>
+                <p class="text-light small">
+                    @(Context.Session.GetString("MobileNumber") ?? "")
+                </p>
             </div>
 
             <div class="d-flex justify-content-center gap-2 mt-3 user-name">
@@ -53,7 +57,7 @@
                 <a href="#" class="btn text-white border border-white border-opacity-25 rounded-circle">
                     <i class="bi bi-person"></i>
                 </a>
-                <a href="#" class="btn text-white border border-white border-opacity-25 rounded-circle">
+                <a asp-area="" asp-controller="Customer" asp-action="Logout" class="btn text-white border border-white border-opacity-25 rounded-circle">
                     <i class="bi bi-power"></i>
                 </a>
             </div>
@@ -83,106 +87,258 @@
                 </a>
             </li>
 
-            <li class="nav-item">
-                <a class="nav-link d-flex gap-2 px-4" asp-area="" asp-controller="PricingCustomer" asp-action="CustomerPurchase">
-                    <i class="bi bi-cast"></i>
-                    <span>Add New Module</span>
-                </a>
-            </li>
 
             @if (modules.Contains(1) || modules.Contains(7))
             {
-            <li class="nav-item">
-                <a class="nav-link d-flex justify-content-between align-items-center px-4" data-bs-toggle="collapse"
-                   href="#ChartMenu">
-                    <p class="d-flex gap-2"><i class="bi bi-bar-chart"></i><span>Sales Module</span></p>
-                    <span><i class="bi bi-chevron-down text-sm"></i></span>
-                </a>
+                <li class="nav-item">
 
-                <div class="collapse" id="ChartMenu">
-                    <ul class="nav flex-column ms-4 my-3 gap-3">
-                        <li><a class="text-light py-0" asp-area="" asp-controller="SalesTeam" asp-action="SalesTeam">Manage Team</a></li>
-                    </ul>
-                </div>
+                    <!-- MAIN MENU -->
+                    <a class="nav-link d-flex justify-content-between align-items-center px-4"
+                       data-bs-toggle="collapse" href="#SalesMenu">
+                        <p class="d-flex gap-2">
+                            <i class="bi bi-bar-chart"></i>
+                            <span>Sales Module</span>
+                        </p>
+                        <span><i class="bi bi-chevron-down text-sm"></i></span>
+                    </a>
 
-                 <div class="collapse" id="ChartMenu">
-                    <ul class="nav flex-column ms-4 my-3 gap-3">
-                        <li><a class="text-light py-0" asp-area="" asp-controller="Target" asp-action="TargettoTeam">Target To Team</a></li>
-                    </ul>
-                </div>
+                    <!-- MAIN SUBMENU -->
+                    <div class="collapse" id="SalesMenu">
+                        <ul class="nav flex-column ms-4 my-3 gap-3">
 
-                <div class="collapse" id="ChartMenu">
-                    <ul class="nav flex-column ms-4 my-3 gap-3">
-                        <li><a class="text-light py-0" href="chart.html">Report</a></li>
-                    </ul>
-                </div>
-            </li>
+                            <li>
+                                <a class="text-light py-0"
+                                   asp-controller="SalesTeam" asp-action="SalesTeam">
+                                    Manage Team
+                                </a>
+                            </li>
+
+                            <li>
+                                <a class="text-light py-0"
+                                   asp-controller="Target" asp-action="TargettoTeam">
+                                    Target To Team
+                                </a>
+                            </li>
+
+                            <!-- REPORT WITH SUBMENU -->
+                            <li>
+
+                                <a class="nav-link d-flex justify-content-between align-items-center px-0"
+                                   data-bs-toggle="collapse" href="#ReportSubMenu">
+                                    Report
+                                    <i class="bi bi-chevron-down text-sm"></i>
+                                </a>
+
+                                <!-- INNER SUBMENU -->
+                                <div class="collapse" id="ReportSubMenu">
+                                    <ul class="nav flex-column ms-3 mt-2 gap-2">
+                                        <li>
+                                            <a class="text-light py-0" asp-controller="SalesModulereport" asp-action="TargetStatus">Target Status</a>
+                                        </li>
+                                        <li>
+                                            <a class="text-light py-0" asp-controller="SalesModulereport" asp-action="TeamSalesReport">Team wise Sales </a>
+                                        </li>
+                                        <li>
+                                            <a class="text-light py-0" asp-controller="SalesModulereport" asp-action="PartySalesReport">Party wise Sales </a>
+                                        </li>
+                                        <li>
+                                            <a class="text-light py-0" asp-controller="SalesModulereport" asp-action="MonthSalesReport">Month wise Sales </a>
+                                        </li>
+                                        <li>
+                                            <a class="text-light py-0" asp-controller="SalesModulereport" asp-action="SalesTeamEffectiveness">Team Effectiveness</a>
+                                        </li>
+                                    </ul>
+                                </div>
+
+                            </li>
+
+                        </ul>
+                    </div>
+
+                </li>
             }
-
             @if (modules.Contains(2) || modules.Contains(7))
             {
-            <li class="nav-item">
-                <a class="nav-link d-flex justify-content-between align-items-center px-4" data-bs-toggle="collapse"
-                   href="#paymentMenu">
-                    <p class="d-flex gap-2"><i class="bi bi-bar-chart"></i><span>Payment Module</span></p>
-                    <span><i class="bi bi-chevron-down text-sm"></i></span>
-                </a>
+                <li class="nav-item">
 
-                <div class="collapse" id="paymentMenu">
-                    <ul class="nav flex-column ms-4 my-3 gap-3">
-                        <li><a class="text-light py-0" asp-area="" asp-controller="PaymentTeam" asp-action="PaymentTeam">Manage Team</a></li>
-                    </ul>
-                </div>
+                    <!-- MAIN MENU -->
+                    <a class="nav-link d-flex justify-content-between align-items-center px-4"
+                       data-bs-toggle="collapse" href="#paymentMenu">
+                        <p class="d-flex gap-2 mb-0">
+                            <i class="bi bi-bar-chart"></i>
+                            <span>Payment Module</span>
+                        </p>
+                        <i class="bi bi-chevron-down text-sm"></i>
+                    </a>
 
-                <div class="collapse" id="paymentMenu">
-                    <ul class="nav flex-column ms-4 my-3 gap-3">
-                        <li><a class="text-light py-0" asp-area="" asp-controller="PaymentTarget" asp-action="PaymentTarget">Target To Team</a></li>
-                    </ul>
-                </div>
+                    <div class="collapse" id="paymentMenu">
 
-                <div class="collapse" id="paymentMenu">
-                    <ul class="nav flex-column ms-4 my-3 gap-3">
-                        <li><a class="text-light py-0" href="chart.html">Report</a></li>
-                    </ul>
-                </div>
-            </li>
+                        <ul class="nav flex-column ms-4 my-3 gap-2">
+
+                            <!-- Manage Team -->
+                            <li>
+                                <a class="text-light py-0"
+                                   asp-controller="PaymentTeam"
+                                   asp-action="PaymentTeam">
+                                    Manage Team
+                                </a>
+                            </li>
+
+                            <!-- Target -->
+                            <li>
+                                <a class="text-light py-0"
+                                   asp-controller="PaymentTarget"
+                                   asp-action="PaymentTarget">
+                                    Target To Team
+                                </a>
+                            </li>
+
+                            <!-- REPORT SUB MENU -->
+                            <li>
+
+                                <a class="nav-link d-flex justify-content-between align-items-center px-0"
+                                   data-bs-toggle="collapse" href="#paymentReportMenu">
+                                    <span>Report</span>
+                                    <i class="bi bi-chevron-down text-sm"></i>
+                                </a>
+
+                                <div class="collapse" id="paymentReportMenu">
+                                    <ul class="nav flex-column ms-3 mt-2 gap-2">
+
+                                        <li>
+                                            <a class="text-light py-0"
+                                               asp-controller="PaymentModulereport"
+                                               asp-action="TargetStatusPayment">
+                                                Target Status
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a class="text-light py-0"
+                                               asp-controller="PaymentModulereport"
+                                               asp-action="TeamPaymentReport">
+                                                Team wise Collection
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a class="text-light py-0"
+                                               asp-controller="PaymentModulereport"
+                                               asp-action="PartyPaymentReport">
+                                                Party wise Collection 
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a class="text-light py-0"
+                                               asp-controller="PaymentModulereport"
+                                               asp-action="MonthPaymentReport">
+                                                Month wise Collection 
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a class="text-light py-0"
+                                               asp-controller="PaymentModulereport"
+                                               asp-action="PaymentTeamEffectiveness">
+                                                Team Effectiveness
+                                            </a>
+                                        </li>
+
+                                    </ul>
+                                </div>
+
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                </li>
             }
+
 
             @if (modules.Contains(3) || modules.Contains(7))
             {
-            <li class="nav-item">
-                <a class="nav-link d-flex justify-content-between align-items-center px-4" data-bs-toggle="collapse"
-                   href="#typeMenu">
-                    <p class="d-flex gap-2"><i class="bi bi-bar-chart"></i><span>Account Module</span></p>
-                    <span><i class="bi bi-chevron-down text-sm"></i></span>
-                </a>
+                <li class="nav-item">
 
-                <div class="collapse" id="typeMenu">
-                    <ul class="nav flex-column ms-4 my-3 gap-3">
-                        <li><a class="text-light py-0" asp-area="" asp-controller="Type" asp-action="AccountType">Manage Income/Type </a></li>
-                    </ul>
-                </div>
+                    <!-- MAIN MENU -->
+                    <a class="nav-link d-flex justify-content-between align-items-center px-4"
+                       data-bs-toggle="collapse" href="#typeMenu">
+                        <p class="d-flex gap-2">
+                            <i class="bi bi-bar-chart"></i>
+                            <span>Account Module</span>
+                        </p>
+                        <span><i class="bi bi-chevron-down text-sm"></i></span>
+                    </a>
 
-                <div class="collapse" id="typeMenu">
-                    <ul class="nav flex-column ms-4 my-3 gap-3">
-                        <li><a class="text-light py-0" asp-area="" asp-controller="IncomeEntry" asp-action="IncomeEntry">Income Entry </a></li>
-                    </ul>
-                </div>
-                
-                <div class="collapse" id="typeMenu">
-                    <ul class="nav flex-column ms-4 my-3 gap-3">
-                        <li><a class="text-light py-0" asp-area="" asp-controller="IncomeEntry" asp-action="ExpenseEntry">Expenses Entry </a></li>
-                    </ul>
-                </div>
+                    <!-- MAIN COLLAPSE -->
+                    <div class="collapse" id="typeMenu">
+                        <ul class="nav flex-column ms-4 my-3 gap-2">
 
-                <div class="collapse" id="typeMenu">
-                    <ul class="nav flex-column ms-4 my-3 gap-3">
-                        <li><a class="text-light py-0" href="chart.html">Report</a></li>
-                    </ul>
-                </div>
-            </li>
+                            <li>
+                                <a class="text-light py-1"
+                                   asp-controller="Type" asp-action="AccountType">
+                                    Manage Income/Type
+                                </a>
+                            </li>
+
+                            <li>
+                                <a class="text-light py-1"
+                                   asp-controller="IncomeEntry" asp-action="IncomeEntry">
+                                    Income Entry
+                                </a>
+                            </li>
+
+                            <li>
+                                <a class="text-light py-1"
+                                   asp-controller="IncomeEntry" asp-action="ExpenseEntry">
+                                    Expenses Entry
+                                </a>
+                            </li>
+
+                            <!-- REPORT WITH SUBMENU -->
+                            <li>
+                                <a class="text-light d-flex justify-content-between align-items-center"
+                                   data-bs-toggle="collapse" href="#reportSubMenu">
+                                    <span>Report</span>
+                                    <i class="bi bi-chevron-down text-sm"></i>
+                                </a>
+
+                                <!-- SUBMENU -->
+                                <div class="collapse" id="reportSubMenu">
+                                    <ul class="nav flex-column ms-3 mt-2">
+
+                                        <li>
+                                            <a class="text-light py-1"
+                                               asp-controller="AccountModuleReport" asp-action="DailyReport">
+                                                Daily Profit/Loss
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a class="text-light py-1"
+                                               asp-controller="AccountModuleReport" asp-action="IncomeReport">
+                                                Total Income 
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a class="text-light py-1"
+                                               asp-controller="AccountModuleReport" asp-action="ExpenseReport">
+                                                Total Expense 
+                                            </a>
+                                        </li>
+
+                                    </ul>
+                                </div>
+                            </li>
+
+                        </ul>
+                    </div>
+
+                </li>
             }
-
             @if (modules.Contains(7))
             {
             <li class="nav-item">
@@ -206,21 +362,37 @@
 
                 <div class="collapse" id="dailyritualsMenu">
                     <ul class="nav flex-column ms-4 my-3 gap-3">
-                        <li><a class="text-light py-0" href="chart.html">My Productivity</a></li>
+                            <li><a class="text-light py-0" asp-area="" asp-controller="DailyRituals" asp-action="MyProductivity">My Productivity</a></li>
                     </ul>
                 </div>
 
 
                 <div class="collapse" id="dailyritualsMenu">
                     <ul class="nav flex-column ms-4 my-3 gap-3">
-                        <li><a class="text-light py-0" href="chart.html">Team Productivity</a></li>
+
+                            <li><a class="text-light py-0" asp-area="" asp-controller="TeamDailyRituals" asp-action="TeamProductivity">Team Productivity</a></li>
                     </ul>
                 </div>
             </li>
             }
 
+
             <li class="nav-item">
-                <a class="nav-link d-flex gap-2 px-4" asp-area="" asp-controller="Customer" asp-action="Dashboard">
+                <a class="nav-link d-flex gap-2 px-4" asp-area="" asp-controller="PricingCustomer" asp-action="CustomerPurchase">
+                    <i class="bi bi-cast"></i>
+                    <span>Add New Module</span>
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link d-flex gap-2 px-4" asp-area="" asp-controller="Product" asp-action="ProductAdd">
+                    <i class="bi bi-cast"></i>
+                    <span>Add Product</span>
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link d-flex gap-2 px-4" asp-area="" asp-controller="UpdateCustomer" asp-action="UpdateProfile">
                     <i class="bi bi-cast"></i>
                     <span>Update Profile</span>
                 </a>
@@ -241,7 +413,7 @@
             </li>
 
             <li class="nav-item">
-                <a class="nav-link d-flex gap-2 px-4" asp-area="" asp-controller="Customer" asp-action="Dashboard">
+                <a class="nav-link d-flex gap-2 px-4" asp-area="" asp-controller="Customer" asp-action="Logout">
                     <i class="bi bi-cast"></i>
                     <span>Logout</span>
                 </a>
@@ -487,11 +659,11 @@
                         <button class="btn text-white border border-white border-opacity-25 rounded-circle position-relative"
                                 data-bs-toggle="dropdown">
                             <i class="bi bi-cake2"></i>
-                            <span class="position-absolute top-0 start-100 translate-middle badge bg-danger text-white">
+                            @* <span class="position-absolute top-0 start-100 translate-middle badge bg-danger text-white">
                                 3
-                            </span>
+                            </span> *@
                         </button>
-                        <ul class="dropdown-menu dropdown-menu-end bg-dark p-0 border border-secondary border-opacity-25">
+                        @* <ul class="dropdown-menu dropdown-menu-end bg-dark p-0 border border-secondary border-opacity-25">
                             <h5 class="text-white bg-dark p-3 border-bottom border-secondary border-opacity-25 text-capitalize">
                                 Notifications
                             </h5>
@@ -531,7 +703,7 @@
                                 all
                             </button>
                     </div>
-                    </ul>
+                    </ul> *@
                 </div>
                 <!-- user  -->
                 <div class="dropdown">
@@ -546,7 +718,10 @@
                                  class="img-fluid user-img rounded-circle mb-2">
                             <div class="user-name text-white">
                                 <h6 class="py-2">@(Context.Session.GetString("UserName") ?? "Guest")</h6>
-                                <p class="text-sm text-light">Administrator</p>
+                                    <p class="text-sm text-light">
+                                        @(Context.Session.GetString("MobileNumber") ?? "")
+                                    </p>
+                                @* <p class="text-sm text-light">Administrator</p> *@
                             </div>
                         </li>
                         <li class="border-bottom border-secondary border-opacity-25 py-2">
@@ -563,7 +738,7 @@
                         </li> *@
                         <li class="py-2">
                             <a class="dropdown-item text-danger bg-transparent d-flex gap-2 small align-items-center"
-                               href="#" id="logoutBtn"><i class="bi bi-box-arrow-right"></i> Logout</a>
+                                   asp-area="" asp-controller="Customer" asp-action="Logout" id="logoutBtn"><i class="bi bi-box-arrow-right"></i> Logout</a>
                         </li>
                     </ul>
                 </div>
@@ -581,9 +756,9 @@
         </p>
     </div>
     </footer>  *@
-    <script src="~/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/bootstrap.bundle.min.js" ></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="~/js/main.js"></script>
+    <script src="~/js/main.js" asp-append-version="true"></script>
 </body>
 
 </html>

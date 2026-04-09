@@ -19,7 +19,7 @@ namespace WEBIXAProduct.Repository
 
             using (SqlConnection con = new SqlConnection(_con))
             {
-                SqlCommand cmd = new SqlCommand("SELECT * FROM tblSalesTeam WHERE IsDeleted = 0 AND CustomerID = @CustomerID", con);
+                SqlCommand cmd = new SqlCommand("SELECT * FROM tblSalesTeam WHERE IsDeleted = 0 AND CustomerID = @CustomerID AND TeamType = 'SalesTeam'", con);
                 cmd.Parameters.AddWithValue("@CustomerID", customerId ?? 0);
 
                 con.Open();
@@ -94,24 +94,44 @@ namespace WEBIXAProduct.Repository
             return obj;
         }
 
-        public bool Insert(SalesTeam model, int? customerId)
+        public string Insert(SalesTeam model, int? customerId)
         {
             using (SqlConnection con = new SqlConnection(_con))
             {
+                con.Open();
+
+                // 🔥 1. Check if mobile already exists
+                string checkQuery = @"SELECT COUNT(*) FROM tblSalesTeam 
+                              WHERE MobileNumber = @MobileNumber 
+                              AND CustomerID = @CustomerID 
+                              AND IsDeleted = 0";
+
+                SqlCommand checkCmd = new SqlCommand(checkQuery, con);
+                checkCmd.Parameters.AddWithValue("@MobileNumber", model.MobileNumber);
+                checkCmd.Parameters.AddWithValue("@CustomerID", customerId ?? 0);
+
+                int count = (int)checkCmd.ExecuteScalar();
+
+                if (count > 0)
+                {
+                    return "Mobile number already in use";
+                }
+
+                // 🔥 2. Insert if not exists
                 string query = @"INSERT INTO tblSalesTeam
         (UserName, UserPassword, TeamName, MobileNumber, EmailID, DOB, CommPer,
          HomeAddress, AdharNumber, PanNumber, BankName, AccountNumber, IFSCCode,
-         CustomerID, IsTestingID, IsDeleted)
+         CustomerID, IsTestingID, IsDeleted, TeamType)
         VALUES
         (@UserName, @UserPassword, @TeamName, @MobileNumber, @EmailID, @DOB, @CommPer,
          @HomeAddress, @AdharNumber, @PanNumber, @BankName, @AccountNumber, @IFSCCode,
-         @CustomerID, @IsTestingID, 0)";
+         @CustomerID, @IsTestingID, 0, 'SalesTeam')";
 
                 SqlCommand cmd = new SqlCommand(query, con);
 
                 cmd.Parameters.AddWithValue("@UserName", model.UserName);
                 cmd.Parameters.AddWithValue("@UserPassword", model.UserPassword);
-                cmd.Parameters.AddWithValue("@TeamName", model.TeamName);
+                cmd.Parameters.AddWithValue("@TeamName", model.TeamName ?? "");
                 cmd.Parameters.AddWithValue("@MobileNumber", model.MobileNumber);
                 cmd.Parameters.AddWithValue("@EmailID", model.EmailID ?? "");
                 cmd.Parameters.AddWithValue("@DOB", (object)model.DOB ?? DBNull.Value);
@@ -122,11 +142,12 @@ namespace WEBIXAProduct.Repository
                 cmd.Parameters.AddWithValue("@BankName", model.BankName ?? "");
                 cmd.Parameters.AddWithValue("@AccountNumber", model.AccountNumber ?? "");
                 cmd.Parameters.AddWithValue("@IFSCCode", model.IFSCCode ?? "");
-                cmd.Parameters.AddWithValue("@CustomerID", customerId ?? 0); // 👈 from session
+                cmd.Parameters.AddWithValue("@CustomerID", customerId ?? 0);
                 cmd.Parameters.AddWithValue("@IsTestingID", model.IsTestingID);
 
-                con.Open();
-                return cmd.ExecuteNonQuery() > 0;
+                int result = cmd.ExecuteNonQuery();
+
+                return result > 0 ? "Success" : "Error";
             }
         }
 
@@ -155,8 +176,8 @@ namespace WEBIXAProduct.Repository
                 cmd.Parameters.AddWithValue("@TeamID", model.TeamID);
                 cmd.Parameters.AddWithValue("@UserName", model.UserName);
                 cmd.Parameters.AddWithValue("@UserPassword", model.UserPassword);
-                cmd.Parameters.AddWithValue("@TeamName", model.TeamName);
-                cmd.Parameters.AddWithValue("@MobileNumber", model.MobileNumber);
+                cmd.Parameters.AddWithValue("@TeamName", model.TeamName ?? "");
+                cmd.Parameters.AddWithValue("@MobileNumber", model.MobileNumber ?? "");
                 cmd.Parameters.AddWithValue("@EmailID", model.EmailID ?? "");
                 cmd.Parameters.AddWithValue("@DOB", (object)model.DOB ?? DBNull.Value);
                 cmd.Parameters.AddWithValue("@CommPer", (object)model.CommPer ?? DBNull.Value);

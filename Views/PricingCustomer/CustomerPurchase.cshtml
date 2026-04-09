@@ -1,4 +1,4 @@
-﻿@model List<Module>
+﻿@model List<ModuleVM>
 @Html.Partial("_CustomerHeader")
 
 @{
@@ -10,25 +10,8 @@
 <head>
     <meta charset="UTF-8">
     <title>Pricing</title>
-
+    <link href="~/css/responsive.css" rel="stylesheet" asp-append-version="true" />
     <style>
-        body {
-            margin: 0;
-            font-family: 'Segoe UI', sans-serif;
-            background: #0f172a; /* dark background */
-            color: #fff;
-        }
-
-        .main {
-            background: #0f172a;
-        }
-
-        .top-header h4,
-        .breadcrumb,
-        .breadcrumb a {
-            color: #fff !important;
-        }
-
         .pricing-container {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -36,23 +19,8 @@
             padding: 40px;
         }
 
-        .card {
-            background: #1e293b; /* dark card */
-            border-radius: 12px;
-            padding: 20px;
-            border: 1px solid #334155;
-            display: flex;
-            flex-direction: column;
-            transition: 0.3s;
-        }
-
-            .card:hover {
-                transform: translateY(-5px);
-                box-shadow: 0 10px 25px rgba(0,0,0,0.4);
-            }
-
         .highlight {
-            border: 2px solid #22c55e;
+            border: 2px solid #5a54df;
         }
 
         .card h3 {
@@ -89,26 +57,6 @@
                     color: #22c55e;
                     font-weight: bold;
                 }
-
-        .btn {
-            margin-top: auto;
-            padding: 10px;
-            border: none;
-            border-radius: 6px;
-            background: linear-gradient(135deg, #3b82f6, #2563eb);
-            color: #fff;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-
-            .btn:hover {
-                background: linear-gradient(135deg, #2563eb, #1d4ed8);
-            }
-
-            .btn:disabled {
-                background: #22c55e;
-                cursor: not-allowed;
-            }
 
         input[type="radio"],
         input[type="checkbox"] {
@@ -149,78 +97,95 @@
                                 <a href="#" class="nav-link text-capitalize">Module</a>
                             </li>
                             <li class="breadcrumb-item active text-white text-capitalize" aria-current="page">
-                                
+
                             </li>
                         </ol>
                     </nav>
                 </div>
             </div>
 
+
             <!-- PLAN SWITCH -->
-    <div style="text-align:center; margin-top:20px;">
-        <label>
-            <input type="radio" name="plan" value="monthly" checked onclick="switchPlan()"> Monthly
-        </label>
+            <div class="text-center admin-content mb-5">
+                <label>
+                    <input type="radio" name="plan" value="monthly" checked onclick="switchPlan()"> Monthly
+                </label>
 
-        <label style="margin-left:20px;">
-            <input type="radio" name="plan" value="yearly" onclick="switchPlan()"> Yearly
-        </label>
-    </div>
+                <label class="ms-2">
+                    <input type="radio" name="plan" value="yearly" onclick="switchPlan()"> Yearly
+                </label>
+            </div>
+            <!-- CARDS -->
+            <div class="pricing-container admin-content">
 
-    <!-- CARDS -->
-    <div class="pricing-container">
-
-        @foreach (var item in Model)
-        {
-            bool isPurchased = purchased.Contains(7) || purchased.Contains(item.ModuleID);
-
-            <div class="card @(isPurchased ? "highlight" : "")">
-
-                <h3>@item.ModuleName.ToUpper()</h3>
-
-                <div class="price">
-                    ₹<span class="amount"
-                           data-month="@item.Price"
-                           data-year="@item.Yearly">
-                        @item.Price
-                    </span>
-                </div>
-
-                <div class="subtitle">per <span class="plan-text">month</span></div>
-
-                @if (isPurchased)
+                @foreach (var item in Model)
                 {
-                    <button class="btn" disabled>Purchased ✔</button>
-                }
-                else
-                {
-                    <label>
-                                <input type="hidden" class="module-checkbox" value="@item.ModuleID" />                        
-                    </label>
+                    bool isPurchased = purchased.Contains(7) || purchased.Contains(item.ModuleID);
 
-                    <button class="btn buy-single" data-id="@item.ModuleID">
-                        Buy Now
-                    </button>
+                    <div class="card bg-dark p-4 @(isPurchased ? "highlight" : "")">
+
+                        <h3>@item.ModuleName.ToUpper()</h3>
+
+                        <div class="price">
+                            ₹<span class="amount"
+                                   data-month="@item.Price"
+                                   data-year="@item.Yearly">
+                                @item.Price
+                            </span>
+                        </div>
+
+                        <div class="subtitle">per <span class="plan-text">month</span></div>
+
+
+                        <ul class="features">
+                            @if (item.Features != null && item.Features.Count > 0)
+                            {
+                                foreach (var f in item.Features)
+                                {
+                                    <li>@f</li>
+                                }
+                            }
+                            else
+                            {
+                                <li>No Features Available</li>
+                            }
+                        </ul>
+
+                        @if (isPurchased)
+                        {
+                            <button class="btn btn-success" disabled>Purchased ✔</button>
+                        }
+                        else
+                        {
+                            <label>
+                                <input type="hidden" class="module-checkbox" value="@item.ModuleID" />
+                            </label>
+
+                            <button class="btn btn-primary buy-single" data-id="@item.ModuleID">
+                                Buy Now
+                            </button>
+                        }
+
+                    </div>
                 }
 
             </div>
-        }
 
-    </div>
-
-    <!-- MULTI BUY -->
-    <div style="text-align:center; margin:20px;">
+            <!-- MULTI BUY -->
+            <div style="text-align:center; margin:20px;">
                 <div id="selectedModulesBox" style="text-align:center; margin-top:20px; display:none;">
                     <h4>Selected Modules:</h4>
                     <div id="selectedModulesList" style="color:#38bdf8;"></div>
                 </div>
-        <button id="buySelected" class="btn">Buy Selected Modules</button>
-    </div>
-</div>
-</main>
+                <button id="buySelected" class="btn btn-success" style="display:none;">
+                    Buy Selected Modules
+                </button>
+            </div>
+        </div>
+    </main>
 </body>
 </html>
-    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 
@@ -231,6 +196,7 @@
 
         const selectedBox = document.getElementById("selectedModulesBox");
         const selectedList = document.getElementById("selectedModulesList");
+        const buyBtn = document.getElementById("buySelected");
 
         // ✅ Store selected modules
         let selectedModules = [];
@@ -268,10 +234,14 @@
 
             if (selectedModules.length === 0) {
                 selectedBox.style.display = "none";
+                        buyBtn.style.display = "none"; // ❌ hide button
+
                 return;
             }
 
             selectedBox.style.display = "block";
+                buyBtn.style.display = "inline-block"; // ✅ show button
+
 
             let names = [];
 

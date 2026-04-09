@@ -44,8 +44,29 @@
                 }, 5000);
             </script>
 
+
+            @if (TempData["Error"] != null)
+            {
+                <div id="errorMessage"
+                     class="alert alert-danger text-center"
+                     style="position:fixed; top:20px; right:20px; z-index:9999; min-width:250px;">
+                    @TempData["Error"]
+                </div>
+            }
+
+            <script>
+                setTimeout(function () {
+                    var msg = document.getElementById("errorMessage");
+                    if (msg) {
+                        msg.style.transition = "opacity 0.5s";
+                        msg.style.opacity = "0";
+                        setTimeout(() => msg.remove(), 500);
+                    }
+                }, 5000);
+            </script>
+
             <!-- FORM -->
-            <div class="container-fluid px-3 px-md-4 pb-4 admin-content">
+            <div class="container-fluid px-3 px-md-4 pb-4 form-content">
                 <div class="row">
                     <div class="col-xl-6">
                         <button id="toggleFormBtn" class="btn btn-success mb-3">
@@ -159,6 +180,7 @@
 
                                     <thead>
                                         <tr>
+                                            <th>#</th> <!-- ✅ NEW -->
                                             <th>Team</th>
                                             <th>Month</th>
                                             <th>Year</th>
@@ -170,9 +192,13 @@
                                     </thead>
 
                                     <tbody>
+                                        @{
+                                            int i = 1;
+                                        }
                                         @foreach (var item in Model)
                                         {
                                             <tr>
+                                                <td>@i</td> <!-- ✅ SERIAL NUMBER -->
                                                 <td>@item.UserName</td>
                                                 <td>@item.MonthName</td>
                                                 <td>@item.YearNo</td>
@@ -181,6 +207,8 @@
                                                 <td>@item.AchievedPer</td>
                                                 <td>@item.TargetDate.ToString("dd-MM-yyyy")</td>
                                             </tr>
+                                            i++;
+
                                         }
                                     </tbody>
 
@@ -221,32 +249,26 @@
     });
 </script>
 
+
 <script>
-    window.onload = function () {
+    $(document).ready(function () {
 
-        var currentMonthName = new Date().toLocaleString('default', { month: 'long' });
-        var currentYear = new Date().getFullYear().toString();
+        var now = new Date();
+        var currentMonth = (now.getMonth() + 1).toString();
+        var currentYear = now.getFullYear().toString();
 
-        // Month select
-        var monthDropdown = document.getElementById("MonthID");
-        for (var i = 0; i < monthDropdown.options.length; i++) {
-            if (monthDropdown.options[i].text.trim() === currentMonthName) {
-                monthDropdown.selectedIndex = i;
-                break;
+        // Month (works with value)
+        $('#MonthID').val(currentMonth).trigger('change');
+
+        // Year (match by TEXT)
+        $('#YearID option').each(function () {
+            if ($(this).text().trim() === currentYear) {
+                $('#YearID').val($(this).val()).trigger('change');
             }
-        }
+        });
 
-        // Year select
-        var yearDropdown = document.getElementById("YearID");
-        for (var i = 0; i < yearDropdown.options.length; i++) {
-            if (yearDropdown.options[i].text.trim() === currentYear) {
-                yearDropdown.selectedIndex = i;
-                break;
-            }
-        }
-    };
+    });
 </script>
-
 <script>
     let rowsPerPage = 10;
     let currentPage = 1;

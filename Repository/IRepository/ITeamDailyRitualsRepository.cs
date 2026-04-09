@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc.Rendering;
+using Razorpay.Api;
 using WEBIXAProduct.Models;
 
 namespace WEBIXAProduct.Repository.IRepository
@@ -11,9 +12,9 @@ namespace WEBIXAProduct.Repository.IRepository
         void Update(TeamDailyRituals model);
         void Delete(int id);
         void InsertDailyTasksTeam();
-        List<TeamDailyTaskVM> GetDailyTeamTasks();
+        List<TeamDailyTaskVM> GetDailyTeamTasks(int customerId);
 
-        List<SelectListItem> GetTeams(); // 🔥 dropdown
+        List<SelectListItem> GetTeams(int customerId); // 🔥 dropdown
     }
 
 }

@@ -19,17 +19,13 @@ namespace WEBIXAProduct.Controllers
 
             TeamDailyRitualsVM vm = new TeamDailyRitualsVM();
 
-            // 🔥 Ensure daily tasks are generated first
-            _repo.InsertDailyTasksTeam();
-
+            
             // 🔥 MASTER LIST (optional if you still need it)
             vm.RitualList = _repo.GetByCustomer(customerId);
 
-            // 🔥 DAILY TASK LIST (THIS WAS MISSING)
-            vm.TaskList = _repo.GetDailyTeamTasks();
-
+           
             // 🔥 TEAM DROPDOWN
-            vm.TeamList = _repo.GetTeams();
+            vm.TeamList = _repo.GetTeams(customerId);
 
             // 🔥 EDIT MODE
             if (id > 0)
@@ -44,13 +40,20 @@ namespace WEBIXAProduct.Controllers
         [HttpPost]
         public IActionResult Save(TeamDailyRitualsVM model)
         {
+            var testId = model.Ritual.LogID; // 🔥 check this in debugger
+
             int customerId = HttpContext.Session.GetInt32("CustomerID") ?? 0;
             model.Ritual.CustomerID = customerId;
 
             if (model.Ritual.LogID > 0)
+            { 
                 _repo.Update(model.Ritual);
-            else
+            TempData["Success"] = "Daily task Updated successfully!";
+            }
+            else { 
                 _repo.Insert(model.Ritual);
+            TempData["Success"] = "Daily task added successfully!";
+            }
 
             return RedirectToAction("TeamDailyRituals");
         }
@@ -60,11 +63,35 @@ namespace WEBIXAProduct.Controllers
             return RedirectToAction("TeamDailyRituals", new { id });
         }
 
-        public IActionResult Delete(int id)
+        [HttpPost]
+        public IActionResult Delete([FromBody] int id)
         {
             _repo.Delete(id);
-            return RedirectToAction("TeamDailyRituals");
+            TempData["Success"] = "Daily task Deleted successfully!";
+
+            return Json(new { success = true });
         }
+
+        public IActionResult TeamProductivity(int id)
+        {
+            int customerId = HttpContext.Session.GetInt32("CustomerID") ?? 0;
+
+            TeamDailyRitualsVM vm = new TeamDailyRitualsVM();
+
+          
+            // 🔥 MASTER LIST (optional if you still need it)
+            vm.RitualList = _repo.GetByCustomer(customerId);
+
+            // 🔥 DAILY TASK LIST (THIS WAS MISSING)
+            vm.TaskList = _repo.GetDailyTeamTasks(customerId);
+
+            // 🔥 TEAM DROPDOWN
+            vm.TeamList = _repo.GetTeams(customerId);
+
+            
+            return View(vm);
+        }
+
     }
 
 }

@@ -15,7 +15,7 @@ namespace WEBIXAProduct.Controllers
         public IActionResult TeamAddSalesParty()
         {
             string username = HttpContext.Session.GetString("UserName");
-            ViewBag.PartyList = _repo.GetPartyByUser(username);
+            //ViewBag.PartyList = _repo.GetPartyByUser(username);
 
             //var list = _repo.GetAll();
             return View();

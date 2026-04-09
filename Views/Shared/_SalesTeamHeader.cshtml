@@ -1,4 +1,8 @@
-﻿<!DOCTYPE html>
+﻿@{
+    var teamType = Context.Session.GetString("TeamType");
+}
+
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -9,8 +13,8 @@
 
     <link href="~/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
-    <link rel="stylesheet" href="~/css/responsive.css">
-    <link rel="stylesheet" href="~/css/admin.css">
+    <link rel="stylesheet" href="~/css/responsive.css" asp-append-version="true">
+    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true">
 
 </head>
 
@@ -58,7 +62,7 @@
 
 
             <li class="nav-item">
-                <a class="nav-link d-flex gap-2 px-4" asp-area="" asp-controller="Customer" asp-action="Dashboard">
+                <a class="nav-link d-flex gap-2 px-4" asp-area="" asp-controller="TeamPanel" asp-action="Dashboard">
                     <i class="bi bi-cast"></i>
                     <span>Dashboard</span>
                 </a>
@@ -71,19 +75,39 @@
                 </a>
             </li>
 
-
+            @if (teamType == "SalesTeam")
+{
             <li class="nav-item">
                 <a class="nav-link d-flex gap-2 px-4" asp-area="" asp-controller="DailySales" asp-action="AddDailySales">
                     <i class="bi bi-cast"></i>
                     <span>Enter Daily Sales</span>
                 </a>
             </li>
-
-
+            }
+                       @if (teamType == "PaymentTeam")
+{
+            <li class="nav-item">
+                <a class="nav-link d-flex gap-2 px-4" asp-area="" asp-controller="DailyPayment" asp-action="AddDailyPayment">
+                    <i class="bi bi-cast"></i>
+                    <span>Enter Daily Collection</span>
+                </a>
+            </li>
+}
+                       @if (teamType == "SalesTeam")
+{
             <li class="nav-item">
                 <a class="nav-link d-flex gap-2 px-4" asp-area="" asp-controller="TeamSide" asp-action="TeamTasks">
                     <i class="bi bi-cast"></i>
                     <span> Daily Rituals</span>
+                </a>
+            </li>
+}
+
+
+            <li class="nav-item">
+                <a class="nav-link d-flex gap-2 px-4" asp-area="" asp-controller="TeamPanel" asp-action="Logout">
+                    <i class="bi bi-cast"></i>
+                    <span>Logout</span>
                 </a>
             </li>
 
@@ -356,51 +380,11 @@
                         <button class="btn text-white border border-white border-opacity-25 rounded-circle position-relative"
                                 data-bs-toggle="dropdown">
                             <i class="bi bi-cake2"></i>
-                            <span class="position-absolute top-0 start-100 translate-middle badge bg-danger text-white">
+                           @*  <span class="position-absolute top-0 start-100 translate-middle badge bg-danger text-white">
                                 3
-                            </span>
+                            </span> *@
                         </button>
-                        <ul class="dropdown-menu dropdown-menu-end bg-dark p-0 border border-secondary border-opacity-25">
-                            <h5 class="text-white bg-dark p-3 border-bottom border-secondary border-opacity-25 text-capitalize">
-                                Notifications
-                            </h5>
-                            <div class="p-3">
-                            <li class="pb-2 d-flex align-items-center gap-3">
-                                <i class="bi bi-bell bg-danger text-white btn"></i>
-                                <div>
-                                    <a class="dropdown-item text-white bg-transparent p-0" href="#">
-                                        New user
-                                        registered
-                                    </a>
-                                    <p class="text-secondary">1 hour ago</p>
-                                </div>
-                            </li>
-                            <li class="py-2 d-flex align-items-center gap-3">
-                                <i class="bi bi-bell bg-info text-white btn"></i>
-                                <div>
-                                    <a class="dropdown-item text-white bg-transparent p-0" href="#">
-                                        Server
-                                        rebooted
-                                    </a>
-                                    <p class="text-secondary">1 hour ago</p>
-                                </div>
-                            </li>
-                            <li class="py-2 d-flex align-items-center gap-3">
-                                <i class="bi bi-bell bg-success text-white btn"></i>
-                                <div>
-                                    <a class="dropdown-item text-white bg-transparent p-0" href="#">
-                                        New order
-                                        placed
-                                    </a>
-                                    <p class="text-secondary">1 hour ago</p>
-                                </div>
-                            </li>
-                            <button class="text-capitalize btn btn-warning w-100 mt-2">
-                                View
-                                all
-                            </button>
-                    </div>
-                    </ul>
+                        
                 </div>
                 <!-- user  -->
                 <div class="dropdown">
@@ -452,7 +436,7 @@
     </footer>  *@
     <script src="~/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="~/js/main.js"></script>
+    <script src="~/js/main.js" asp-append-version="true"></script>
 </body>
 
 </html>

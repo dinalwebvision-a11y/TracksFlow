@@ -44,8 +44,29 @@
                 }, 5000);
             </script>
 
+            @if (TempData["Error"] != null)
+            {
+                <div id="errorMessage"
+                     class="alert alert-danger text-center"
+                     style="position:fixed; top:20px; right:20px; z-index:9999; min-width:250px;">
+                    @TempData["Error"]
+                </div>
+            }
+
+            <script>
+                setTimeout(function () {
+                    var msg = document.getElementById("errorMessage");
+                    if (msg) {
+                        msg.style.transition = "opacity 0.5s";
+                        msg.style.opacity = "0";
+                        setTimeout(() => msg.remove(), 500);
+                    }
+                }, 5000);
+            </script>
+
+
             <!-- FORM -->
-            <div class="container-fluid px-3 px-md-4 pb-4 admin-content">
+            <div class="container-fluid px-3 px-md-4 pb-4 form-content">
                 <div class="row">
                     <div class="col-xl-6">
                         <button id="toggleFormBtn" class="btn btn-success mb-3">
@@ -161,6 +182,7 @@
 
                                     <thead>
                                         <tr>
+                                            <th>#</th> <!-- ✅ NEW -->
                                             <th>Team</th>
                                             <th>Month</th>
                                             <th>Year</th>
@@ -172,9 +194,13 @@
                                     </thead>
 
                                     <tbody>
+                                        @{
+                                            int i = 1;
+                                        }
                                         @foreach (var item in Model)
                                         {
                                             <tr>
+                                                <td>@i</td> <!-- ✅ SERIAL NUMBER -->
                                                 <td>@item.UserName</td>
                                                 <td>@item.MonthName</td>
                                                 <td>@item.YearNo</td>
@@ -183,6 +209,8 @@
                                                 <td>@item.AchievedPer</td>
                                                 <td>@item.TargetDate.ToString("dd-MM-yyyy")</td>
                                             </tr>
+                                            i++;
+
                                         }
                                     </tbody>
 
@@ -224,28 +252,124 @@
     });
 </script>
 <script>
-        window.onload = function () {
+    $(document).ready(function () {
 
-            var currentMonthName = new Date().toLocaleString('default', { month: 'long' });
-            var currentYear = new Date().getFullYear().toString();
+        var now = new Date();
+        var currentMonth = (now.getMonth() + 1).toString();
+        var currentYear = now.getFullYear().toString();
 
-            // Month select by TEXT
-            var monthDropdown = document.getElementById("MonthID");
-            for (var i = 0; i < monthDropdown.options.length; i++) {
-                if (monthDropdown.options[i].text.trim() === currentMonthName) {
-                    monthDropdown.selectedIndex = i;
-                    break;
-                }
+        // Month (works with value)
+        $('#MonthID').val(currentMonth).trigger('change');
+
+        // Year (match by TEXT)
+        $('#YearID option').each(function () {
+            if ($(this).text().trim() === currentYear) {
+                $('#YearID').val($(this).val()).trigger('change');
             }
+        });
 
-            // Year select by TEXT
-            var yearDropdown = document.getElementById("YearID");
-            for (var i = 0; i < yearDropdown.options.length; i++) {
-                if (yearDropdown.options[i].text.trim() === currentYear) {
-                    yearDropdown.selectedIndex = i;
-                    break;
-                }
-            }
-        };
+    });
+</script>
 
+<script>
+    let rowsPerPage = 10;
+    let currentPage = 1;
+
+    const table = document.querySelector(".data-table tbody");
+    const rows = Array.from(table.querySelectorAll("tr"));
+
+    const searchInput = document.getElementById("search");
+    const entriesSelect = document.getElementById("entries");
+    const pagination = document.getElementById("pagination");
+    const info = document.getElementById("info");
+
+    let filteredRows = [...rows];
+
+    // ===== RENDER TABLE =====
+    function renderTable() {
+        table.innerHTML = "";
+
+        let start = (currentPage - 1) * rowsPerPage;
+        let end = rowsPerPage === "all" ? filteredRows.length : start + rowsPerPage;
+
+        let pageRows = rowsPerPage === "all"
+            ? filteredRows
+            : filteredRows.slice(start, end);
+
+        pageRows.forEach(row => table.appendChild(row));
+
+        updateInfo(start, end);
+        renderPagination();
+    }
+
+    // ===== INFO =====
+    function updateInfo(start, end) {
+        if (filteredRows.length === 0) {
+            info.innerHTML = "No entries found";
+            return;
+        }
+
+        info.innerHTML = `Showing ${start + 1} to ${Math.min(end, filteredRows.length)} of ${filteredRows.length} entries`;
+    }
+
+    // ===== PAGINATION =====
+    function renderPagination() {
+        pagination.innerHTML = "";
+
+        if (rowsPerPage === "all") return;
+
+        let totalPages = Math.ceil(filteredRows.length / rowsPerPage);
+
+        // Previous
+        pagination.innerHTML += `
+            <li class="page-item ${currentPage === 1 ? "disabled" : ""}">
+                <a class="page-link" href="#" onclick="changePage(${currentPage - 1})">Prev</a>
+            </li>`;
+
+        // Pages
+        for (let i = 1; i <= totalPages; i++) {
+            pagination.innerHTML += `
+                <li class="page-item ${i === currentPage ? "active" : ""}">
+                    <a class="page-link" href="#" onclick="changePage(${i})">${i}</a>
+                </li>`;
+        }
+
+        // Next
+        pagination.innerHTML += `
+            <li class="page-item ${currentPage === totalPages ? "disabled" : ""}">
+                <a class="page-link" href="#" onclick="changePage(${currentPage + 1})">Next</a>
+            </li>`;
+    }
+
+    // ===== CHANGE PAGE =====
+    function changePage(page) {
+        let totalPages = Math.ceil(filteredRows.length / rowsPerPage);
+        if (page < 1 || page > totalPages) return;
+
+        currentPage = page;
+        renderTable();
+    }
+
+    // ===== SEARCH =====
+    searchInput.addEventListener("keyup", function () {
+        let value = this.value.toLowerCase();
+
+        filteredRows = rows.filter(row =>
+            row.innerText.toLowerCase().includes(value)
+        );
+
+        currentPage = 1;
+        renderTable();
+    });
+
+    // ===== ENTRIES =====
+    entriesSelect.addEventListener("change", function () {
+        rowsPerPage = this.value === "all" ? "all" : parseInt(this.value);
+
+        currentPage = 1;
+        renderTable();
+    });
+
+    // ===== INIT =====
+    renderTable();
 </script>

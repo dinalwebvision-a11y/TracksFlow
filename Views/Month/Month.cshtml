@@ -45,7 +45,7 @@
             </script>
 
             <!-- FORM -->
-            <div class="container-fluid px-3 px-md-4 pb-4 admin-content">
+            <div class="container-fluid px-3 px-md-4 pb-4 form-content">
                 <div class="row">
                     <div class="col-xl-6">
                         <button class="btn btn-success mb-3" onclick="showAddForm()">
@@ -127,6 +127,8 @@
 
                                     <thead>
                                         <tr>
+                                            <th>#</th> <!-- ✅ NEW -->
+
                                             <th>Month No</th>
                                             <th>Name</th>
                                             <th>Action</th>
@@ -134,9 +136,15 @@
                                     </thead>
 
                                     <tbody>
+                                        @{
+                                            int i = 1;
+                                        }
+
                                         @foreach (var item in Model)
                                         {
                                             <tr>
+                                                <td>@i</td> <!-- ✅ SERIAL NUMBER -->
+
                                                 <td>@item.MonthNumber</td>
                                                 <td>@item.MonName</td>
 
@@ -152,6 +160,8 @@
                                                     </button> *@
                                                 </td>
                                             </tr>
+                                            i++;
+
                                         }
                                     </tbody>
 

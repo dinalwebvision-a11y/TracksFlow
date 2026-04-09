@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using WEBIXAProduct.Models;
 using WEBIXAProduct.Repository.IRepository;
 
 namespace WEBIXAProduct.Controllers
@@ -30,6 +31,8 @@ namespace WEBIXAProduct.Controllers
             {
                 HttpContext.Session.SetInt32("TeamID", user.TeamID);
                 HttpContext.Session.SetString("UserName", user.UserName);
+                HttpContext.Session.SetString("TeamType", user.TeamType);
+                // "SalesTeam" OR "PaymentTeam"
 
                 return RedirectToAction("Dashboard", "TeamPanel");
             }
@@ -40,7 +43,24 @@ namespace WEBIXAProduct.Controllers
 
         public IActionResult Dashboard()
         {
-            return View();
+            int teamId = HttpContext.Session.GetInt32("TeamID") ?? 0;
+
+            if (teamId == 0)
+                return RedirectToAction("TeamLogin", "TeamPanel");
+
+            TeamDashboardVM vm = new TeamDashboardVM
+            {
+                TargetVsAchieved = _repo.GetTeamMonthlyTargetVsAchieved(teamId),
+                PartyContribution = _repo.GetTeamPartyContributionCurrentMonth(teamId)
+            };
+
+            // ✅ CURRENT MONTH ONLY
+            var totals = _repo.GetCurrentMonthTotals(teamId);
+
+            vm.TotalTarget = totals.target;
+            vm.TotalAchieved = totals.achieved;
+
+            return View(vm);
         }
 
         [HttpGet]
@@ -64,6 +84,21 @@ namespace WEBIXAProduct.Controllers
             TempData["Error"] = "Invalid Mobile Number or Password";
             return View();
         }
+
+        public IActionResult Logout()
+        {
+            // 🔥 Clear session
+            HttpContext.Session.Clear();
+            HttpContext.Session.Remove("CustomerID");
+
+            // 🔥 Prevent browser cache
+            Response.Headers["Cache-Control"] = "no-cache, no-store, must-revalidate";
+            Response.Headers["Pragma"] = "no-cache";
+            Response.Headers["Expires"] = "0";
+
+            return RedirectToAction("TeamLogin", "TeamPanel");
+        }
+
 
         public IActionResult TeamPaymentDashboard()
         {

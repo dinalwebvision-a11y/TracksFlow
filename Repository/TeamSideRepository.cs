@@ -20,10 +20,11 @@ namespace WEBIXAProduct.Repository
             using (SqlConnection con = new SqlConnection(_con))
             {
                 string query = @"
-        SELECT *
-        FROM tblDailyTaskTeam
-        WHERE TeamID = @TeamID
-        AND CAST(TaskDate AS DATE) = CAST(GETDATE() AS DATE)";
+SELECT *
+FROM tblDailyTaskTeam
+WHERE TeamID = @TeamID
+AND TaskDate >= CAST(GETDATE() AS DATE)
+AND TaskDate < DATEADD(DAY, 1, CAST(GETDATE() AS DATE))";
 
                 SqlCommand cmd = new SqlCommand(query, con);
                 cmd.Parameters.AddWithValue("@TeamID", teamId);
@@ -47,6 +48,36 @@ namespace WEBIXAProduct.Repository
 
             return list;
         }
+
+        public void InsertDailyTasksTeam()
+        {
+            using (SqlConnection con = new SqlConnection(_con))
+            {
+                string query = @"
+        INSERT INTO tblDailyTaskTeam (TaskDate, TaskID, TeamID, Task, IsCompleted)
+        SELECT 
+            CAST(GETDATE() AS DATE),
+            r.LogID,
+            r.TeamID,
+            r.Task,
+            0
+        FROM tblTeamDailyRituals r
+        WHERE r.IsDeleted = 0
+        AND NOT EXISTS (
+            SELECT 1 
+            FROM tblDailyTaskTeam t
+            WHERE t.TeamID = r.TeamID
+            AND t.TaskID = r.LogID
+            AND t.TaskDate >= CAST(GETDATE() AS DATE)
+        )";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+
+                con.Open();
+                cmd.ExecuteNonQuery();
+            }
+        }
+
         public void UpdateTeamTaskStatus(int logId, bool isCompleted)
         {
             using (SqlConnection con = new SqlConnection(_con))
@@ -131,6 +162,68 @@ namespace WEBIXAProduct.Repository
                 cmd4.Parameters.AddWithValue("@Effectiveness", effectiveness);
 
                 cmd4.ExecuteNonQuery();
+            }
+        }
+
+        public int GetCustomerIdByTeam(int teamId)
+        {
+            int customerId = 0;
+
+            using (SqlConnection con = new SqlConnection(_con))
+            {
+                string query = @"SELECT TOP 1 CustomerID 
+                         FROM tblSalesTeam 
+                         WHERE TeamID = @TeamID";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.AddWithValue("@TeamID", teamId);
+
+                con.Open();
+
+                var result = cmd.ExecuteScalar();
+                if (result != null)
+                {
+                    customerId = Convert.ToInt32(result);
+                }
+            }
+
+            return customerId;
+        }
+
+
+        public void Add(TeamDailyRitual model)
+        {
+            using (SqlConnection con = new SqlConnection(_con))
+            {
+                string query = @"INSERT INTO tblTeamDailyRituals
+                            (CreateDate, TeamID, CustomerID, Task, IsDeleted)
+                            VALUES (@CreateDate, @TeamID, @CustomerID, @Task, 0)";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+
+                cmd.Parameters.AddWithValue("@CreateDate", DateTime.Now);
+                cmd.Parameters.AddWithValue("@TeamID", model.TeamID);
+                cmd.Parameters.AddWithValue("@CustomerID", model.CustomerID);
+                cmd.Parameters.AddWithValue("@Task", model.Task);
+
+                con.Open();
+                cmd.ExecuteNonQuery();
+            }
+        }
+
+        public void Delete(int logId)
+        {
+            using (SqlConnection con = new SqlConnection(_con))
+            {
+                string query = @"UPDATE tblTeamDailyRituals 
+                         SET IsDeleted = 1 
+                         WHERE LogID = @LogID";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.AddWithValue("@LogID", logId);
+
+                con.Open();
+                cmd.ExecuteNonQuery();
             }
         }
 

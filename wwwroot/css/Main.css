@@ -990,8 +990,6 @@ nav {
     overflow: hidden;
     width: fit-content;
     margin: 44px 0 38px;
-    overflow-x: scroll;
-    width: auto;
 }
 
 .mtab {
@@ -1003,7 +1001,6 @@ nav {
     color: rgba(255, 255, 255, .4);
     border: none;
     background: none;
-    white-space: nowrap;
 }
 
     .mtab.a {
@@ -1076,7 +1073,6 @@ nav {
     border-radius: 16px;
     padding: 22px;
     border: 1px solid rgba(123, 47, 247, .15);
-    overflow-x: scroll;
 }
 
 .mvt {
@@ -1678,6 +1674,10 @@ footer {
 
     .mp {
         max-width: 90%;
+    }
+
+    .mvis {
+        overflow-x: scroll;
     }
 }
 

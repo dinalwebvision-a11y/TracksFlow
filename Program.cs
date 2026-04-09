@@ -29,6 +29,13 @@ builder.Services.AddScoped<IPartnerPanelRepository, PartnerPanelRepository>();
 builder.Services.AddScoped<IDailyRitualsRepository, DailyRitualsRepository>();
 builder.Services.AddScoped<ITeamDailyRitualsRepository, TeamDailyRitualsRepository>();
 builder.Services.AddScoped<ITeamSideRepository, TeamSideRepository>();
+builder.Services.AddScoped<IMainRepository, MainRepository>();
+builder.Services.AddScoped<INewsRepository, NewsRepository>();
+builder.Services.AddScoped<ISalesModulereportRepository, SalesModulereportRepository>();
+builder.Services.AddScoped<IPaymentModulereportRepository, PaymentModulereportRepository>();
+builder.Services.AddScoped<IAccountModuleReportRepository, AccountModuleReportRepository>();
+builder.Services.AddScoped<IProductRepository, ProductRepository>();
+builder.Services.AddScoped<IUpdateCustomerRepository, UpdateCustomerRepository>();
 
 
 

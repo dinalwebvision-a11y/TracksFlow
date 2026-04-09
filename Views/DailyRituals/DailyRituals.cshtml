@@ -43,7 +43,7 @@
             </script>
 
             <!-- FORM -->
-            <div class="container-fluid px-3 px-md-4 pb-4 admin-content">
+            <div class="container-fluid px-3 px-md-4 pb-4 form-content">
                 <div class="row">
                     <div class="col-xl-6">
 
@@ -108,7 +108,7 @@
 
                                     <thead>
                                         <tr>
-                                            <th>Status</th>
+                                            <th>#</th> <!-- ✅ NEW -->
                                             <th>Date</th>
                                             <th>Task</th>
                                             <th>Action</th>
@@ -116,18 +116,18 @@
                                     </thead>
 
                                     <tbody id="tableBody">
+                                        @{
+                                            int i = 1;
+                                        }
+
                                         @foreach (var item in Model.RitualList)
                                         {
                                             <tr>
-                                                <td>
-                                                    <input type="checkbox"
-                                                           class="complete-checkbox"
-                                                           data-id="@item.LogID"
-                                                    @(item.IsCompleted ? "checked" : "") />
-                                                </td>
+                                                <td>@i</td> <!-- ✅ SERIAL NUMBER -->
+
                                                 <td>@item.CreateDate.ToString("dd-MM-yyyy")</td>
                                                 <td>@item.Task</td>
-                                                <td>
+                                                 <td>
                                                     <button type="button"
                                                             class="btn btn-primary btn-sm edit-btn"
                                                             data-id="@item.LogID"
@@ -139,8 +139,10 @@
                                                             onclick="confirmDelete(@item.LogID)">
                                                         Delete
                                                     </button>
-                                                </td>
+                                                </td> 
                                             </tr>
+                                            i++;
+
                                         }
                                     </tbody>
 

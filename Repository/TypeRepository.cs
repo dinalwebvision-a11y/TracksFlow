@@ -13,13 +13,17 @@ namespace WEBIXAProduct.Repository
             _con = configuration.GetConnectionString("CRMDatabase");
         }
 
-        public List<TypeModel> GetAll()
+        public List<TypeModel> GetAll(int customerId)
         {
             List<TypeModel> list = new List<TypeModel>();
 
             using (SqlConnection con = new SqlConnection(_con))
             {
-                SqlCommand cmd = new SqlCommand("SELECT * FROM tblType", con);
+                string query = @"SELECT * FROM tblType WHERE CustomerID = @CustomerID";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.AddWithValue("@CustomerID", customerId);
+
                 con.Open();
                 SqlDataReader dr = cmd.ExecuteReader();
 
@@ -33,6 +37,7 @@ namespace WEBIXAProduct.Repository
                     });
                 }
             }
+
             return list;
         }
 
@@ -58,21 +63,41 @@ namespace WEBIXAProduct.Repository
             return model;
         }
 
-        public void Insert(TypeModel model, int customerId)
+        public bool Insert(TypeModel model, int customerId)
         {
             using (SqlConnection con = new SqlConnection(_con))
             {
-                string query = @"INSERT INTO tblType (TypeName, TypeMode,CustomerID)
-                             VALUES (@TypeName, @TypeMode,@CustomerID)";
+                con.Open();
+
+                // ✅ Check duplicate (same customer + same mode + same name)
+                string checkQuery = @"SELECT COUNT(*) FROM tblType
+                              WHERE CustomerID = @CustomerID
+                              AND TypeMode = @TypeMode
+                              AND TypeName = @TypeName";
+
+                SqlCommand checkCmd = new SqlCommand(checkQuery, con);
+                checkCmd.Parameters.AddWithValue("@CustomerID", customerId);
+                checkCmd.Parameters.AddWithValue("@TypeMode", model.TypeMode);
+                checkCmd.Parameters.AddWithValue("@TypeName", model.TypeName.Trim());
+
+                int count = (int)checkCmd.ExecuteScalar();
+
+                if (count > 0)
+                {
+                    // ❌ Duplicate found
+                    return false;
+                }
+
+                // ✅ Insert
+                string query = @"INSERT INTO tblType (TypeName, TypeMode, CustomerID)
+                         VALUES (@TypeName, @TypeMode, @CustomerID)";
 
                 SqlCommand cmd = new SqlCommand(query, con);
-                cmd.Parameters.AddWithValue("@TypeName", model.TypeName);
+                cmd.Parameters.AddWithValue("@TypeName", model.TypeName.Trim());
                 cmd.Parameters.AddWithValue("@TypeMode", model.TypeMode);
                 cmd.Parameters.AddWithValue("@CustomerID", customerId);
 
-
-                con.Open();
-                cmd.ExecuteNonQuery();
+                return cmd.ExecuteNonQuery() > 0;
             }
         }
 

@@ -19,9 +19,13 @@ namespace WEBIXAProduct.Controllers
         {
             int teamId = HttpContext.Session.GetInt32("TeamID") ?? 0;
 
+            // ✅ GET CUSTOMER ID FROM TEAM
+            int customerId = _partyRepo.GetCustomerIdByTeam(teamId);
+
+
             var list = _repo.GetAll(teamId); // ✅ PASS teamId
 
-            ViewBag.PartyList = _partyRepo.GetAll();
+            ViewBag.PartyList = _partyRepo.GetByTeamCustomer(customerId);
 
             var dashboard = _repo.GetCurrentMonthTarget(teamId);
 

@@ -45,7 +45,7 @@
             </script>
 
             <!-- FORM -->
-            <div class="container-fluid px-3 px-md-4 pb-4 admin-content">
+            <div class="container-fluid px-3 px-md-4 pb-4 form-content">
                 <div class="row">
 
                     <div class="col-md-4">
@@ -162,6 +162,8 @@
 
                                     <thead>
                                         <tr>
+                                            <th>#</th> <!-- ✅ NEW -->
+
                                             <th>Date</th>
                                             <th>Party</th>
                                             <th>Amount</th>
@@ -170,15 +172,23 @@
                                     </thead>
 
                                     <tbody>
+                                        @{
+                                            int i = 1;
+                                        }
+
                                         @foreach (var item in Model)
                                         {
                                             <tr>
+                                                <td>@i</td> <!-- ✅ SERIAL NUMBER -->
+
                                                 <td>@item.LogDate.ToString("dd-MM-yyyy")</td>
                                                 <td>@item.PartyName</td> 
                                                 <td>@item.SalesAmount</td>
                                                 <td>@item.Remarks</td>
 
                                             </tr>
+                                            i++;
+
                                         }
                                     </tbody>
 

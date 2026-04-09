@@ -80,7 +80,7 @@ namespace WEBIXAProduct.Repository
 
             using (SqlConnection con = new SqlConnection(_con))
             {
-                string query = @"SELECT CustomerID, CustomerName, MobileNumber
+                string query = @"SELECT CustomerID, CustomerName, MobileNumber, CompanyName
                          FROM TblCustomer
                          WHERE MobileNumber = @MobileNumber 
                          AND UserPassword = @UserPassword";
@@ -98,7 +98,8 @@ namespace WEBIXAProduct.Repository
                     {
                         CustomerID = Convert.ToInt32(dr["CustomerID"]),
                         CustomerName = dr["CustomerName"].ToString(),
-                        MobileNumber = dr["MobileNumber"].ToString()
+                        MobileNumber = dr["MobileNumber"].ToString(),
+                        CompanyName = dr["CompanyName"].ToString()
                     };
                 }
             }
@@ -644,6 +645,28 @@ namespace WEBIXAProduct.Repository
             }
         }
 
+        public decimal GetCurrentMonthIncome(int customerId)
+        {
+            using (SqlConnection con = new SqlConnection(_con))
+            {
+                string query = @"
+SELECT ISNULL(SUM(l.Amount),0)
+FROM tblAccount l
+INNER JOIN tblType t ON l.TypeID = t.TypeID
+WHERE t.TypeMode = 'Income'
+AND l.CustomerID = @CustomerID
+AND MONTH(l.LogDate) = MONTH(GETDATE())
+AND YEAR(l.LogDate) = YEAR(GETDATE())";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.AddWithValue("@CustomerID", customerId);
+
+                con.Open();
+                return Convert.ToDecimal(cmd.ExecuteScalar());
+            }
+        }
+
+
         public decimal GetTotalExpense(int customerId)
         {
             using (SqlConnection con = new SqlConnection(_con))
@@ -663,7 +686,298 @@ namespace WEBIXAProduct.Repository
             }
         }
 
+        public decimal GetCurrentMonthExpense(int customerId)
+        {
+            using (SqlConnection con = new SqlConnection(_con))
+            {
+                string query = @"
+SELECT ISNULL(SUM(l.Amount),0)
+FROM tblAccount l
+INNER JOIN tblType t ON l.TypeID = t.TypeID
+WHERE t.TypeMode = 'Expense'
+AND l.CustomerID = @CustomerID
+AND MONTH(l.LogDate) = MONTH(GETDATE())
+AND YEAR(l.LogDate) = YEAR(GETDATE())";
 
+                SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.AddWithValue("@CustomerID", customerId);
+
+                con.Open();
+                return Convert.ToDecimal(cmd.ExecuteScalar());
+            }
+        }
+
+
+        public List<DRSummaryTeamVM> GetCurrentMonthSummary(int teamId)
+    {
+        var list = new List<DRSummaryTeamVM>();
+        using (SqlConnection con = new SqlConnection(_con))
+        {
+            string query = @"
+                SELECT LogID, LogDate, TeamID, TotalTask, PendingTask, CompletedTask, Effectivness
+                FROM tblDRSummaryTeam
+                WHERE TeamID = @TeamID
+                  AND MONTH(LogDate) = MONTH(GETDATE())
+                  AND YEAR(LogDate) = YEAR(GETDATE())
+                  
+                ORDER BY LogDate";
+
+            using (SqlCommand cmd = new SqlCommand(query, con))
+            {
+                cmd.Parameters.AddWithValue("@TeamID", teamId);
+                con.Open();
+                using (SqlDataReader reader = cmd.ExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        list.Add(new DRSummaryTeamVM
+                        {
+                            LogID = Convert.ToInt32(reader["LogID"]),
+                            LogDate = Convert.ToDateTime(reader["LogDate"]),
+                            TeamID = Convert.ToInt32(reader["TeamID"]),
+                            TotalTask = Convert.ToInt32(reader["TotalTask"]),
+                            PendingTask = Convert.ToInt32(reader["PendingTask"]),
+                            CompletedTask = Convert.ToInt32(reader["CompletedTask"]),
+                            Effectivness = Convert.ToInt32(reader["Effectivness"])
+                        });
+                    }
+                }
+            }
+        }
+        return list;
+    }
+
+        public SalesChartVM GetDashboardSummary(int customerId)
+        {
+            SalesChartVM vm = new SalesChartVM();
+
+            using (SqlConnection con = new SqlConnection(_con))
+            {
+                string query = @"
+
+-- CURRENT MONTH SALES
+SELECT ISNULL(SUM(s.SalesAmount),0)
+FROM tblDailySales s
+INNER JOIN tblSalesTeam t ON s.TeamID = t.TeamID
+WHERE t.CustomerID = @CustomerID
+AND MONTH(s.LogDate) = MONTH(GETDATE())
+AND YEAR(s.LogDate) = YEAR(GETDATE());
+
+-- TODAY SALES
+SELECT ISNULL(SUM(s.SalesAmount),0)
+FROM tblDailySales s
+INNER JOIN tblSalesTeam t ON s.TeamID = t.TeamID
+WHERE t.CustomerID = @CustomerID
+AND CAST(s.LogDate AS DATE) = CAST(GETDATE() AS DATE);
+
+-- THIS MONTH TARGET
+SELECT ISNULL(SUM(TargetAmount),0)
+FROM tblTarget
+WHERE CustomerID = @CustomerID
+AND MonthID = MONTH(GETDATE())
+AND YearID = YEAR(GETDATE());
+
+-- THIS MONTH ACHIEVED
+SELECT ISNULL(SUM(Achieved),0)
+FROM tblTarget
+WHERE CustomerID = @CustomerID
+AND MonthID = MONTH(GETDATE())
+AND YearID = YEAR(GETDATE());
+";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.AddWithValue("@CustomerID", customerId);
+
+                con.Open();
+                SqlDataReader dr = cmd.ExecuteReader();
+
+                // 1️⃣ Current Month Sales
+                if (dr.Read())
+                    vm.CurrentTotalSales = dr.GetDecimal(0);
+
+                // 2️⃣ Today Sales
+                if (dr.NextResult() && dr.Read())
+                    vm.TodaySales = dr.GetDecimal(0);
+
+                // 3️⃣ Target
+                if (dr.NextResult() && dr.Read())
+                    vm.ThisMonthTarget = dr.GetDecimal(0);
+
+                // 4️⃣ Achieved
+                if (dr.NextResult() && dr.Read())
+                    vm.ThisMonthSales = dr.GetDecimal(0);
+
+                con.Close();
+            }
+
+            // 🔥 Profit (simple example)
+            vm.CurrentMonthProfit = vm.CurrentTotalSales * 0.2M; // change logic if needed
+
+            // 🔥 Target %
+            if (vm.ThisMonthTarget > 0)
+                vm.TargetAchievedPercent = (vm.ThisMonthSales * 100) / vm.ThisMonthTarget;
+
+            return vm;
+        }
+
+        public decimal GetTotalSalesAmount(int customerId)
+        {
+            using (SqlConnection con = new SqlConnection(_con))
+            {
+                string query = @"
+SELECT ISNULL(SUM(s.SalesAmount), 0)
+FROM tblDailySales s
+INNER JOIN tblSalesTeam t ON s.TeamID = t.TeamID
+WHERE t.CustomerID = @CustomerID
+AND MONTH(s.LogDate) = MONTH(GETDATE())
+AND YEAR(s.LogDate) = YEAR(GETDATE())";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.AddWithValue("@CustomerID", customerId);
+
+                con.Open();
+                return Convert.ToDecimal(cmd.ExecuteScalar());
+            }
+        }
+
+        public decimal GetTotalPaymentCollection(int customerId)
+        {
+            using (SqlConnection con = new SqlConnection(_con))
+            {
+                string query = @"
+SELECT ISNULL(SUM(p.Achieved), 0)
+FROM tblPaymentTarget p
+INNER JOIN tblSalesTeam t ON p.TeamID = t.TeamID
+WHERE t.CustomerID = @CustomerID
+AND p.TargetDate >= DATEFROMPARTS(YEAR(GETDATE()), MONTH(GETDATE()), 1)
+AND p.TargetDate < DATEADD(MONTH, 1, DATEFROMPARTS(YEAR(GETDATE()), MONTH(GETDATE()), 1))";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.AddWithValue("@CustomerID", customerId);
+
+                con.Open();
+                return Convert.ToDecimal(cmd.ExecuteScalar());
+            }
+        }
+
+
+        public decimal GetTodaySales(int customerId)
+        {
+            using (SqlConnection con = new SqlConnection(_con))
+            {
+                string query = @"
+        SELECT ISNULL(SUM(s.SalesAmount),0)
+        FROM tblDailySales s
+        INNER JOIN tblSalesTeam t ON s.TeamID = t.TeamID
+        WHERE t.CustomerID = @CustomerID
+        AND CAST(s.LogDate AS DATE) = CAST(GETDATE() AS DATE)";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.AddWithValue("@CustomerID", customerId);
+
+                con.Open();
+                return Convert.ToDecimal(cmd.ExecuteScalar());
+            }
+        }
+
+        public decimal GetThisMonthTarget(int customerId)
+        {
+            using (SqlConnection con = new SqlConnection(_con))
+            {
+                string query = @"
+SELECT ISNULL(SUM(t.TargetAmount),0)
+FROM tblTarget t
+INNER JOIN tblYear y ON t.YearID = y.YearID
+WHERE t.CustomerID = @CustomerID
+AND t.MonthID = MONTH(GETDATE())
+AND y.YearNo = YEAR(GETDATE())";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.AddWithValue("@CustomerID", customerId);
+
+                con.Open();
+                return Convert.ToDecimal(cmd.ExecuteScalar());
+            }
+        }
+
+
+        public decimal GetThisMonthAchieved(int customerId)
+        {
+            using (SqlConnection con = new SqlConnection(_con))
+            {
+                string query = @"
+SELECT ISNULL(SUM(t.Achieved),0)
+FROM tblTarget t
+INNER JOIN tblYear y ON t.YearID = y.YearID
+WHERE t.CustomerID = @CustomerID
+AND t.MonthID = MONTH(GETDATE())
+AND y.YearNo = YEAR(GETDATE())";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.AddWithValue("@CustomerID", customerId);
+
+                con.Open();
+                return Convert.ToDecimal(cmd.ExecuteScalar());
+            }
+        }
+
+        public decimal GetTodayPayment(int customerId)
+        {
+            using (SqlConnection con = new SqlConnection(_con))
+            {
+                string query = @"
+        SELECT ISNULL(SUM(s.PaymentAmount),0)
+        FROM tblDailyPayment s
+        INNER JOIN tblSalesTeam t ON s.TeamID = t.TeamID
+        WHERE t.CustomerID = @CustomerID
+        AND CAST(s.LogDate AS DATE) = CAST(GETDATE() AS DATE)";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.AddWithValue("@CustomerID", customerId);
+
+                con.Open();
+                return Convert.ToDecimal(cmd.ExecuteScalar());
+            }
+        }
+        public decimal GetThisMonthPaymentTarget(int customerId)
+        {
+            using (SqlConnection con = new SqlConnection(_con))
+            {
+                string query = @"
+SELECT ISNULL(SUM(t.TargetAmount),0)
+FROM tblPaymentTarget t
+INNER JOIN tblYear y ON t.YearID = y.YearID
+WHERE t.CustomerID = @CustomerID
+AND t.MonthID = MONTH(GETDATE())
+AND y.YearNo = YEAR(GETDATE())";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.AddWithValue("@CustomerID", customerId);
+
+                con.Open();
+                return Convert.ToDecimal(cmd.ExecuteScalar());
+            }
+        }
+
+        public decimal GetThisMonthTargetAchieved(int customerId)
+        {
+            using (SqlConnection con = new SqlConnection(_con))
+            {
+                string query = @"
+SELECT ISNULL(SUM(t.Achieved),0)
+FROM tblPaymentTarget t
+INNER JOIN tblYear y ON t.YearID = y.YearID
+WHERE t.CustomerID = @CustomerID
+AND t.MonthID = MONTH(GETDATE())
+AND y.YearNo = YEAR(GETDATE())";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.AddWithValue("@CustomerID", customerId);
+
+                con.Open();
+                return Convert.ToDecimal(cmd.ExecuteScalar());
+            }
+        }
         public List<Module> GetModules()
         {
             List<Module> list = new List<Module>();
@@ -690,6 +1004,56 @@ namespace WEBIXAProduct.Repository
 
             return list;
         }
+
+        public List<ModuleVM> GetModulesWithFeatures()
+        {
+            List<ModuleVM> list = new List<ModuleVM>();
+
+            using (SqlConnection con = new SqlConnection(_con))
+            {
+                string query = @"
+        SELECT m.ModuleID, m.ModuleName, m.Price, m.Yearly,
+               f.Feature
+        FROM tblModule m
+        LEFT JOIN tblFeaturs f 
+            ON m.ModuleID = f.ModuleID AND f.IsDisplay = 1
+        ORDER BY m.ModuleID";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+
+                con.Open();
+                SqlDataReader dr = cmd.ExecuteReader();
+
+                while (dr.Read())
+                {
+                    int moduleId = Convert.ToInt32(dr["ModuleID"]);
+
+                    var existing = list.FirstOrDefault(x => x.ModuleID == moduleId);
+
+                    if (existing == null)
+                    {
+                        existing = new ModuleVM
+                        {
+                            ModuleID = moduleId,
+                            ModuleName = dr["ModuleName"].ToString(),
+                            Price = Convert.ToDecimal(dr["Price"]),
+                            Yearly = Convert.ToDecimal(dr["Yearly"]),
+                            Features = new List<string>()
+                        };
+
+                        list.Add(existing);
+                    }
+
+                    if (dr["Feature"] != DBNull.Value)
+                    {
+                        existing.Features.Add(dr["Feature"].ToString());
+                    }
+                }
+            }
+
+            return list;
+        }
+
 
         public void ActivateModule(int customerId, int moduleId, string plan, string orderId, string paymentId, string ipAddress)
         {
@@ -767,6 +1131,46 @@ AND ExpiredDate >= GETDATE()";
             }
 
             return modules;
+        }
+
+        public List<TeamRitualChartVM> GetTeamDailyRitualChart(int customerId)
+        {
+            List<TeamRitualChartVM> list = new List<TeamRitualChartVM>();
+
+            using (SqlConnection con = new SqlConnection(_con))
+            {
+                string query = @"
+SELECT 
+    t.TeamID,
+    t.UserName,
+    CONVERT(date, d.LogDate) as LogDate,
+    d.Effectivness
+FROM tblDRSummaryTeam d
+INNER JOIN tblSalesTeam t ON d.TeamID = t.TeamID
+WHERE t.CustomerID = @CustomerID
+AND d.LogDate >= DATEADD(DAY, -6, CAST(GETDATE() AS DATE))
+ORDER BY LogDate";
+
+
+                SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.AddWithValue("@CustomerID", customerId);
+
+                con.Open();
+                SqlDataReader dr = cmd.ExecuteReader();
+
+                while (dr.Read())
+                {
+                    list.Add(new TeamRitualChartVM
+                    {
+                        TeamID = Convert.ToInt32(dr["TeamID"]),
+                        TeamName = dr["UserName"].ToString(),
+                        LogDate = Convert.ToDateTime(dr["LogDate"]),
+                        Effectivness = Convert.ToInt32(dr["Effectivness"])
+                    });
+                }
+            }
+
+            return list;
         }
 
 

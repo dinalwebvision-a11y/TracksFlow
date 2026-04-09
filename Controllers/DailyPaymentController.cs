@@ -19,9 +19,10 @@ namespace WEBIXAProduct.Controllers
         {
             int teamId = HttpContext.Session.GetInt32("TeamID") ?? 0;
 
+            int customerId = _partyRepo.GetCustomerIdByTeam(teamId);
 
-            var list = _repo.GetAll(); // this includes PartyName via JOIN
-            ViewBag.PartyList = _partyRepo.GetAll(); // fetch from tblSalesParty
+            var list = _repo.GetAll(teamId); // this includes PartyName via JOIN
+            ViewBag.PartyList = _partyRepo.GetByTeamCustomer(customerId);
 
             var dashboard = _repo.GetCurrentMonthTarget(teamId);
 
@@ -44,7 +45,7 @@ namespace WEBIXAProduct.Controllers
             }
 
             _repo.Insert(model);
-            TempData["Success"] = "Sales Add Successfully ";
+            TempData["Success"] = "Payment Add Successfully ";
 
             return RedirectToAction("AddDailyPayment");
         }

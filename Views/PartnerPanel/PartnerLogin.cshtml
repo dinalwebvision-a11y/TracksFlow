@@ -32,7 +32,12 @@
                     <form method="post" asp-action="PartnerLogin" asp-controller="Partnerpanel">
                         <div class="mb-3">
                             <label class="form-label text-secondary small">Mobile Number</label>
-                            <input type="text" name="MobileNumber" class="form-control shadow-none outline-none" placeholder="MobileNumber" required autofocus>
+                            <input type="text" name="MobileNumber" maxlength="10"
+                                   minlength="10"
+                                   pattern="[0-9]{10}"
+                                   onkeypress="return event.charCode >= 48 && event.charCode <= 57" 
+                                   oninput="this.value = this.value.replace(/[^0-9]/g, '')" 
+                                   class="form-control shadow-none outline-none" placeholder="MobileNumber" required autofocus>
                         </div>
                         <div class="mb-3">
                             <label class="form-label text-secondary small">Password</label>

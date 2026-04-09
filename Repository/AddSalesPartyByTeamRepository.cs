@@ -64,64 +64,64 @@ VALUES
             return customerId;
         }
 
-        public List<SalesParty> GetPartyByUser(string username)
-        {
-            List<SalesParty> list = new List<SalesParty>();
+        //public List<SalesParty> GetPartyByUser(string username)
+        //{
+        //    List<SalesParty> list = new List<SalesParty>();
 
-            using (SqlConnection con = new SqlConnection(_con))
-            {
-                string query = @"
-        SELECT 
-            PartyID,
-            PartyName,
-            MobileNumber,
-            EmailID,
-            CompanyName,
-            GSTNumber,
-            DOB,
-            OfficeAddress,
-            TotalBusiness,
-            TotalOutstanding,
-            TotalBalance,
-            IsDisable,
-            CustomerID,
-            CreatedBy
-        FROM tblSalesParty
-        WHERE CreatedBy = @CreatedBy
-        AND CustomerID = @CustomerID   -- ✅ Recommended
-        AND ISNULL(IsDisable,0) = 0    -- optional (active only)
-        ";
+        //    using (SqlConnection con = new SqlConnection(_con))
+        //    {
+        //        string query = @"
+        //SELECT 
+        //    PartyID,
+        //    PartyName,
+        //    MobileNumber,
+        //    EmailID,
+        //    CompanyName,
+        //    GSTNumber,
+        //    DOB,
+        //    OfficeAddress,
+        //    TotalBusiness,
+        //    TotalOutstanding,
+        //    TotalBalance,
+        //    IsDisable,
+        //    CustomerID,
+        //    CreatedBy
+        //FROM tblSalesParty
+        //WHERE CreatedBy = @CreatedBy
+        //AND CustomerID = @CustomerID   -- ✅ Recommended
+        //AND ISNULL(IsDisable,0) = 0    -- optional (active only)
+        //";
 
-                SqlCommand cmd = new SqlCommand(query, con);
-                cmd.Parameters.AddWithValue("@CreatedBy", username);
-                //cmd.Parameters.AddWithValue("@CustomerID", customerId);
+        //        SqlCommand cmd = new SqlCommand(query, con);
+        //        cmd.Parameters.AddWithValue("@CreatedBy", username);
+        //        //cmd.Parameters.AddWithValue("@CustomerID", customerId);
 
-                con.Open();
-                SqlDataReader dr = cmd.ExecuteReader();
+        //        con.Open();
+        //        SqlDataReader dr = cmd.ExecuteReader();
 
-                while (dr.Read())
-                {
-                    list.Add(new SalesParty
-                    {
-                        PartyID = Convert.ToInt32(dr["PartyID"]),
-                        PartyName = dr["PartyName"].ToString(),
-                        MobileNumber = dr["MobileNumber"].ToString(),
-                        EmailID = dr["EmailID"].ToString(),
-                        CompanyName = dr["CompanyName"].ToString(),
-                        GSTNumber = dr["GSTNumber"].ToString(),
-                        OfficeAddress = dr["OfficeAddress"].ToString(),
-                        TotalBusiness = dr["TotalBusiness"] != DBNull.Value ? Convert.ToDecimal(dr["TotalBusiness"]) : 0,
-                        TotalOutstanding = dr["TotalOutstanding"] != DBNull.Value ? Convert.ToDecimal(dr["TotalOutstanding"]) : 0,
-                        TotalBalance = dr["TotalBalance"] != DBNull.Value ? Convert.ToDecimal(dr["TotalBalance"]) : 0,
-                        IsDisable = dr["IsDisable"] != DBNull.Value && Convert.ToBoolean(dr["IsDisable"]),
-                        CustomerID = Convert.ToInt32(dr["CustomerID"]),
-                        CreatedBy = dr["CreatedBy"].ToString()
-                    });
-                }
-            }
+        //        while (dr.Read())
+        //        {
+        //            list.Add(new SalesParty
+        //            {
+        //                PartyID = Convert.ToInt32(dr["PartyID"]),
+        //                PartyName = dr["PartyName"].ToString(),
+        //                MobileNumber = dr["MobileNumber"].ToString(),
+        //                EmailID = dr["EmailID"].ToString(),
+        //                CompanyName = dr["CompanyName"].ToString(),
+        //                GSTNumber = dr["GSTNumber"].ToString(),
+        //                OfficeAddress = dr["OfficeAddress"].ToString(),
+        //                TotalBusiness = dr["TotalBusiness"] != DBNull.Value ? Convert.ToDecimal(dr["TotalBusiness"]) : 0,
+        //                TotalOutstanding = dr["TotalOutstanding"] != DBNull.Value ? Convert.ToDecimal(dr["TotalOutstanding"]) : 0,
+        //                TotalBalance = dr["TotalBalance"] != DBNull.Value ? Convert.ToDecimal(dr["TotalBalance"]) : 0,
+        //                IsDisable = dr["IsDisable"] != DBNull.Value && Convert.ToBoolean(dr["IsDisable"]),
+        //                CustomerID = Convert.ToInt32(dr["CustomerID"]),
+        //                CreatedBy = dr["CreatedBy"].ToString()
+        //            });
+        //        }
+        //    }
 
-            return list;
-        }
+        //    return list;
+        //}
 
     }
 }

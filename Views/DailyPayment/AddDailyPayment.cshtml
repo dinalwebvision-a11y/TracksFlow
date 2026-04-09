@@ -1,5 +1,5 @@
 ﻿@model List<PaymentLog>
-@Html.Partial("_PaymentTeamHeader")
+@Html.Partial("_SalesTeamHeader")
 
 <body>
 
@@ -45,7 +45,7 @@
             </script>
 
             <!-- FORM -->
-            <div class="container-fluid px-3 px-md-4 pb-4 admin-content">
+            <div class="container-fluid px-3 px-md-4 pb-4 form-content">
                 <div class="row">
                     <div class="col-md-4">
                         <div class="card bg-dark text-white border-secondary p-3">
@@ -160,6 +160,8 @@
 
                                     <thead>
                                         <tr>
+                                            <th>#</th> <!-- ✅ NEW -->
+
                                             <th>Date</th>
                                             <th>Party</th>
                                             <th>Amount</th>
@@ -171,12 +173,20 @@
                                         @foreach (var item in Model)
                                         {
                                             <tr>
+                                                @{
+                                                    int i = 1;
+                                                }
+
+                                                <td>@i</td> <!-- ✅ SERIAL NUMBER -->
+
                                                 <td>@item.LogDate.ToString("dd-MM-yyyy")</td>
                                                 <td>@item.PartyName</td>
                                                 <td>@item.PaymentAmount</td>
                                                 <td>@item.Remarks</td>
 
                                             </tr>
+                                            i++;
+
                                         }
                                     </tbody>
 

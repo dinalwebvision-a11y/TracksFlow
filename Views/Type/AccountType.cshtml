@@ -36,7 +36,7 @@
             @if (TempData["Error"] != null)
             {
                 <div id="successMessage"
-                     class="alert alert-success text-center"
+                     class="alert alert-danger text-center"
                      style="position:fixed; top:20px; right:20px; z-index:9999; min-width:250px;">
                     @TempData["Error"]
                 </div>
@@ -54,7 +54,7 @@
             </script>
 
             <!-- FORM -->
-            <div class="container-fluid px-3 px-md-4 pb-4 admin-content">
+            <div class="container-fluid px-3 px-md-4 pb-4 form-content">
                 <div class="row">
                     <div class="col-xl-6">
 
@@ -141,6 +141,7 @@
 
                                     <thead>
                                         <tr>
+                                            <th>#</th> <!-- ✅ NEW -->
                                             <th>Type Name</th>
                                             <th>TypeMode</th>
                                             <th>Action</th>
@@ -148,9 +149,14 @@
                                     </thead>
 
                                     <tbody>
+                                        @{
+                                            int i = 1;
+                                        }
+
                                         @foreach (var item in Model)
                                         {
                                             <tr>
+                                                <td>@i</td> <!-- ✅ SERIAL NUMBER -->
                                                 <td>@item.TypeName</td>
                                                 <td>@item.TypeMode</td>
 
@@ -166,6 +172,8 @@
                                                     </button>
                                                 </td>
                                             </tr>
+                                            i++;
+
                                         }
                                     </tbody>
 

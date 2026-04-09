@@ -1,0 +1,297 @@
+﻿@model TeamDailyRitualsVM
+@Html.Partial("_CustomerHeader")
+
+<body>
+    <main>
+        <div class="main">
+
+            <!-- HEADER -->
+            <div class="top-content">
+                <div class="top-header px-4 py-4">
+                    <h4 class="text-capitalize">Team Productivity</h4>
+                    <nav>
+                        <ol class="breadcrumb pt-3">
+                            <li class="breadcrumb-item">
+                                <a href="#" class="nav-link text-capitalize">Team Productivity</a>
+                            </li>
+                            <li class="breadcrumb-item active text-white text-capitalize">
+                                List
+                            </li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+
+            <!-- SUCCESS -->
+            @if (TempData["Success"] != null)
+            {
+                    <div id="successMessage"
+                         class="alert alert-success text-center"
+                         style="position:fixed; top:20px; right:20px; z-index:9999;">
+                    @TempData["Success"]
+                    </div>
+            }
+
+            <script>
+                setTimeout(() => {
+                    let msg = document.getElementById("successMessage");
+                    if (msg) {
+                        msg.style.opacity = "0";
+                        setTimeout(() => msg.remove(), 500);
+                    }
+                }, 4000);
+            </script>
+
+            <!-- TABLE -->
+            <div class="container-fluid px-3 px-md-4 pb-4 admin-content">
+                <div class="row">
+                    <div class="col-12">
+
+                        <div class="card p-3 bg-dark text-white border border-secondary">
+
+                            <h6>Team Productivity List</h6>
+                            <div class="row mb-3">
+                                <div class="col-md-3">
+                                    <input type="date" id="filterDate"
+                                           class="form-control bg-dark text-white border-secondary" />
+                                </div>
+
+                                <div class="col-md-3">
+                                    <select id="teamFilter"
+                                            class="form-select bg-dark text-white border-secondary">
+                                        <option value="">All Teams</option>
+
+                                        @foreach (var team in Model.TaskList.Select(x => x.TeamName).Distinct())
+                                        {
+                                            <option value="@team.Trim()">@team.Trim()</option>
+                                        }
+                                    </select>
+                                </div>
+                            </div>
+                            
+
+
+                            <div class="d-flex justify-content-between my-3">
+                                <div>
+                                    <select id="entries"
+                                            class="form-select bg-dark text-white border-secondary border-opacity-25 shadow-none">
+                                        <option value="10">Show 10</option>
+                                        <option value="25">Show 25</option>
+                                        <option value="50">Show 50</option>
+                                        <option value="all">Show All</option>
+                                    </select>
+                                </div>
+
+                                <input type="text" id="search"
+                                       class="form-control bg-transparent border-secondary border-opacity-25 shadow-none text-white w-25"
+                                       placeholder="Search...">
+                            </div>
+
+                            <div class="table-responsive">
+                                <table class="table data-table table-dark table-bordered table-hover border-secondary data-table">
+
+                                    <thead>
+                                        <tr>
+                                            <th>#</th> <!-- ✅ NEW -->
+                                            <th>Date</th>
+                                            <th>Team</th>
+                                            <th>Task</th>
+                                            <th>Status</th>
+                                            <th>Completed On</th>
+
+                                        </tr>
+                                    </thead>
+
+                                    <tbody id="tableBody">
+                                        @{
+                                            int i = 1;
+                                        }
+
+                                        @foreach (var item in Model.TaskList)
+                                        {
+                                            <tr data-date="@item.TaskDate.ToString("yyyy-MM-dd")"
+                                                data-team="@item.TeamName.Trim()">
+                                                <td>@i</td> <!-- ✅ SERIAL NUMBER -->
+
+                                                <td>@item.TaskDate.ToString("dd-MM-yyyy")</td>
+                                                    <td>@item.TeamName</td>
+                                                    <td>@item.Task</td>
+
+                                                    <td>
+                                                    @if (item.IsCompleted)
+                                                    {
+                                                                <span class="badge bg-success">Completed</span>
+                                                    }
+                                                    else
+                                                    {
+                                                                <span class="badge bg-danger">Pending</span>
+                                                    }
+                                                    </td>
+
+                                                    <td>
+                                                    @(item.CompleteDate != null
+                                                            ? item.CompleteDate.Value.ToString("dd-MM-yyyy hh:mm tt")
+                                                            : "-")
+                                                    </td>
+                                                </tr>
+                                            i++;
+
+                                        }
+
+                                    </tbody>
+
+                                </table>
+                            </div>
+
+
+                            <div class="row row-gap-3 align-items-center mt-3">
+                                <div class="col-md-6">
+                                    <div id="info"></div>
+                                </div>
+                                <div class="col-md-6">
+                                    <ul class="pagination gap-1 d-flex justify-content-end" id="pagination"></ul>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+</body>
+
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const dateInput = document.getElementById("filterDate");
+        const teamFilter = document.getElementById("teamFilter");
+        const searchInput = document.getElementById("search");
+        const entriesSelect = document.getElementById("entries");
+
+        const tableBody = document.getElementById("tableBody");
+        const pagination = document.getElementById("pagination");
+        const info = document.getElementById("info");
+
+    let originalRows = Array.from(tableBody.querySelectorAll("tr"));
+    let filteredRows = [...originalRows];
+
+        let currentPage = 1;
+        let rowsPerPage = 10;
+
+        // ================= FILTER =================
+            function applyFilters() {
+
+        let date = dateInput.value;
+        let selectedTeam = teamFilter.value.toLowerCase().trim();
+        let search = searchInput.value.toLowerCase();
+
+        filteredRows = originalRows.filter(row => {
+
+            let rowDate = row.getAttribute("data-date") || "";
+            let rowTeam = (row.getAttribute("data-team") || "").toLowerCase().trim();
+            let text = row.innerText.toLowerCase();
+
+            let matchDate = !date || rowDate === date;
+            let matchTeam = !selectedTeam || rowTeam.includes(selectedTeam);
+            let matchSearch = text.includes(search);
+
+            return matchDate && matchTeam && matchSearch;
+        });
+
+        currentPage = 1;
+        renderTable();
+    }
+
+
+        // ================= RENDER =================
+        function renderTable() {
+
+            tableBody.innerHTML = "";
+
+            if (filteredRows.length === 0) {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="text-center text-warning">
+                            No Data Available
+                        </td>
+                    </tr>`;
+                info.innerHTML = "No entries found";
+                pagination.innerHTML = "";
+                return;
+            }
+
+            let start = (currentPage - 1) * rowsPerPage;
+            let end = rowsPerPage === "all"
+                ? filteredRows.length
+                : start + rowsPerPage;
+
+            let pageRows = rowsPerPage === "all"
+                ? filteredRows
+                : filteredRows.slice(start, end);
+
+            pageRows.forEach(row => tableBody.appendChild(row));
+
+            info.innerHTML = `Showing ${start + 1} to ${Math.min(end, filteredRows.length)} of ${filteredRows.length}`;
+
+            renderPagination();
+        }
+
+        // ================= PAGINATION =================
+        function renderPagination() {
+
+            pagination.innerHTML = "";
+
+            if (rowsPerPage === "all") return;
+
+            let totalPages = Math.ceil(filteredRows.length / rowsPerPage);
+
+            pagination.innerHTML += `
+                <li class="page-item ${currentPage === 1 ? "disabled" : ""}">
+                    <a class="page-link" href="#" onclick="changePage(${currentPage - 1})">Prev</a>
+                </li>`;
+
+            for (let i = 1; i <= totalPages; i++) {
+                pagination.innerHTML += `
+                    <li class="page-item ${i === currentPage ? "active" : ""}">
+                        <a class="page-link" href="#" onclick="changePage(${i})">${i}</a>
+                    </li>`;
+            }
+
+            pagination.innerHTML += `
+                <li class="page-item ${currentPage === totalPages ? "disabled" : ""}">
+                    <a class="page-link" href="#" onclick="changePage(${currentPage + 1})">Next</a>
+                </li>`;
+        }
+
+        // ================= PAGE CHANGE =================
+        window.changePage = function (page) {
+
+            let totalPages = Math.ceil(filteredRows.length / rowsPerPage);
+            if (page < 1 || page > totalPages) return;
+
+            currentPage = page;
+            renderTable();
+        }
+
+        // ================= EVENTS =================
+        dateInput.addEventListener("change", applyFilters);
+        teamFilter.addEventListener("change", applyFilters);
+        searchInput.addEventListener("keyup", applyFilters);
+
+        entriesSelect.addEventListener("change", function () {
+            rowsPerPage = this.value === "all" ? "all" : parseInt(this.value);
+            currentPage = 1;
+            renderTable();
+        });
+
+        // ================= INIT =================
+        let today = new Date().toISOString().split('T')[0];
+        dateInput.value = today;
+
+        applyFilters();
+    });
+</script>

@@ -15,13 +15,21 @@ namespace WEBIXAProduct.Controllers
 
         public IActionResult SalesParty()
         {
-            var list = _repo.GetAll();
+            int customerId = HttpContext.Session.GetInt32("CustomerID") ?? 0;
+
+            var list = _repo.GetByCustomer(customerId);
+
             return View(list);
         }
+
 
         [HttpPost]
         public IActionResult Save(SalesParty model)
         {
+            int customerId = HttpContext.Session.GetInt32("CustomerID") ?? 0;
+
+            model.CustomerID = customerId; // 🔥 IMPORTANT
+
             if (model.PartyID == 0)
             { 
                 _repo.Insert(model);
@@ -44,9 +52,17 @@ namespace WEBIXAProduct.Controllers
 
         public IActionResult Delete(int id)
         {
-            _repo.Delete(id);
-            TempData["Success"] = "Sales Party Deleted successfully!";
 
+            try
+            {
+                _repo.Delete(id);
+                TempData["Success"] = "Sales Party Deleted successfully!";
+            }
+            catch (Exception ex)
+            {
+                TempData["Error"] = ex.Message;
+            }
+            
             return RedirectToAction("SalesParty");
         }
     }

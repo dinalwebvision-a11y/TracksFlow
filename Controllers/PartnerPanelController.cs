@@ -29,6 +29,7 @@ namespace WEBIXAProduct.Controllers
             {
                 HttpContext.Session.SetInt32("PartnerID", user.PartnerID);
                 HttpContext.Session.SetString("PartnerName", user.PartnerName);
+                HttpContext.Session.SetString("MobileNumber", user.MobileNumber);
 
                 return RedirectToAction("PartnerDashboard");
             }

@@ -43,7 +43,7 @@
                 }, 5000);
             </script>
             <!-- FORM -->
-            <div class="container-fluid px-3 px-md-4 pb-4 admin-content">
+            <div class="container-fluid px-3 px-md-4 pb-4 form-content">
                 <div class="row">
                     <div class="col-xl-6">
                         <button id="toggleFormBtn" class="btn btn-success mb-3">
@@ -128,6 +128,7 @@
 
                             <thead>
                                 <tr>
+                                    <th>#</th> <!-- ✅ NEW -->
                                     <th>Date</th>
                                     <th>Amount</th>
                                     <th>Remarks</th>
@@ -136,9 +137,15 @@
                             </thead>
 
                             <tbody>
+                                @{
+                                    int i = 1;
+                                }
+
                                 @foreach (var item in Model.AccountList)
                                 {
                                     <tr>
+                                        <td>@i</td> <!-- ✅ SERIAL NUMBER -->
+
                                         <td>@item.LogDate.ToString("dd-MM-yyyy")</td>
                                         <td>@item.Amount</td>
                                         <td>@item.Remarks</td>
@@ -155,6 +162,8 @@
                                             </button>
                                         </td>
                                     </tr>
+                                    i++;
+
                                 }
                             </tbody>
 
@@ -212,6 +221,10 @@
         document.getElementById("Account_TypeID").value = "";
         document.getElementById("Account_Amount").value = "";
         document.getElementById("Account_Remarks").value = "";
+            setTimeout(() => {
+        document.getElementById("Account_TypeID").focus();
+    }, 100);
+
     });
 </script>
 
@@ -226,6 +239,11 @@
             $('#Account_TypeID').val(data.typeID || data.TypeID);
             $('#Account_Amount').val(data.amount || data.Amount);
             $('#Account_Remarks').val(data.remarks || data.Remarks);
+
+                setTimeout(() => {
+        document.getElementById("Account_TypeID").focus();
+    }, 100);
+
         });
     }
 

@@ -20,6 +20,12 @@
         public int? SponsorID { get; set; }
         public string UserPassword { get; set; }
     }
+    public class CustomerPageVM
+    {
+        public Customer Customer { get; set; }
+        public List<Customer> CustomerList { get; set; }
+    }
+
     public class State
     {
         public int StateID { get; set; }

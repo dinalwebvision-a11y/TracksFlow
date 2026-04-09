@@ -1,0 +1,124 @@
+﻿@model Customer
+@Html.Partial("_CustomerHeader")
+
+
+<body>
+    <main >
+        <div class="main">
+
+            <!-- HEADER -->
+            <div class="top-content">
+                <div class="top-header px-4 py-4">
+                    <h4 class="text-capitalize">Edit Profile</h4>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb pt-3">
+                            <li class="breadcrumb-item">
+                                <a href="#" class="nav-link text-capitalize"> Profile</a>
+                            </li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+
+            <!-- SUCCESS MESSAGE -->
+            @if (TempData["Success"] != null)
+            {
+                <div id="successMessage"
+                     class="alert alert-success text-center"
+                     style="position:fixed; top:20px; right:20px; z-index:9999; min-width:250px;">
+                    @TempData["Success"]
+                </div>
+            }
+
+            <script>
+                setTimeout(function () {
+                    var msg = document.getElementById("successMessage");
+                    if (msg) {
+                        msg.style.transition = "opacity 0.5s";
+                        msg.style.opacity = "0";
+                        setTimeout(() => msg.remove(), 500);
+                    }
+                }, 5000);
+            </script>
+
+
+
+            <div class="container-fluid px-3 px-md-4 pb-4 form-content">
+                <div class="row">
+                    <div class="col-xl-6">
+
+                        <div 
+                             class="card bg-dark text-white border border-secondary border-opacity-25 mb-5"
+                             >
+                            <h6 class="p-3 border-bottom border-secondary">Edit Profile</h6>
+
+
+
+                            <form asp-action="UpdateProfile" method="post" class="p-3">
+
+        <input type="hidden" asp-for="CustomerID" />
+
+        <div class="row">
+
+            <div class="col-md-6 mb-3">
+                <label>Name</label>
+                <input asp-for="CustomerName" class="form-control" />
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label>Mobile</label>
+                <input asp-for="MobileNumber" class="form-control" />
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label>Email</label>
+                <input asp-for="EmailID" class="form-control" />
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label>Company</label>
+                <input asp-for="CompanyName" class="form-control" />
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label>GST Number</label>
+                <input asp-for="GSTNumber" class="form-control" />
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label>DOB</label>
+                <input asp-for="DOB" type="date" class="form-control" />
+            </div>
+                        <div class="col-md-6 mb-3">
+                            <label>State</label>
+                            <select asp-for="StateID" class="form-control">
+                                <option value="">-- Select State --</option>
+                                @foreach (var s in ViewBag.StateList)
+                                {
+                                    <option value="@s.StateID">@s.StateName</option>
+                                }
+                            </select>
+                        </div>
+
+            <div class="col-md-12 mb-3">
+                <label>Office Address</label>
+                <textarea asp-for="OfficeAddress" class="form-control"></textarea>
+            </div>
+
+            <div class="col-md-12 mb-3">
+                <label>Home Address</label>
+                <textarea asp-for="HomeAddress" class="form-control"></textarea>
+            </div>
+
+        </div>
+
+        <button type="submit" class="btn btn-primary">Update Profile</button>
+    </form>
+    </div>
+    </div>
+    </div>
+</div>
+
+    </main>
+</body>
+        </div>

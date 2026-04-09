@@ -16,6 +16,8 @@
     {
         public DailyRitualsCustomer Ritual { get; set; }
         public List<DailyRitualsCustomer> RitualList { get; set; }
+
+        public DateTime SelectedDate { get; set; }
     }
 
     public class DailyTaskUpdateVM

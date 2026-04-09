@@ -1,4 +1,6 @@
 ﻿using Microsoft.Data.SqlClient;
+using Razorpay.Api;
+using System.Data;
 using WEBIXAProduct.Models;
 using WEBIXAProduct.Repository.IRepository;
 
@@ -13,14 +15,16 @@ namespace WEBIXAProduct.Repository
             _con = configuration.GetConnectionString("CRMDatabase");
         }
 
-        public List<DailyRitualsCustomer> GetAll()
+        public List<DailyRitualsCustomer> GetAll(int customerid)
         {
             List<DailyRitualsCustomer> list = new List<DailyRitualsCustomer>();
 
             using (SqlConnection con = new SqlConnection(_con))
             {
-                string query = "SELECT * FROM tblDailyRituals WHERE IsDeleted = 0";
+                string query = "SELECT * FROM tblDailyRituals WHERE CustomerID = @CustomerID AND IsDeleted = 0";
                 SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.AddWithValue("@CustomerID", customerid);
+
                 con.Open();
 
                 SqlDataReader dr = cmd.ExecuteReader();
@@ -226,15 +230,81 @@ namespace WEBIXAProduct.Repository
         {
             using (SqlConnection con = new SqlConnection(_con))
             {
-                string query = "UPDATE tblDailyRituals SET IsDeleted=1 WHERE LogID=@LogID";
-
-                SqlCommand cmd = new SqlCommand(query, con);
-                cmd.Parameters.AddWithValue("@LogID", id);
-
                 con.Open();
-                cmd.ExecuteNonQuery();
+
+                SqlTransaction tran = con.BeginTransaction();
+
+                try
+                {
+                    int customerId = 0;
+                    DateTime logDate = DateTime.Now;
+
+                    // 🔶 1. Get CustomerID + Date
+                    string getQuery = "SELECT CustomerID, CreateDate FROM tblDailyRituals WHERE LogID = @LogID";
+                    SqlCommand getCmd = new SqlCommand(getQuery, con, tran);
+                    getCmd.Parameters.AddWithValue("@LogID", id);
+
+                    using (SqlDataReader dr = getCmd.ExecuteReader())
+                    {
+                        if (dr.Read())
+                        {
+                            customerId = Convert.ToInt32(dr["CustomerID"]);
+                            logDate = Convert.ToDateTime(dr["CreateDate"]);
+                        }
+                    }
+
+                    // 🔶 2. Soft Delete Ritual
+                    string query1 = "UPDATE tblDailyRituals SET IsDeleted = 1 WHERE LogID = @LogID";
+                    SqlCommand cmd1 = new SqlCommand(query1, con, tran);
+                    cmd1.Parameters.AddWithValue("@LogID", id);
+                    cmd1.ExecuteNonQuery();
+
+                    // 🔶 3. Delete Related Tasks
+                    string query2 = "DELETE FROM tblDailyTaskCustomer WHERE TaskID = @LogID";
+                    SqlCommand cmd2 = new SqlCommand(query2, con, tran);
+                    cmd2.Parameters.AddWithValue("@LogID", id);
+                    cmd2.ExecuteNonQuery();
+
+                    // 🔥 4. Recalculate Summary Properly
+                    string query4 = @"
+UPDATE tblDRSummaryCus
+SET 
+    TotalTask = ISNULL(x.TotalTask,0),
+    CompletedTask = ISNULL(x.CompletedTask,0),
+    PendingTask = ISNULL(x.PendingTask,0),
+    Effectivness = CASE 
+        WHEN ISNULL(x.TotalTask,0) = 0 THEN 0
+        ELSE (x.CompletedTask * 100) / x.TotalTask
+    END
+FROM
+(
+    SELECT 
+        COUNT(*) AS TotalTask,
+        SUM(CASE WHEN IsCompleted = 1 THEN 1 ELSE 0 END) AS CompletedTask,
+        SUM(CASE WHEN IsCompleted = 0 THEN 1 ELSE 0 END) AS PendingTask
+    FROM tblDailyTaskCustomer
+    WHERE CustomerID = @CustomerID
+    AND CAST(TaskDate AS DATE) = CAST(@TaskDate AS DATE)
+) x
+WHERE CustomerID = @CustomerID
+AND CAST(LogDate AS DATE) = CAST(@TaskDate AS DATE)";
+
+                    SqlCommand cmd4 = new SqlCommand(query4, con, tran);
+                    cmd4.Parameters.AddWithValue("@CustomerID", customerId);
+                    cmd4.Parameters.AddWithValue("@TaskDate", logDate);
+                    cmd4.ExecuteNonQuery();
+
+                    // ✅ Commit
+                    tran.Commit();
+                }
+                catch
+                {
+                    tran.Rollback();
+                    throw;
+                }
             }
         }
+
 
         public void UpdateTaskStatus(int logId, bool isCompleted)
         {
@@ -351,33 +421,71 @@ AND CAST(TaskDate AS DATE)=CAST(@Date AS DATE)
             }
         }
 
-        public void InsertDailyTasks()
+        public void InsertDailyTasks(int customerId, DateTime date)
         {
-            using (SqlConnection con = new SqlConnection(_con))
-            {
-                string query = @"
-        INSERT INTO tblDailyTaskCustomer (TaskDate, TaskID, CustomerID, Task, IsCompleted)
-        SELECT 
-            CAST(GETDATE() AS DATE),
-            TaskID,
-            CustomerID,
-            Task,
-            0
-        FROM tblDailyTaskCustomer
-        WHERE CAST(TaskDate AS DATE) = CAST(DATEADD(DAY, -1, GETDATE()) AS DATE)
-        AND NOT EXISTS (
-            SELECT 1 FROM tblDailyTaskCustomer 
-            WHERE CAST(TaskDate AS DATE) = CAST(GETDATE() AS DATE)
-        )";
+            using SqlConnection con = new SqlConnection(_con);
 
-                SqlCommand cmd = new SqlCommand(query, con);
-                con.Open();
-                cmd.ExecuteNonQuery();
-            }
+            string query = @"
+    INSERT INTO tblDailyTaskCustomer (TaskDate, TaskID, CustomerID, Task, IsCompleted)
+    SELECT 
+        @TaskDate,
+        r.LogID,
+        r.CustomerID,
+        r.Task,
+        0
+    FROM tblDailyRituals r
+    WHERE r.CustomerID = @CustomerID
+    AND r.IsDeleted = 0
+    AND NOT EXISTS (
+        SELECT 1 
+        FROM tblDailyTaskCustomer t
+        WHERE t.CustomerID = r.CustomerID
+        AND t.TaskID = r.LogID
+        AND CAST(t.TaskDate AS DATE) = @TaskDate
+    )";
+
+            SqlCommand cmd = new SqlCommand(query, con);
+            cmd.Parameters.Add("@CustomerID", SqlDbType.Int).Value = customerId;
+            cmd.Parameters.Add("@TaskDate", SqlDbType.Date).Value = date.Date;
+
+            con.Open();
+            cmd.ExecuteNonQuery();
         }
 
+        public List<DailyRitualsCustomer> GetTasksByDate(int customerId, DateTime date)
+        {
+            List<DailyRitualsCustomer> list = new List<DailyRitualsCustomer>();
 
+            using SqlConnection con = new SqlConnection(_con);
 
+            string query = @"
+    SELECT LogID, TaskDate, CustomerID, Task, IsCompleted
+    FROM tblDailyTaskCustomer
+    WHERE CustomerID = @CustomerID
+    AND CAST(TaskDate AS DATE) = @TaskDate";
+
+            SqlCommand cmd = new SqlCommand(query, con);
+            cmd.Parameters.Add("@CustomerID", SqlDbType.Int).Value = customerId;
+            cmd.Parameters.Add("@TaskDate", SqlDbType.Date).Value = date.Date;
+
+            con.Open();
+            SqlDataReader reader = cmd.ExecuteReader();
+
+            while (reader.Read())
+            {
+                list.Add(new DailyRitualsCustomer
+                {
+                    LogID = Convert.ToInt32(reader["LogID"]),
+                    CreateDate = Convert.ToDateTime(reader["TaskDate"]),
+                    CustomerID = Convert.ToInt32(reader["CustomerID"]),
+                    Task = reader["Task"].ToString(),
+                    IsCompleted = reader["IsCompleted"] != DBNull.Value && Convert.ToBoolean(reader["IsCompleted"])
+                });
+            }
+
+            return list;
+        }
+    
     }
 
 }

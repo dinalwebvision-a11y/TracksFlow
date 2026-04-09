@@ -13,8 +13,44 @@ namespace WEBIXAProduct.Repository
                 _con = configuration.GetConnectionString("CRMDatabase");
             }
 
-            // 🔹 Get State List
-            public List<State> GetStates()
+        public List<Customer> GetCustomersByPartner(int partnerId)
+        {
+            List<Customer> list = new List<Customer>();
+
+            using (SqlConnection con = new SqlConnection(_con))
+            {
+                string query = @"SELECT * FROM tblCustomer 
+                         WHERE PartnerID = @PartnerID
+                         ORDER BY CustomerID DESC";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.AddWithValue("@PartnerID", partnerId);
+
+                con.Open();
+                SqlDataReader dr = cmd.ExecuteReader();
+
+                while (dr.Read())
+                {
+                    list.Add(new Customer
+                    {
+                        CustomerID = Convert.ToInt32(dr["CustomerID"]),
+                        CustomerName = dr["CustomerName"].ToString(),
+                        MobileNumber = dr["MobileNumber"].ToString(),
+                        EmailID = dr["EmailID"]?.ToString(),
+                        CompanyName = dr["CompanyName"]?.ToString(),
+                        RegisterDate = Convert.ToDateTime(dr["RegisterDate"]),
+                        ExpiredDate = dr["ExpiredDate"] != DBNull.Value
+                                        ? Convert.ToDateTime(dr["ExpiredDate"])
+                                        : (DateTime?)null
+                    });
+                }
+            }
+
+            return list;
+        }
+
+        // 🔹 Get State List
+        public List<State> GetStates()
             {
                 List<State> states = new List<State>();
 
@@ -41,14 +77,14 @@ namespace WEBIXAProduct.Repository
             }
 
             // 🔹 Insert Customer
-            public void Insert(Customer model)
+            public void Insert(Customer model , int partnerId)
             {
                 using (SqlConnection con = new SqlConnection(_con))
                 {
                     string query = @"INSERT INTO tblCustomer
-(CustomerName, MobileNumber, EmailID, CompanyName, OfficeAddress, GSTNumber, ModuleID, DOB, HomeAddress, RegisterDate, ExpiredDate, IPAddress, SponsorID, UserPassword, StateID)
+(CustomerName, MobileNumber, EmailID, CompanyName, OfficeAddress, GSTNumber, ModuleID, DOB, HomeAddress, RegisterDate, ExpiredDate, IPAddress, SponsorID, UserPassword, StateID,PartnerID)
 VALUES
-(@CustomerName, @MobileNumber, @EmailID, @CompanyName, @OfficeAddress, @GSTNumber, @ModuleID, @DOB, @HomeAddress, @RegisterDate, @ExpiredDate, @IPAddress, @SponsorID, @UserPassword, @StateID)";
+(@CustomerName, @MobileNumber, @EmailID, @CompanyName, @OfficeAddress, @GSTNumber, @ModuleID, @DOB, @HomeAddress, @RegisterDate, @ExpiredDate, @IPAddress, @SponsorID, @UserPassword, @StateID, @PartnerID)";
 
                     SqlCommand cmd = new SqlCommand(query, con);
 
@@ -67,12 +103,14 @@ VALUES
                     cmd.Parameters.AddWithValue("@SponsorID", model.SponsorID ?? (object)DBNull.Value);
                     cmd.Parameters.AddWithValue("@UserPassword", model.UserPassword);
                     cmd.Parameters.AddWithValue("@StateID", model.StateID);
+                cmd.Parameters.AddWithValue("@PartnerID", partnerId);
 
-                    con.Open();
+                con.Open();
                     cmd.ExecuteNonQuery();
                 }
             }
-        }
+        
+    }
 
 
     }

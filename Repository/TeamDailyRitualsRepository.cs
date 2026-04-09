@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.Data.SqlClient;
+using Razorpay.Api;
 using WEBIXAProduct.Models;
 using WEBIXAProduct.Repository.IRepository;
 
@@ -15,14 +16,15 @@ namespace WEBIXAProduct.Repository
         }
 
         // 🔥 GET TEAM DROPDOWN
-        public List<SelectListItem> GetTeams()
+        public List<SelectListItem> GetTeams(int customerId)
         {
             List<SelectListItem> list = new List<SelectListItem>();
 
             using (SqlConnection con = new SqlConnection(_con))
             {
-                string query = "SELECT TeamID, UserName FROM tblSalesTeam";
+                string query = "SELECT TeamID, UserName FROM tblSalesTeam WHERE CustomerID = @CustomerID";
                 SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.AddWithValue("@CustomerID", customerId);
 
                 con.Open();
                 SqlDataReader dr = cmd.ExecuteReader();
@@ -226,7 +228,7 @@ namespace WEBIXAProduct.Repository
             using (SqlConnection con = new SqlConnection(_con))
             {
                 string query = @"
-        SELECT s.*, t.TeamName
+        SELECT s.*, t.UserName
         FROM tblDRSummaryTeam s
         INNER JOIN tblSalesTeam t ON s.TeamID = t.TeamID
         WHERE CAST(LogDate AS DATE)=CAST(GETDATE() AS DATE)";
@@ -240,7 +242,7 @@ namespace WEBIXAProduct.Repository
                 {
                     list.Add(new TeamSummaryVM
                     {
-                        TeamName = dr["TeamName"].ToString(),
+                        TeamName = dr["UserName"].ToString(),
                         TotalTask = Convert.ToInt32(dr["TotalTask"]),
                         CompletedTask = Convert.ToInt32(dr["CompletedTask"]),
                         PendingTask = Convert.ToInt32(dr["PendingTask"]),
@@ -252,20 +254,22 @@ namespace WEBIXAProduct.Repository
             return list;
         }
 
-        public List<TeamDailyTaskVM> GetDailyTeamTasks()
+        public List<TeamDailyTaskVM> GetDailyTeamTasks(int customerId)
         {
             List<TeamDailyTaskVM> list = new List<TeamDailyTaskVM>();
 
             using (SqlConnection con = new SqlConnection(_con))
             {
                 string query = @"
-        SELECT d.*, t.TeamName
+        SELECT d.*, t.UserName
         FROM tblDailyTaskTeam d
         INNER JOIN tblSalesTeam t ON d.TeamID = t.TeamID
-        WHERE CAST(d.TaskDate AS DATE) = CAST(GETDATE() AS DATE)
+        WHERE CAST(d.TaskDate AS DATE) = CAST(GETDATE() AS DATE) AND t.CustomerID = @CustomerID
         ORDER BY d.TaskDate DESC";
 
                 SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.AddWithValue("@CustomerID", customerId);
+
                 con.Open();
 
                 SqlDataReader dr = cmd.ExecuteReader();
@@ -278,7 +282,7 @@ namespace WEBIXAProduct.Repository
                         TaskDate = Convert.ToDateTime(dr["TaskDate"]),
                         TaskID = Convert.ToInt32(dr["TaskID"]),
                         TeamID = Convert.ToInt32(dr["TeamID"]),
-                        TeamName = dr["TeamName"].ToString(),
+                        TeamName = dr["UserName"].ToString(),
                         Task = dr["Task"].ToString(),
 
                         IsCompleted = dr["IsCompleted"] != DBNull.Value
@@ -318,15 +322,82 @@ namespace WEBIXAProduct.Repository
         {
             using (SqlConnection con = new SqlConnection(_con))
             {
-                string query = "UPDATE tblTeamDailyRituals SET IsDeleted=1 WHERE LogID=@LogID";
-
-                SqlCommand cmd = new SqlCommand(query, con);
-                cmd.Parameters.AddWithValue("@LogID", id);
-
                 con.Open();
-                cmd.ExecuteNonQuery();
+
+                SqlTransaction tran = con.BeginTransaction();
+
+                try
+                {
+                    int customerId = 0;
+                    DateTime logDate = DateTime.Now;
+
+                    // 🔶 1. Get CustomerID + Date
+                    string getQuery = "SELECT CustomerID, CreateDate FROM tblTeamDailyRituals WHERE LogID = @LogID";
+                    SqlCommand getCmd = new SqlCommand(getQuery, con, tran);
+                    getCmd.Parameters.AddWithValue("@LogID", id);
+
+                    using (SqlDataReader dr = getCmd.ExecuteReader())
+                    {
+                        if (dr.Read())
+                        {
+                            customerId = Convert.ToInt32(dr["CustomerID"]);
+                            logDate = Convert.ToDateTime(dr["CreateDate"]);
+                        }
+                    }
+
+                    // 🔶 2. Soft Delete Ritual
+                    string query1 = "UPDATE tblTeamDailyRituals SET IsDeleted = 1 WHERE LogID = @LogID";
+                    SqlCommand cmd1 = new SqlCommand(query1, con, tran);
+                    cmd1.Parameters.AddWithValue("@LogID", id);
+                    cmd1.ExecuteNonQuery();
+
+                    // 🔶 3. Delete Related Tasks
+                    string query2 = "DELETE FROM tblDailyTaskTeam WHERE TaskID = @LogID";
+                    SqlCommand cmd2 = new SqlCommand(query2, con, tran);
+                    cmd2.Parameters.AddWithValue("@LogID", id);
+                    cmd2.ExecuteNonQuery();
+
+                    // 🔥 4. Recalculate Summary Properly
+                    string query4 = @"
+UPDATE tblDRSummaryTeam
+SET 
+    TotalTask = ISNULL(x.TotalTask,0),
+    CompletedTask = ISNULL(x.CompletedTask,0),
+    PendingTask = ISNULL(x.PendingTask,0),
+    Effectivness = CASE 
+        WHEN ISNULL(x.TotalTask,0) = 0 THEN 0
+        ELSE (x.CompletedTask * 100) / x.TotalTask
+    END
+FROM
+(
+    SELECT 
+        COUNT(*) AS TotalTask,
+        SUM(CASE WHEN IsCompleted = 1 THEN 1 ELSE 0 END) AS CompletedTask,
+        SUM(CASE WHEN IsCompleted = 0 THEN 1 ELSE 0 END) AS PendingTask
+    FROM tblDailyTaskTeam
+    WHERE TeamID = @TeamID
+    AND CAST(TaskDate AS DATE) = CAST(@TaskDate AS DATE)
+) x
+WHERE TeamID = @TeamID
+AND CAST(LogDate AS DATE) = CAST(@TaskDate AS DATE)";
+
+                    SqlCommand cmd4 = new SqlCommand(query4, con, tran);
+                    cmd4.Parameters.AddWithValue("@TeamID", customerId);
+                    cmd4.Parameters.AddWithValue("@TaskDate", logDate);
+                    cmd4.ExecuteNonQuery();
+
+                    // ✅ Commit
+                    tran.Commit();
+                }
+                catch
+                {
+                    tran.Rollback();
+                    throw;
+                }
             }
         }
+
+
     }
 
 }

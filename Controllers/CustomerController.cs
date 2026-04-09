@@ -28,7 +28,7 @@ namespace WEBIXAProduct.Controllers
             if (_repo.IsMobileExists(model.MobileNumber))
             {
                 TempData["Error"] = "Mobile number already exists!";
-                return RedirectToAction("Login");
+                return RedirectToAction("Register");
             }
             if (model.MobileNumber == null || model.MobileNumber.Length != 10)
             {
@@ -40,15 +40,17 @@ namespace WEBIXAProduct.Controllers
             model.IPAddress = HttpContext.Connection.RemoteIpAddress?.ToString();
 
             bool result = _repo.Register(model);
+            ViewBag.StateList = _repo.GetStates();
 
-            //TempData[result ? "Success" : "Error"] =
-            //    result ? "Registration Successful!" : "Registration Failed!";
+            TempData[result ? "Success" : "Error"] =
+    result ? "Registration Successful! Redirecting to login..." : "Registration Failed!";
 
-            return RedirectToAction("Login");
+            return View(model); // stay on same page
+
         }
+
         [HttpGet]
         [Route("Customer")]
-
         public IActionResult Login()
         {
             return View();
@@ -65,6 +67,8 @@ namespace WEBIXAProduct.Controllers
             {
                 HttpContext.Session.SetInt32("CustomerID", user.CustomerID);
                 HttpContext.Session.SetString("UserName", user.CustomerName);
+                HttpContext.Session.SetString("MobileNumber", user.MobileNumber);
+                HttpContext.Session.SetString("CompanyName", user.CompanyName);
 
                 // 👉 Get modules from tblTopup
                 var modules = _repo.GetCustomerModules(user.CustomerID);
@@ -87,8 +91,14 @@ namespace WEBIXAProduct.Controllers
         public IActionResult Dashboard()
         {
             int customerId = HttpContext.Session.GetInt32("CustomerID") ?? 0;
+            if (customerId == 0)
+            {
+                return RedirectToAction("Login", "Customer");
+            }
+
             SalesChartVM vm = new SalesChartVM
             {
+                // 🔷 SALES MODULE
                 TargetVsAchieved = _repo.GetTargetVsAchieved(customerId),
                 TeamContribution = _repo.GetTeamContribution(customerId),
                 PartyContribution = _repo.GetPartyContribution(customerId),
@@ -97,6 +107,7 @@ namespace WEBIXAProduct.Controllers
                 TotalAchieved = _repo.GetTotalAchieved(customerId),
                 TotalSales = _repo.GetTotalSales(customerId),
 
+                // 🔷 PAYMENT MODULE
                 TargetVsAchievedPayment = _repo.GetPaymentTargetVsAchieved(customerId),
                 TeamContributionPayment = _repo.GetPaymentTeamContribution(customerId),
                 PartyContributionPayment = _repo.GetPaymentPartyContribution(customerId),
@@ -105,22 +116,94 @@ namespace WEBIXAProduct.Controllers
                 TotalAchievedPayment = _repo.GetTotalPaymentAchieved(customerId),
                 TotalSalesPayment = _repo.GetTotalPaymentSales(customerId),
 
-                // ✅ Accounting
+                // 🔷 ACCOUNTING
                 IncomeVsExpense = _repo.GetIncomeVsExpense(customerId),
                 IncomeCategory = _repo.GetIncomeCategoryWise(customerId),
                 ExpenseCategory = _repo.GetExpenseCategoryWise(customerId),
 
                 TotalIncome = _repo.GetTotalIncome(customerId),
-                TotalExpense = _repo.GetTotalExpense(customerId)
+                TotalExpense = _repo.GetTotalExpense(customerId),
+
+                CurrentMonthTotalIncome = _repo.GetCurrentMonthIncome(customerId),
+                CurrentMonthTotalExpense = _repo.GetCurrentMonthExpense(customerId)
 
             };
+
+            // =========================
+            // 🔥 NEW DASHBOARD SUMMARY
+            // =========================
+
+            vm.CurrentTotalSales = _repo.GetTotalSalesAmount(customerId);
+            vm.TotalCollection = _repo.GetTotalPaymentCollection(customerId);
+
+            vm.TodaySales = _repo.GetTodaySales(customerId);
+            vm.ThisMonthTarget = _repo.GetThisMonthTarget(customerId);
+            vm.ThisMonthSales = _repo.GetThisMonthAchieved(customerId);
+
+            vm.TodayPayment = _repo.GetTodayPayment(customerId);
+            vm.ThisMonthPaymentTarget = _repo.GetThisMonthPaymentTarget(customerId);
+            vm.ThisMonthPayment = _repo.GetThisMonthTargetAchieved(customerId);
+
+            // 🔥 Profit (simple logic, you can change)
+            vm.CurrentMonthProfit = vm.CurrentMonthTotalIncome - vm.CurrentMonthTotalExpense;
+
+            // 🔥 Target %
+            if (vm.ThisMonthTarget > 0)
+                vm.TargetAchievedPercent = (vm.ThisMonthSales * 100) / vm.ThisMonthTarget;
+
+            // Payment target
+
+            // 🔥 Target %
+            if (vm.ThisMonthPaymentTarget > 0)
+                vm.TargetPaymentAchievedPercent = (vm.ThisMonthPayment * 100) / vm.ThisMonthPaymentTarget;
+
+
+            // Rituals Chart 
+
+            var rituals = _repo.GetTeamDailyRitualChart(customerId);
+
+            // Last 7 days labels
+            var dates = Enumerable.Range(0, 7)
+                .Select(i => DateTime.Today.AddDays(-6 + i).ToString("dd MMM"))
+                .ToList();
+
+            // Group by team
+            var teams = rituals.GroupBy(x => x.TeamName);
+
+            var datasets = new List<object>();
+
+            foreach (var team in teams)
+            {
+                var data = new List<int>();
+
+                for (int i = 0; i < 7; i++)
+                {
+                    var date = DateTime.Today.AddDays(-6 + i).Date;
+
+                    var record = team.FirstOrDefault(x => x.LogDate.Date == date);
+
+                    data.Add(record != null ? record.Effectivness : 0);
+                }
+
+                datasets.Add(new
+                {
+                    label = team.Key,
+                    data = data,
+                    fill = false,
+                    tension = 0.4
+                });
+            }
+
+            ViewBag.RitualLabels = dates;
+            ViewBag.RitualDatasets = datasets;
+
 
             return View(vm);
         }
 
         public IActionResult Pricing()
         {
-            var modules = _repo.GetModules();
+            var modules = _repo.GetModulesWithFeatures();
             return View(modules);
         }
 
@@ -176,6 +259,8 @@ namespace WEBIXAProduct.Controllers
                     _repo.ActivateModule(customerId, 1, model.plan, model.razorpay_order_id, model.razorpay_payment_id, ip);
                     _repo.ActivateModule(customerId, 2, model.plan, model.razorpay_order_id, model.razorpay_payment_id, ip);
                     _repo.ActivateModule(customerId, 3, model.plan, model.razorpay_order_id, model.razorpay_payment_id, ip);
+                    _repo.ActivateModule(customerId, 7, model.plan, model.razorpay_order_id, model.razorpay_payment_id, ip);
+
                 }
                 else
                 {
@@ -189,6 +274,21 @@ namespace WEBIXAProduct.Controllers
                 return Json(new { success = false, message = ex.Message });
             }
         }
+
+        public IActionResult Logout()
+        {
+            // 🔥 Clear session
+            HttpContext.Session.Clear();
+            HttpContext.Session.Remove("CustomerID");
+
+            // 🔥 Prevent browser cache
+            Response.Headers["Cache-Control"] = "no-cache, no-store, must-revalidate";
+            Response.Headers["Pragma"] = "no-cache";
+            Response.Headers["Expires"] = "0";
+
+            return RedirectToAction("Login", "Customer");
+        }
+
 
     }
 }

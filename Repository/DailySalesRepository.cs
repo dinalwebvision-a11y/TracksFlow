@@ -137,9 +137,9 @@ AND y.YearNo = @YearNo";
             {
                 string query = @"
 SELECT 
-    t.TargetAmount,
-    t.Achieved,
-    t.AchievedPer
+    ISNULL(t.TargetAmount,0) AS TargetAmount,
+    ISNULL(t.Achieved,0) AS Achieved,
+    ISNULL(t.AchievedPer,0) AS AchievedPer
 FROM tblTarget t
 JOIN tblMonth m ON t.MonthID = m.MonthID
 JOIN tblYear y ON t.YearID = y.YearID
@@ -161,9 +161,16 @@ AND y.YearNo = @YearNo";
 
                 if (dr.Read())
                 {
-                    vm.TargetAmount = Convert.ToDecimal(dr["TargetAmount"]);
-                    vm.Achieved = Convert.ToDecimal(dr["Achieved"]);
-                    vm.AchievedPer = Convert.ToDecimal(dr["AchievedPer"]);
+                    vm.TargetAmount = dr["TargetAmount"] != DBNull.Value ? Convert.ToDecimal(dr["TargetAmount"]) : 0;
+                    vm.Achieved = dr["Achieved"] != DBNull.Value ? Convert.ToDecimal(dr["Achieved"]) : 0;
+                    vm.AchievedPer = dr["AchievedPer"] != DBNull.Value ? Convert.ToDecimal(dr["AchievedPer"]) : 0;
+                }
+                else
+                {
+                    // 🔥 NO DATA → RETURN ZERO
+                    vm.TargetAmount = 0;
+                    vm.Achieved = 0;
+                    vm.AchievedPer = 0;
                 }
 
                 return vm;

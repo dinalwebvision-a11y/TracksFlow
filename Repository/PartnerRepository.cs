@@ -46,25 +46,53 @@ namespace WEBIXAProduct.Repository
                 return list;
             }
 
-            public void Save(Partner p)
+        public string Save(Partner p)
+        {
+            using (SqlConnection con = new SqlConnection(_conn))
             {
-                using (SqlConnection con = new SqlConnection(_conn))
-                {
-                    SqlCommand cmd;
+                con.Open();
 
-                    if (p.PartnerID == 0)
-                    {
-                        cmd = new SqlCommand(@"
+                // 🔥 1. Check duplicate mobile
+                string checkQuery = @"SELECT COUNT(*) FROM tblPartner
+                              WHERE MobileNumber = @MobileNumber
+                              AND IsDeleted = 0";
+
+                // 👉 Ignore current record in update
+                if (p.PartnerID > 0)
+                {
+                    checkQuery += " AND PartnerID != @PartnerID";
+                }
+
+                SqlCommand checkCmd = new SqlCommand(checkQuery, con);
+                checkCmd.Parameters.AddWithValue("@MobileNumber", p.MobileNumber);
+
+                if (p.PartnerID > 0)
+                    checkCmd.Parameters.AddWithValue("@PartnerID", p.PartnerID);
+
+                int count = (int)checkCmd.ExecuteScalar();
+
+                if (count > 0)
+                {
+                    return "Mobile number already in use";
+                }
+
+                SqlCommand cmd;
+
+                // 🔥 2. Insert
+                if (p.PartnerID == 0)
+                {
+                    cmd = new SqlCommand(@"
 INSERT INTO tblPartner 
 (PartnerName, MobileNumber, EmailID, DOB, HomeAddress, BankName, AccountNumber, IFSCCode,
  AdharNumber, PanNumber, PartnerPer, CreateDate, IsDeleted)
 VALUES
 (@PartnerName, @MobileNumber, @EmailID, @DOB, @HomeAddress, @BankName, @AccountNumber, @IFSCCode,
  @AdharNumber, @PanNumber, @PartnerPer, GETDATE(), 0)", con);
-                    }
-                    else
-                    {
-                        cmd = new SqlCommand(@"
+                }
+                else
+                {
+                    // 🔥 3. Update
+                    cmd = new SqlCommand(@"
 UPDATE tblPartner SET
 PartnerName=@PartnerName,
 MobileNumber=@MobileNumber,
@@ -79,27 +107,29 @@ PanNumber=@PanNumber,
 PartnerPer=@PartnerPer
 WHERE PartnerID=@PartnerID", con);
 
-                        cmd.Parameters.AddWithValue("@PartnerID", p.PartnerID);
-                    }
-
-                    cmd.Parameters.AddWithValue("@PartnerName", p.PartnerName);
-                    cmd.Parameters.AddWithValue("@MobileNumber", p.MobileNumber);
-                    cmd.Parameters.AddWithValue("@EmailID", p.EmailID);
-                    cmd.Parameters.AddWithValue("@DOB", (object?)p.DOB ?? DBNull.Value);
-                    cmd.Parameters.AddWithValue("@HomeAddress", p.HomeAddress);
-                    cmd.Parameters.AddWithValue("@BankName", p.BankName);
-                    cmd.Parameters.AddWithValue("@AccountNumber", p.AccountNumber);
-                    cmd.Parameters.AddWithValue("@IFSCCode", p.IFSCCode);
-                    cmd.Parameters.AddWithValue("@AdharNumber", p.AdharNumber);
-                    cmd.Parameters.AddWithValue("@PanNumber", p.PanNumber);
-                    cmd.Parameters.AddWithValue("@PartnerPer", p.PartnerPer);
-
-                    con.Open();
-                    cmd.ExecuteNonQuery();
+                    cmd.Parameters.AddWithValue("@PartnerID", p.PartnerID);
                 }
-            }
 
-            public Partner GetById(int id)
+                // 🔥 Common parameters
+                cmd.Parameters.AddWithValue("@PartnerName", p.PartnerName);
+                cmd.Parameters.AddWithValue("@MobileNumber", p.MobileNumber);
+                cmd.Parameters.AddWithValue("@EmailID", p.EmailID ?? "");
+                cmd.Parameters.AddWithValue("@DOB", (object?)p.DOB ?? DBNull.Value);
+                cmd.Parameters.AddWithValue("@HomeAddress", p.HomeAddress ?? "");
+                cmd.Parameters.AddWithValue("@BankName", p.BankName ?? "");
+                cmd.Parameters.AddWithValue("@AccountNumber", p.AccountNumber ?? "");
+                cmd.Parameters.AddWithValue("@IFSCCode", p.IFSCCode ?? "");
+                cmd.Parameters.AddWithValue("@AdharNumber", p.AdharNumber ?? "");
+                cmd.Parameters.AddWithValue("@PanNumber", p.PanNumber ?? "");
+                cmd.Parameters.AddWithValue("@PartnerPer", p.PartnerPer);
+
+                cmd.ExecuteNonQuery();
+
+                return "Success";
+            }
+        }
+
+        public Partner GetById(int id)
             {
                 Partner p = new Partner();
 

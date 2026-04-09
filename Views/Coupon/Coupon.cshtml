@@ -43,7 +43,7 @@
 
 
             <!-- FORM -->
-            <div class="container-fluid px-3 px-md-4 pb-4 admin-content">
+            <div class="container-fluid px-3 px-md-4 pb-4 form-content">
                 <div class="row">
                     <div class="col-xl-8">
                         <button class="btn btn-success mb-3" onclick="showAddForm()">
@@ -127,6 +127,8 @@
                         <table class="table table-dark table-bordered data-table">
                             <thead>
                                 <tr>
+                                    <th>#</th> <!-- ✅ NEW -->
+
                                     <th>Name</th>
                                     <th>Discount</th>
                                     <th>Expire</th>
@@ -135,9 +137,15 @@
                             </thead>
 
                             <tbody>
+                                @{
+                                    int i = 1;
+                                }
+
                                 @foreach (var item in Model)
                                 {
                                     <tr>
+                                        <td>@i</td> <!-- ✅ SERIAL NUMBER -->
+
                                         <td>@item.CouponName</td>
                                         <td>@item.Discount</td>
                                         <td>@item.ExpiredDate.ToShortDateString()</td>
@@ -153,6 +161,8 @@
                                             </button>
                                         </td>
                                     </tr>
+                                    i++;
+
                                 }
                             </tbody>
 

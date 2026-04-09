@@ -1,4 +1,167 @@
-﻿@Html.Partial("_SalesTeamHeader")
+﻿
+
+    @model TeamDashboardVM
+@Html.Partial("_SalesTeamHeader")
+
+<style>
+    .chart-container {
+        width: 100%;
+        max-width: 260px;
+        height: 260px;
+        margin: auto;
+    }
+
+    canvas {
+        width: 100% !important;
+        height: 100% !important;
+    }
+
+    .card {
+        border-radius: 12px;
+        height: 100%; /* ✅ equal height */
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+        .card h6 {
+            text-align: center;
+            min-height: 60px; /* ✅ equal title space */
+        }
+
+    .row {
+        align-items: stretch; /* ✅ equal column height */
+    }
+
+    .no-data {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 14px;
+        color: #aaa;
+        text-align: center;
+    }
+</style>
+
+<body>
+    <main>
+        <div class="main">
+
+            <!-- ROW 1 -->
+            <div class="row p-4 g-4">
+
+                <div class="col-xl-4 d-flex">
+                    <div class="card bg-dark text-white w-100">
+                        <h6 class="p-3">
+                            <strong>Total Target:</strong> @Model.TotalTarget
+                            <strong>Total Achieved:</strong> @Model.TotalAchieved
+                        </h6>
+                        <div class="chart-container position-relative">
+                            <canvas id="chart1"></canvas>
+
+                            <div id="nodata1" class="no-data d-none">
+                                <i class="bi bi-bar-chart-line" style="font-size:20px;"></i>
+                                <div>No Data Available</div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="col-xl-4 d-flex">
+                    <div class="card bg-dark text-white w-100">
+                        <h6 class="p-3">
+                            
+                        </h6>
+                        <div class="chart-container position-relative">
+                            <canvas id="chart2"></canvas>
+
+                            <div id="nodata2" class="no-data d-none">
+                                <i class="bi bi-bar-chart-line" style="font-size:20px;"></i>
+                                <div>No Data Available</div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+</body>
 
 
-<center>hello World</center>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+        function createPieChart(canvasId, noDataId, labels, data) {
+
+        const canvas = document.getElementById(canvasId);
+        const noDataDiv = document.getElementById(noDataId);
+
+        if (!data || data.length === 0 || data.every(v => v === 0)) {
+            canvas.style.display = "none";
+            noDataDiv.classList.remove("d-none");
+            return;
+        }
+
+        canvas.style.display = "block";
+        noDataDiv.classList.add("d-none");
+
+        new Chart(canvas, {
+            type: "pie",
+            data: {
+                labels: labels,
+                datasets: [{
+                    data: data,
+                    backgroundColor: [
+                        "#ff6f91",
+                        "#4d96ff",
+                        "#ffc75f",
+                        "#00c9a7",
+                        "#845ec2",
+                        "#f9f871"
+                    ]
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: "bottom",
+                        labels: {
+                            color: "#ffffff"
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+
+
+    // ===============================
+    // TARGET VS ACHIEVED (PIE)
+    // ===============================
+    createPieChart(
+        "chart1",
+        "nodata1",
+        ["Target", "Achieved"],
+        [@Model.TotalTarget, @Model.TotalAchieved]
+    );
+
+
+    // ===============================
+    // PARTY CONTRIBUTION (PIE)
+    // ===============================
+    createPieChart(
+        "chart2",
+        "nodata2",
+    @Html.Raw(Json.Serialize(Model.PartyContribution.Labels)),
+    @Html.Raw(Json.Serialize(Model.PartyContribution.Values))
+    );
+
+</script>

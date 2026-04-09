@@ -19,7 +19,7 @@ namespace WEBIXAProduct.Controllers
         {
             int customerId = Convert.ToInt32(HttpContext.Session.GetInt32("CustomerID"));
 
-            var modules = _repo.GetModules();
+            var modules = _repo.GetModulesWithFeatures();
             var purchased = _repo.GetCustomerModules(customerId);
 
             ViewBag.PurchasedModules = purchased;
@@ -82,16 +82,29 @@ namespace WEBIXAProduct.Controllers
                 Utils.verifyPaymentSignature(attributes); // correct method
 
                 // ✅ Save modules
-                foreach (var moduleId in model.moduleIds)
+                //foreach (var moduleId in model.moduleIds)
+                //{
+                //    _repo.ActivateModule(
+                //        customerId,
+                //        moduleId,
+                //        model.plan,
+                //        model.razorpay_order_id,
+                //        model.razorpay_payment_id,
+                //        ip
+                //    );
+                //}
+
+                if (model.moduleId == 7)
                 {
-                    _repo.ActivateModule(
-                        customerId,
-                        moduleId,
-                        model.plan,
-                        model.razorpay_order_id,
-                        model.razorpay_payment_id,
-                        ip
-                    );
+                    _repo.ActivateModule(customerId, 1, model.plan, model.razorpay_order_id, model.razorpay_payment_id, ip);
+                    _repo.ActivateModule(customerId, 2, model.plan, model.razorpay_order_id, model.razorpay_payment_id, ip);
+                    _repo.ActivateModule(customerId, 3, model.plan, model.razorpay_order_id, model.razorpay_payment_id, ip);
+                    _repo.ActivateModule(customerId, 7, model.plan, model.razorpay_order_id, model.razorpay_payment_id, ip);
+
+                }
+                else
+                {
+                    _repo.ActivateModule(customerId, model.moduleId, model.plan, model.razorpay_order_id, model.razorpay_payment_id, ip);
                 }
 
                 return Json(new { success = true });

@@ -14,7 +14,7 @@ namespace WEBIXAProduct.Repository
             _con = configuration.GetConnectionString("CRMDatabase");
         }
 
-        public List<PaymentLog> GetAll()
+        public List<PaymentLog> GetAll(int teamId)
         {
             List<PaymentLog> list = new List<PaymentLog>();
 
@@ -30,9 +30,12 @@ namespace WEBIXAProduct.Repository
                             l.Remarks
                          FROM tblDailyPayment l
                          INNER JOIN tblSalesParty p 
-                         ON l.PartyID = p.PartyID";
+                            ON l.PartyID = p.PartyID
+                         WHERE l.TeamID = @TeamID";   // 🔥 FILTER ADDED
 
                 SqlCommand cmd = new SqlCommand(query, con);
+
+                cmd.Parameters.AddWithValue("@TeamID", teamId); // 🔥 PARAMETER
 
                 con.Open();
                 SqlDataReader reader = cmd.ExecuteReader();
@@ -45,7 +48,7 @@ namespace WEBIXAProduct.Repository
                         LogDate = Convert.ToDateTime(reader["LogDate"]),
                         TeamID = Convert.ToInt32(reader["TeamID"]),
                         PartyID = Convert.ToInt32(reader["PartyID"]),
-                        PartyName = reader["PartyName"].ToString(), // 👈 ADD THIS
+                        PartyName = reader["PartyName"].ToString(),
                         PaymentAmount = Convert.ToDecimal(reader["PaymentAmount"]),
                         Remarks = reader["Remarks"].ToString()
                     });

@@ -8,7 +8,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Trake Flow</title>
+    <title>Track Flows</title>
     <link rel="icon" type="image/x-icon" href="~/TrakeFlow.ico" />
 
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap"
@@ -25,8 +25,10 @@
     <!-- NAV -->
     <nav id="nav">
         <div class="nlogo">
-            <div class="nlogo-icon">💼</div>
-            <span class="nlogo-txt"><em>Trake Flow</em> </span>
+            <div >
+                <img src="~/TrackFlowLogoPNG.png" alt="Track Flows Logo" style="width:120px; height:40px;" />
+            </div>
+            @* <span class="nlogo-txt"><em>Track Flows</em> </span> *@
         </div>
         <ul class="nlinks">
             <li><a href="#bento">Features</a></li>
@@ -37,6 +39,7 @@
         </ul>
         <div class="ncta">
             <a asp-area="" asp-action="login" asp-controller="Customer" class="nb o">Login</a>
+            <a asp-area="" asp-action="Register" asp-controller="Customer" class="nb o">Sign Up</a>
             @* <a href="register.html" class="nb p">Start Free →</a> *@
             <div class="hamburger" onclick="document.querySelector('.nlinks').classList.toggle('show')">☰</div>
         </div>
@@ -63,7 +66,7 @@
             </div>
             <div class="hero-nums">
                 <div>
-                    <div class="hn-val" id="c1">0</div>
+                    <div class="hn-val" id="c1">@ViewBag.TotalCustomers</div>
                     <div class="hn-lbl">BUSINESSES REGISTERED</div>
                 </div>
                 <div>
@@ -241,7 +244,7 @@
                     <li><span class="mck">✓</span>Team member performance comparison</li>
                     <li><span class="mck">✓</span>Export to Excel / PDF</li>
                 </ul>
-                <a href="register.html" class="mebtn">Start Using Sales Module →</a>
+                <a asp-area="" asp-action="login" asp-controller="Customer" class="mebtn">Start Using Sales Module →</a>
             </div>
             <div class="mvis">
                 <div class="mvt">SALES REPORT — JUNE 2025</div>
@@ -299,7 +302,7 @@
                     <li><span class="mck">✓</span>Monthly payment charts</li>
                     <li><span class="mck">✓</span>Export to Excel / PDF</li>
                 </ul>
-                <a href="register.html" class="mebtn">Start Using Payment Module →</a>
+                <a asp-area="" asp-action="login" asp-controller="Customer" class="mebtn">Start Using Payment Module →</a>
             </div>
             <div class="mvis">
                 <div class="mvt">PAYMENT STATUS — JUNE 2025</div>
@@ -355,7 +358,7 @@
                     <li><span class="mck">✓</span>Month-over-month comparison</li>
                     <li><span class="mck">✓</span>Export to Excel / PDF</li>
                 </ul>
-                <a href="register.html" class="mebtn">Start Using Finance Module →</a>
+                <a asp-area="" asp-action="login" asp-controller="Customer" class="mebtn">Start Using Finance Module →</a>
             </div>
             <div class="mvis">
                 <div class="mvt">P&L SUMMARY — JUNE 2025</div>
@@ -402,7 +405,7 @@
     <!-- PANELS -->
     <section class="panels" id="panels">
         <div class="rv">
-            <div class="sec-lbl">3 User Roles</div>
+            <div class="sec-lbl">2 User Roles</div>
             <h2 class="sec-h">A Dedicated Panel for <span>Every Role</span></h2>
         </div>
         <div class="pgrid">
@@ -458,46 +461,79 @@
         </div>
         <div class="pgri">
             <div class="prc rv">
-                <div class="prc-lbl">Starter</div>
-                <div class="prc-amt">₹999</div>
-                <div class="prc-per">per month + GST</div>
+                <div class="prc-lbl">Sales Module</div>
+                <div class="prc-amt">₹299</div>
+                <div class="prc-per">Per Month</div>
                 <div class="prc-div"></div>
                 <ul class="prc-feats">
-                    <li>1 Admin account</li>
-                    <li>Up to 5 team members</li>
-                    <li>All 3 modules</li>
-                    <li>Basic reports</li>
-                    <li>Email support</li>
-                </ul><a href="register.html" class="prc-btn">Get Started</a>
+                    <li>Create Party</li>
+                    <li>Create Sales Team</li>
+                    <li>Sales Target to Team</li>
+                    <li>Real Time Target Traking</li>
+                    <li>Real time Party wise Traking</li>
+                    <li>Chart View</li>
+                    <li>Birthday Reminder</li>
+                    <li>Team wise Report</li>
+                    <li>Party wise Report</li>
+                    <li>Month wise Target Traking</li>
+                    <li>Team Effectiveness</li>
+                </ul>
+                <a asp-area="" asp-action="login" asp-controller="Customer" class="prc-btn">Get Started</a>
             </div>
-            <div class="prc feat rv d1">
-                <div class="prc-pop">⭐ MOST POPULAR</div>
-                <div class="prc-lbl">Business</div>
-                <div class="prc-amt">₹2,499</div>
-                <div class="prc-per">per month + GST</div>
+            <div class="prc  rv d1">
+                <div class="prc-lbl">Payment Collection Module</div>
+                <div class="prc-amt">₹299</div>
+                <div class="prc-per">Per Month</div>
                 <div class="prc-div"></div>
                 <ul class="prc-feats">
-                    <li>1 Admin account</li>
-                    <li>Up to 20 team members</li>
-                    <li>All 3 modules</li>
-                    <li>Advanced charts & reports</li>
-                    <li>Data export (Excel/PDF)</li>
-                    <li>Priority support</li>
-                </ul><a href="register.html" class="prc-btn">Start Now</a>
+                    <li>Create Party</li>
+                    <li>Create Sales Team</li>
+                    <li>Collection Target to Team</li>
+                    <li>Real Time Target Traking</li>
+                    <li>Real time Party wise Traking</li>
+                    <li>Chart View</li>
+                    <li>Birthday Reminder</li>
+                    <li>Team wise Report</li>
+                    <li>Party wise Report</li>
+                    <li>Month wise Target Traking</li>
+                    <li>Team Effectiveness</li>
+                </ul>
+                <a asp-area="" asp-action="login" asp-controller="Customer" class="prc-btn">Get Started</a>
             </div>
             <div class="prc rv d2">
-                <div class="prc-lbl">Enterprise</div>
-                <div class="prc-amt" style="font-size:38px;padding-top:8px">Custom</div>
-                <div class="prc-per">contact us for pricing</div>
+                <div class="prc-lbl">Account Module </div>
+                <div class="prc-amt">₹199</div>
+                <div class="prc-per">Per Month</div>
                 <div class="prc-div"></div>
                 <ul class="prc-feats">
-                    <li>Multiple admin accounts</li>
-                    <li>Unlimited team members</li>
-                    <li>All modules + custom features</li>
-                    <li>Dedicated account manager</li>
-                    <li>API access</li>
-                    <li>24/7 support</li>
-                </ul><a href="mailto:support@webvisioninfotech.com" class="prc-btn">Contact Us</a>
+                    <li>Manage Income/Expense Type</li>
+                    <li>Manage Income</li>
+                    <li>Manage Expense</li>
+                    <li>Category wise Income Report</li>
+                    <li>Category wise Expense Report</li>
+                    <li>Daily Income Expense Status</li>
+                    <li>Month wise Income Expense Status</li>
+                </ul>
+                <a asp-area="" asp-action="login" asp-controller="Customer" class="prc-btn">Get Started</a>
+            </div>
+            <div class="prc feat rv d2">
+                <div class="prc-pop">⭐ MOST POPULAR</div>
+
+                <div class="prc-lbl">Combo Offer(all 3 Module)</div>
+                <div class="prc-amt">₹599</div>
+                <div class="prc-per">Per Month</div>
+                <div class="prc-div"></div>
+                <ul class="prc-feats">
+                    <li>All Featurs of Sales Module</li>
+                    <li>All Featurs of Payment Module</li>
+                    <li>All Featurs of Account Module</li>
+                    <li>Manage Personal Daily Rituals</li>
+                    <li>Manage Team Daily Rituals</li>
+                    <li>Personal Productivity Track</li>
+                    <li>Team Productivity Track</li>
+                    <li>Month wise Productivity Check</li>
+                </ul>
+                <a asp-area="" asp-action="login" asp-controller="Customer" class="prc-btn">Get Started</a>
             </div>
         </div>
     </section>
@@ -523,16 +559,16 @@
         <div class="cta-orb"></div>
         <div class="cta-rays"></div>
         <div class="cta-inner rv">
-            <h2 class="cta-h">Business Ko <span>Next Level</span> Pe Le Jao</h2>
-            <p class="cta-p">
+            <h2 class="cta-h">Take your business to the  <span>Next Level</span></h2>
+            @* <p class="cta-p">
                 Try Track Flows today. Start with a free trial — no credit card required.
-            </p>
+            </p> *@
             <div class="cta-row">
-                <a href="register.html" class="hbtn a">Start Free Trial →</a>
+                <a asp-area="" asp-action="Register" asp-controller="Customer" class="hbtn a">Start Now →</a>
                 <a href="tel:+919512913875" class="hbtn b">📞 +91 95129 13875</a>
             </div>
             <p style="margin-top:22px;font-size: 14px;color: rgb(170 170 171);">
-                support@webvisioninfotech.com &nbsp;•&nbsp;
+                support@trackflows.in &nbsp;•&nbsp;
                 Powered by <a href="https://thewebixa.com/" style="color:#e20cad">WEBIXA<sup>TM</sup></a>
             </p>
         </div>
@@ -543,20 +579,26 @@
         <div class="fg">
             <div class="fb-brand">
                 <div class="nlogo">
-                    <div class="nlogo-icon">💼</div><span class="nlogo-txt">
-                        <em> Trake Flow </em>
+                    <div >
+                        <img src="/TrackFlowLogoPNG.png" alt="Trake Flow Logo" style="width:140px; height:40px;" />
+                    </div><span class="nlogo-txt">
+                        @* <em> Track Flows </em> *@
                     </span>
                 </div>
                 <p>“The easiest way to manage your business smartly. Sales, payments, and expenses — all in one place.”</p>
             </div>
             <div class="fc">
                 <h4>Latest News</h4>
-                <ul>
-                    @* <li><a href="#">Sales Module</a></li> *@
-                    @* <li><a href="#">Payment Module</a></li> *@
-                    @* <li><a href="#">Income & Expense</a></li> *@
+                <ul style="height:150px; overflow:hidden; padding:0; margin:0; list-style:none; position:relative;">
+                    <marquee behavior="scroll" direction="up" scrollamount="2" onmouseover="this.stop();" onmouseout="this.start();">
+                        @foreach (var news in ViewBag.NewsTitles as List<News>)
+                        {
+                            <li style="padding:5px 0;"><a>@news.Title </a></li>
+                        }
+                    </marquee>
                 </ul>
             </div>
+
             <div class="fc">
                 <h4>Our Policy</h4>
                 <ul>
@@ -571,7 +613,6 @@
                     <li><a href="#">About</a></li>
                     <li><a href="#">Pricing</a></li>
                     <li><a href="#">Privacy Policy</a></li>
-                    <li><a href="mailto:support@webvisioninfotech.com">Contact</a></li>
                 </ul>
             </div>
         </div>
@@ -619,7 +660,18 @@
         // COUNT UP
         function count(el, end, suf, dur = 2000) { let s = 0, st = end / dur * 16; const t = setInterval(() => { s = Math.min(s + st, end); el.textContent = Math.floor(s) + suf; if (s >= end) clearInterval(t) }, 16) }
         let counted = false;
-        new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting && !counted) { counted = true; count(document.getElementById('c1'), 500, '+'); count(document.getElementById('c2'), 3, ''); count(document.getElementById('c3'), 99, '%') } }) }, { threshold: .5 }).observe(document.getElementById('c1'));
+        // showAddForm CustomElementRegistry count
+               new IntersectionObserver(es => {
+            es.forEach(e => {
+                if (e.isIntersecting && !counted) {
+                    counted = true;
+                    // Use the actual customer count from ViewBag
+                    count(document.getElementById('c1'), @ViewBag.TotalCustomers, '');
+                    count(document.getElementById('c2'), 4, '');
+                    count(document.getElementById('c3'), 99, '%');
+                }
+            })
+        }, { threshold: .5 }).observe(document.getElementById('c1'));
 
         // MARQUEE
         const mqitems = ['Sales Management', 'Payment Tracking', 'Income & Expenses', 'Birthday Reminders', 'Team Targets', 'Export to Excel', 'Real-Time Reports', 'Role-Based Access', 'Partner Panel', 'Team Dashboard', 'Profit Tracking', 'Party Management'];

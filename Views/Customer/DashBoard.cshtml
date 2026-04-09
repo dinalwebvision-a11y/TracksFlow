@@ -30,13 +30,125 @@
     .row {
         align-items: stretch; /* ✅ equal column height */
     }
+
+    .no-data {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 14px;
+        color: #aaa;
+        text-align: center;
+    }
 </style>
 
 <body>
     <main>
         <div class="main">
 
+           
             <!-- ROW 1 -->
+            <div class="row row-gap-4 p-4">
+                <div class="col-md-12">
+                    <div class="card theme-gradient text-white p-md-6 p-3">
+                        <div class="d-flex gap-3 flex-column flex-md-row justify-content-between align-items-md-center">
+                            <div>
+                                <div class="fs-6">
+                                    Total Sales - @DateTime.Now.ToString("MMMM")
+                                </div>
+                                <div class="fs-3 fw-bold pt-md-2">₹ @Model.CurrentTotalSales</div>
+                            </div>
+                            <div>
+                                <div class="fs-6">Total Payment Collection  - @DateTime.Now.ToString("MMMM")</div>
+                                <div class="fs-3 fw-bold pt-md-2">₹ @Model.TotalCollection</div>
+                            </div>
+                            <div class="text-md-end">
+                                <div class="fs-6">Profit  - @DateTime.Now.ToString("MMMM")</div>
+                                <div class="fs-3 fw-bold pt-md-2">₹ @Model.CurrentMonthProfit </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 d-flex">
+                    <div class="card bg-dark text-white w-100 p-md-4 p-3 border-secondary border-opacity-25 border">
+                        <div>
+                            <div class="display-4 fw-bold" style="background:linear-gradient(135deg,#7B2FF7,#F107A3);-webkit-background-clip:text;-webkit-text-fill-color:transparent">
+                                ₹ @Model.TodaySales 
+                            </div>
+                            <div class="pt-2">Today Sales</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 d-flex">
+                    <div class="card bg-dark text-white w-100 p-md-4 p-3 border-secondary border-opacity-25 border">
+                        <div>
+                            <div class="display-4 fw-bold" style="color:#00D4FF;">
+                                ₹ @Model.ThisMonthTarget
+                            </div>
+                            <div class="pt-2">This Month Target</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 d-flex">
+                    <div class="card bg-dark text-white w-100 p-md-4 p-3 border-secondary border-opacity-25 border">
+                        <div>
+                            <div class="display-4 fw-bold" style="color:#52C41A">
+                                @Model.TargetAchievedPercent.ToString("0.00") %
+                            </div>
+                            <div class="pt-2">Target Achieved</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 d-flex">
+                    <div class="card bg-dark text-white w-100 p-md-4 p-3 border-secondary border-opacity-25 border">
+                        <div>
+                            <div class="display-4 fw-bold" style="background:linear-gradient(135deg,#7B2FF7,#F107A3);-webkit-background-clip:text;-webkit-text-fill-color:transparent">
+                                ₹ @Model.TodayPayment
+                            </div>
+                            <div class="pt-2">Today Payment</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 d-flex">
+                    <div class="card bg-dark text-white w-100 p-md-4 p-3 border-secondary border-opacity-25 border">
+                        <div>
+                            <div class="display-4 fw-bold" style="color:#00D4FF;">
+                                ₹ @Model.ThisMonthPaymentTarget
+                            </div>
+                            <div class="pt-2">This Month Payment Target</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 d-flex">
+                    <div class="card bg-dark text-white w-100 p-md-4 p-3 border-secondary border-opacity-25 border">
+                        <div>
+                            <div class="display-4 fw-bold" style="color:#52C41A">
+                                @Model.TargetPaymentAchievedPercent.ToString("0.00") %
+                            </div>
+                            <div class="pt-2">Payment Target Achieved</div>
+                        </div>
+                    </div>
+                </div>
+
+
+                @* <div class="col-md-3">
+                    <div class="card bg-dark p-3 text-center">
+                        <div>This Month Sales</div>
+                        <h5>@Model.ThisMonthSales</h5>
+                    </div>
+                </div> *@
+
+            </div>
+
+
+            <!-- ROW 2 -->
+            <div class="row px-4 pt-4">
+                <div class="col-12">
+                    <h5 class="text-white mb-3">Sales Module</h5>
+                </div>
+            </div>
+
             <div class="row p-4 g-4">
 
                 <div class="col-xl-4 d-flex">
@@ -44,56 +156,36 @@
                         <h6 class="p-3">Target vs Achieved (Total Target :- @Model.TotalTarget)</h6>
                         <div class="chart-container">
                             <canvas id="chart1"></canvas>
+                            <div class="no-data d-none">
+                                <i class="bi bi-bar-chart-line" style="font-size:20px;"></i>
+                                <div>No Data Available</div>
+                            </div>
                         </div>
                     </div>
                 </div>
 
                 <div class="col-xl-4 d-flex">
                     <div class="card bg-dark text-white w-100">
-                        <h6 class="p-3">Team Contribution (Total Achieved :- @Model.TotalAchieved)</h6>
+                        <h6 class="p-3">Team wise Sales (Total Achieved :- @Model.TotalAchieved)</h6>
                         <div class="chart-container">
                             <canvas id="chart2"></canvas>
+                            <div class="no-data d-none">
+                                <i class="bi bi-bar-chart-line" style="font-size:20px;"></i>
+                                <div>No Data Available</div>
+                            </div>
                         </div>
                     </div>
                 </div>
 
                 <div class="col-xl-4 d-flex">
                     <div class="card bg-dark text-white w-100">
-                        <h6 class="p-3">Party Contribution (Total Sales :- @Model.TotalSales)</h6>
+                        <h6 class="p-3">Party wise Sales(Total Sales :- @Model.TotalSales)</h6>
                         <div class="chart-container">
                             <canvas id="chart3"></canvas>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-
-            <!-- ROW 2 -->
-            <div class="row p-4 g-4">
-
-                <div class="col-xl-4 d-flex">
-                    <div class="card bg-dark text-white w-100">
-                        <h6 class="p-3">Payment Target vs Achieved (Total :- @Model.TotalTargetPayment)</h6>
-                        <div class="chart-container">
-                            <canvas id="chart4"></canvas>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-xl-4 d-flex">
-                    <div class="card bg-dark text-white w-100">
-                        <h6 class="p-3">Team Contribution (Payment :- @Model.TotalAchievedPayment)</h6>
-                        <div class="chart-container">
-                            <canvas id="chart5"></canvas>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-xl-4 d-flex">
-                    <div class="card bg-dark text-white w-100">
-                        <h6 class="p-3">Party Contribution (Payment :- @Model.TotalSalesPayment)</h6>
-                        <div class="chart-container">
-                            <canvas id="chart6"></canvas>
+                            <div class="no-data d-none">
+                                <i class="bi bi-bar-chart-line" style="font-size:20px;"></i>
+                                <div>No Data Available</div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -101,6 +193,62 @@
             </div>
 
             <!-- ROW 3 -->
+            <div class="row px-4 pt-4">
+                <div class="col-12">
+                    <h5 class="text-white mb-3">Payment Module</h5>
+                </div>
+            </div>
+
+            <div class="row p-4 g-4">
+
+                <div class="col-xl-4 d-flex">
+                    <div class="card bg-dark text-white w-100">
+                        <h6 class="p-3">Payment Target vs Achieved (Total :- @Model.TotalTargetPayment)</h6>
+                        <div class="chart-container">
+                            <canvas id="chart4"></canvas>
+                            <div class="no-data d-none">
+                                <i class="bi bi-bar-chart-line" style="font-size:20px;"></i>
+                                <div>No Data Available</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xl-4 d-flex">
+                    <div class="card bg-dark text-white w-100">
+                        <h6 class="p-3">Team wise collection (Payment :- @Model.TotalAchievedPayment)</h6>
+                        <div class="chart-container">
+                            <canvas id="chart5"></canvas>
+                            <div class="no-data d-none">
+                                <i class="bi bi-bar-chart-line" style="font-size:20px;"></i>
+                                <div>No Data Available</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xl-4 d-flex">
+                    <div class="card bg-dark text-white w-100">
+                        <h6 class="p-3">Party wise collection(Payment :- @Model.TotalSalesPayment)</h6>
+                        <div class="chart-container">
+                            <canvas id="chart6"></canvas>
+                            <div class="no-data d-none">
+                                <i class="bi bi-bar-chart-line" style="font-size:20px;"></i>
+                                <div>No Data Available</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ROW 4 -->
+            <div class="row px-4 pt-4">
+                <div class="col-12">
+                    <h5 class="text-white mb-3">Account Module</h5>
+                </div>
+            </div>
+
             <div class="row p-4 g-4">
 
                 <div class="col-xl-4 d-flex">
@@ -108,29 +256,68 @@
                         <h6 class="p-3">Income vs Expense</h6>
                         <div class="chart-container">
                             <canvas id="chart7"></canvas>
+                            <div class="no-data d-none">
+                                <i class="bi bi-bar-chart-line" style="font-size:20px;"></i>
+                                <div>No Data Available</div>
+                            </div>
                         </div>
                     </div>
                 </div>
 
                 <div class="col-xl-4 d-flex">
                     <div class="card bg-dark text-white w-100">
-                        <h6 class="p-3">Total Income :- @Model.TotalIncome</h6>
+                        <h6 class="p-3">Category wise Income:- @Model.TotalIncome</h6>
                         <div class="chart-container">
                             <canvas id="chart8"></canvas>
+                            <div class="no-data d-none">
+                                <i class="bi bi-bar-chart-line" style="font-size:20px;"></i>
+                                <div>No Data Available</div>
+                            </div>
                         </div>
                     </div>
                 </div>
 
                 <div class="col-xl-4 d-flex">
                     <div class="card bg-dark text-white w-100">
-                        <h6 class="p-3">Total Expense :- @Model.TotalExpense</h6>
+                        <h6 class="p-3">Category wise Expense :- @Model.TotalExpense</h6>
                         <div class="chart-container">
                             <canvas id="chart9"></canvas>
+                            <div class="no-data d-none">
+                                <i class="bi bi-bar-chart-line" style="font-size:20px;"></i>
+                                <div>No Data Available</div>
+                            </div>
                         </div>
                     </div>
                 </div>
 
             </div>
+
+            <!-- ROW 5 -->
+            <div class="row px-4 pt-4">
+                <div class="col-12">
+                    <h5 class="text-white mb-3">Daily Rituals</h5>
+                </div>
+            </div>
+
+            <div class="row p-4 g-4">
+
+                <div class="row p-4">
+                    <div class="col-6 w-50 h-100">
+                        <div class="card bg-dark text-white p-3">
+                            <h6>Team Daily Rituals (Last 7 Days)</h6>
+                            <canvas id="ritualChart" height="250"></canvas>
+                            <div id="ritualNoData" class="no-data d-none">
+                                <i class="bi bi-bar-chart-line" style="font-size:20px;"></i>
+                                <div>No Data Available</div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+
 
         </div>
     </main>
@@ -139,9 +326,24 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 <script>
-    function createPieChart(id, labels, data) {
-        new Chart(document.getElementById(id), {
-            type: "pie", // ✅ better UI than pie
+        function createPieChart(id, labels, data) {
+
+        const canvas = document.getElementById(id);
+        const container = canvas.parentElement;
+        const noDataDiv = container.querySelector(".no-data");
+
+        // 🚫 No Data Condition
+        if (!data || data.length === 0 || data.every(v => v === 0)) {
+            canvas.style.display = "none";
+            noDataDiv.classList.remove("d-none");
+            return;
+        } else {
+            canvas.style.display = "block";
+            noDataDiv.classList.add("d-none");
+        }
+
+        new Chart(canvas, {
+            type: "pie",
             data: {
                 labels: labels,
                 datasets: [{
@@ -158,7 +360,10 @@
                 maintainAspectRatio: false,
                 plugins: {
                     legend: {
-                        position: "bottom"
+                        position: "bottom",
+                        labels: {
+                        color: "#ffffff" // ✅ FIX APPLIED
+                    }
                     }
                 }
             }
@@ -176,4 +381,68 @@
     createPieChart("chart7", @Html.Raw(Json.Serialize(Model.IncomeVsExpense.Labels)), @Html.Raw(Json.Serialize(Model.IncomeVsExpense.Values)));
     createPieChart("chart8", @Html.Raw(Json.Serialize(Model.IncomeCategory.Labels)), @Html.Raw(Json.Serialize(Model.IncomeCategory.Values)));
     createPieChart("chart9", @Html.Raw(Json.Serialize(Model.ExpenseCategory.Labels)), @Html.Raw(Json.Serialize(Model.ExpenseCategory.Values)));
+
+
+
+</script>
+<script>
+        const labels = @Html.Raw(Json.Serialize(ViewBag.RitualLabels));
+    const datasets = @Html.Raw(Json.Serialize(ViewBag.RitualDatasets));
+
+    const canvas = document.getElementById("ritualChart");
+    const noDataDiv = document.getElementById("ritualNoData");
+
+    // 🔥 CHECK NO DATA
+    let hasData = false;
+
+    if (datasets && datasets.length > 0) {
+        hasData = datasets.some(ds =>
+            ds.data && ds.data.some(v => v > 0)
+        );
+    }
+
+    // 🚫 IF NO DATA
+    if (!labels || labels.length === 0 || !hasData) {
+        canvas.style.display = "none";
+        noDataDiv.classList.remove("d-none");
+    }
+    else {
+        canvas.style.display = "block";
+        noDataDiv.classList.add("d-none");
+
+        new Chart(canvas, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: datasets.map((ds, i) => ({
+                    label: ds.label || "Team " + (i + 1),
+                    data: ds.data,
+                    borderWidth: 2,
+                    tension: 0.4,
+                    fill: false
+                }))
+            },
+            options: {
+                scales: {
+                    y: {
+                        min: 0,
+                        max: 100,
+                        ticks: {
+                            stepSize: 20,
+                            color: "#fff"
+                        }
+                    },
+                    x: {
+                        ticks: { color: "#fff" }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        labels: { color: "#fff" }
+                    }
+                }
+            }
+        });
+    }
+
 </script>

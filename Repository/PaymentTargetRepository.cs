@@ -23,10 +23,10 @@ namespace WEBIXAProduct.Repository
             {
                 string query = @"SELECT t.*, st.UserName, m.MonName, y.YearNo
                              FROM tblPaymentTarget t
-                             LEFT JOIN tblPaymentTeam st ON t.TeamID = st.TeamID
+                             LEFT JOIN tblSalesTeam st ON t.TeamID = st.TeamID
                              LEFT JOIN tblMonth m ON t.MonthID = m.MonthID
                              LEFT JOIN tblYear y ON t.YearID = y.YearID
-                             WHERE t.CustomerID = @CustomerID";
+                             WHERE t.CustomerID = @CustomerID AND st.TeamType = 'PaymentTeam'";
 
                 SqlCommand cmd = new SqlCommand(query, con);
                 cmd.Parameters.AddWithValue("@CustomerID", customerId);
@@ -58,10 +58,34 @@ namespace WEBIXAProduct.Repository
         {
             using (SqlConnection con = new SqlConnection(_con))
             {
+                con.Open();
+
+                // ✅ Step 1: Check duplicate
+                string checkQuery = @"SELECT COUNT(*) FROM tblPaymentTarget
+                              WHERE TeamID = @TeamID
+                              AND MonthID = @MonthID
+                              AND YearID = @YearID
+                              AND CustomerID = @CustomerID";
+
+                SqlCommand checkCmd = new SqlCommand(checkQuery, con);
+                checkCmd.Parameters.AddWithValue("@TeamID", model.TeamID);
+                checkCmd.Parameters.AddWithValue("@MonthID", model.MonthID);
+                checkCmd.Parameters.AddWithValue("@YearID", model.YearID);
+                checkCmd.Parameters.AddWithValue("@CustomerID", customerId);
+
+                int count = (int)checkCmd.ExecuteScalar();
+
+                if (count > 0)
+                {
+                    // ❌ Duplicate found
+                    return false;
+                }
+
+                // ✅ Step 2: Insert
                 string query = @"INSERT INTO tblPaymentTarget
-            (CustomerID, TeamID, MonthID, YearID, TargetAmount, Achieved, AchievedPer, TargetDate, IPAddress)
-            VALUES
-            (@CustomerID, @TeamID, @MonthID, @YearID, @TargetAmount, 0, 0, GETDATE(), @IPAddress)";
+        (CustomerID, TeamID, MonthID, YearID, TargetAmount, Achieved, AchievedPer, TargetDate, IPAddress)
+        VALUES
+        (@CustomerID, @TeamID, @MonthID, @YearID, @TargetAmount, 0, 0, GETDATE(), @IPAddress)";
 
                 SqlCommand cmd = new SqlCommand(query, con);
 
@@ -72,7 +96,6 @@ namespace WEBIXAProduct.Repository
                 cmd.Parameters.AddWithValue("@TargetAmount", model.TargetAmount);
                 cmd.Parameters.AddWithValue("@IPAddress", ip);
 
-                con.Open();
                 return cmd.ExecuteNonQuery() > 0;
             }
         }
@@ -85,7 +108,7 @@ namespace WEBIXAProduct.Repository
             using (SqlConnection con = new SqlConnection(_con))
             {
                 SqlCommand cmd = new SqlCommand(
-                    "SELECT TeamID, UserName FROM tblPaymentTeam WHERE CustomerID=@cid AND IsDeleted=0",
+                    "SELECT TeamID, UserName FROM tblSalesTeam WHERE CustomerID=@cid AND IsDeleted=0 AND TeamType = 'PaymentTeam'",
                     con);
 
                 cmd.Parameters.AddWithValue("@cid", customerId);

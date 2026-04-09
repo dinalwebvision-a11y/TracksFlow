@@ -1,0 +1,280 @@
+﻿ @model List<IncomeReportVM>
+@Html.Partial("_CustomerHeader")
+
+<body>
+
+    <main>
+        <div class="main">
+
+            <!-- HEADER -->
+            <div class="top-content">
+                <div class="top-header px-4 py-4">
+                    <h4 class="text-capitalize">Expense Report </h4>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb pt-3">
+                            <li class="breadcrumb-item">
+                                <a href="#" class="nav-link text-capitalize">Expense Report </a>
+                            </li>
+                            <li class="breadcrumb-item active text-white text-capitalize">
+                                List
+                            </li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+
+            <!-- CONTENT -->
+            <div class="container-fluid px-3 px-md-4 pb-4 admin-content">
+                <div class="row row-gap-3 mb-4">
+                    <div class="col-12">
+
+                        <div class="card p-3 bg-dark text-white border border-secondary border-opacity-25 mb-4">
+
+                            <h6>Expense Report </h6>
+
+                            <!-- SEARCH + ENTRIES -->
+                            <div class="d-flex justify-content-between my-3">
+                                <div>
+                                    <select id="entries"
+                                            class="form-select bg-dark text-white border-secondary border-opacity-25 shadow-none">
+                                        <option value="10">Show 10</option>
+                                        <option value="25">Show 25</option>
+                                        <option value="50">Show 50</option>
+                                        <option value="all">Show All</option>
+                                    </select>
+                                </div>
+
+                                <input type="text" id="search"
+                                       class="form-control bg-transparent border-secondary border-opacity-25 shadow-none text-white w-25"
+                                       placeholder="Search...">
+                            </div>
+                            @{
+                                DateTime today = DateTime.Today;
+
+                                DateTime firstDay = new DateTime(today.Year, today.Month, 1);
+                                DateTime lastDay = firstDay.AddMonths(1).AddDays(-1);
+
+                                var fromDate = ViewBag.FromDate != null
+                                ? (DateTime)ViewBag.FromDate
+                                : firstDay;
+
+                                var toDate = ViewBag.ToDate != null
+                                ? (DateTime)ViewBag.ToDate
+                                : lastDay;
+                            }
+                            <!-- FILTER -->
+                            <form method="get">
+                                <div class="row align-items-end mb-3">
+
+                                    <div class="col-md-3">
+                                        <label class="small">From Date</label>
+                                        <input type="date" name="fromDate"
+                                               value="@fromDate.ToString("yyyy-MM-dd")"
+                                               class="form-control bg-transparent text-white border-secondary" />
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <label class="small">To Date</label>
+                                        <input type="date" name="toDate"
+                                               value="@toDate.ToString("yyyy-MM-dd")"
+                                               class="form-control bg-transparent text-white border-secondary" />
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <label>Category</label>
+                                        <select name="typeId" class="form-control">
+                                            <option value="">All</option>
+                                            @foreach (var t in ViewBag.TypeList)
+                                            {
+                                                if (ViewBag.TypeID != null && ViewBag.TypeID == t.TypeID)
+                                                {
+                                                    <option value="@t.TypeID" selected>@t.TypeName</option>
+                                                }
+                                                else
+                                                {
+                                                    <option value="@t.TypeID">@t.TypeName</option>
+                                                }
+                                            }
+
+                                        </select>
+                                    </div>
+
+
+                                    <div class="col-md-3">
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="bi bi-filter"></i>
+                                        </button>
+
+                                        <a href="/AccountModuleReport/ExpenseReport" class="btn btn-secondary">
+                                            <i class="bi bi-x-circle"></i>
+                                        </a>
+                                    </div>
+
+                                </div>
+                            </form>
+
+                            <!-- TABLE -->
+                            <div class="table-responsive">
+
+                                <table class="table data-table table-bordered table-hover table-dark border-secondary border-opacity-25">
+
+                                    <thead>
+                                        <tr>
+                                            <th>#</th>
+
+                                            <th>Date</th>
+                                            <th>Category</th>
+                                            <th>Total Income</th>
+
+                                        </tr>
+                                    </thead>
+
+                                    <tbody>
+                                        @if (Model.Count > 0)
+                                        {
+                                            int i = 1;
+                                            decimal total = 0;
+
+                                            foreach (var item in Model)
+                                            {
+                                                total += item.TotalIncome;
+
+                                                <tr>
+                                                    <td>@i</td>
+                                                    <td>@item.LogDate.ToString("dd-MM-yyyy")</td>
+                                                    <td>@item.TypeName</td>
+                                                    <td class="text-success">@item.TotalIncome</td>
+
+                                                </tr>
+                                                i++;
+                                            }
+
+                                            <tr style="font-weight:bold;">
+                                                <td colspan="3">Total</td>
+                                                <td class="text-success fw-bold">@total</td>
+                                            </tr>
+                                        }
+                                        else
+                                        {
+                                            <tr>
+                                                <td colspan="5" class="text-center">No Data Found</td>
+                                            </tr>
+                                        }
+                                    </tbody>
+
+                                </table>
+                            </div>
+
+                            <!-- PAGINATION -->
+                            <div class="row row-gap-3 align-items-center mt-3">
+                                <div class="col-md-6">
+                                    <div id="info"></div>
+                                </div>
+                                <div class="col-md-6">
+                                    <ul class="pagination gap-1 d-flex justify-content-end" id="pagination"></ul>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+</body>
+
+<script>
+    let rowsPerPage = 10;
+    let currentPage = 1;
+
+    const table = document.querySelector(".data-table tbody");
+    const rows = Array.from(table.querySelectorAll("tr"));
+
+    const searchInput = document.getElementById("search");
+    const entriesSelect = document.getElementById("entries");
+    const pagination = document.getElementById("pagination");
+    const info = document.getElementById("info");
+
+    let filteredRows = [...rows];
+
+    function renderTable() {
+        table.innerHTML = "";
+
+        let start = (currentPage - 1) * rowsPerPage;
+        let end = rowsPerPage === "all" ? filteredRows.length : start + rowsPerPage;
+
+        let pageRows = rowsPerPage === "all"
+            ? filteredRows
+            : filteredRows.slice(start, end);
+
+        pageRows.forEach(row => table.appendChild(row));
+
+        updateInfo(start, end);
+        renderPagination();
+    }
+
+    function updateInfo(start, end) {
+        if (filteredRows.length === 0) {
+            info.innerHTML = "No entries found";
+            return;
+        }
+
+        info.innerHTML = `Showing ${start + 1} to ${Math.min(end, filteredRows.length)} of ${filteredRows.length} entries`;
+    }
+
+    function renderPagination() {
+        pagination.innerHTML = "";
+
+        if (rowsPerPage === "all") return;
+
+        let totalPages = Math.ceil(filteredRows.length / rowsPerPage);
+
+        pagination.innerHTML += `
+            <li class="page-item ${currentPage === 1 ? "disabled" : ""}">
+                <a class="page-link" href="#" onclick="changePage(${currentPage - 1})">Prev</a>
+            </li>`;
+
+        for (let i = 1; i <= totalPages; i++) {
+            pagination.innerHTML += `
+                <li class="page-item ${i === currentPage ? "active" : ""}">
+                    <a class="page-link" href="#" onclick="changePage(${i})">${i}</a>
+                </li>`;
+        }
+
+        pagination.innerHTML += `
+            <li class="page-item ${currentPage === totalPages ? "disabled" : ""}">
+                <a class="page-link" href="#" onclick="changePage(${currentPage + 1})">Next</a>
+            </li>`;
+    }
+
+    function changePage(page) {
+        let totalPages = Math.ceil(filteredRows.length / rowsPerPage);
+        if (page < 1 || page > totalPages) return;
+
+        currentPage = page;
+        renderTable();
+    }
+
+    searchInput.addEventListener("keyup", function () {
+        let value = this.value.toLowerCase();
+
+        filteredRows = rows.filter(row =>
+            row.innerText.toLowerCase().includes(value)
+        );
+
+        currentPage = 1;
+        renderTable();
+    });
+
+    entriesSelect.addEventListener("change", function () {
+        rowsPerPage = this.value === "all" ? "all" : parseInt(this.value);
+
+        currentPage = 1;
+        renderTable();
+    });
+
+    renderTable();
+</script>

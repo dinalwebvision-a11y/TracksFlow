@@ -1,4 +1,5 @@
 ﻿using Microsoft.Data.SqlClient;
+using Razorpay.Api;
 using WEBIXAProduct.Models;
 using WEBIXAProduct.Repository.IRepository;
 
@@ -12,7 +13,7 @@ namespace WEBIXAProduct.Repository
         {
             _con = configuration.GetConnectionString("CRMDatabase");
         }
-        public List<TypeModel> GetIncomeTypes()
+        public List<TypeModel> GetIncomeTypes(int customerId)
         {
             List<TypeModel> list = new List<TypeModel>();
 
@@ -20,9 +21,10 @@ namespace WEBIXAProduct.Repository
             {
                 string query = @"SELECT TypeID, TypeName 
                          FROM TblType 
-                         WHERE TypeMode = 'Income'";
+                         WHERE TypeMode = 'Income' AND CustomerID = @CustomerID";
 
                 SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.AddWithValue("@CustomerID", customerId);
 
                 con.Open();
                 SqlDataReader dr = cmd.ExecuteReader();
@@ -40,7 +42,7 @@ namespace WEBIXAProduct.Repository
             return list;
         }
 
-        public List<TypeModel> GetExpenseTypes()
+        public List<TypeModel> GetExpenseTypes(int customerId)
         {
             List<TypeModel> list = new List<TypeModel>();
 
@@ -48,9 +50,10 @@ namespace WEBIXAProduct.Repository
             {
                 string query = @"SELECT TypeID, TypeName 
                          FROM TblType 
-                         WHERE TypeMode = 'Expense'";
+                         WHERE TypeMode = 'Expense' AND CustomerID = @CustomerID";
 
                 SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.AddWithValue("@CustomerID", customerId);
 
                 con.Open();
                 SqlDataReader dr = cmd.ExecuteReader();
@@ -141,7 +144,7 @@ namespace WEBIXAProduct.Repository
         }
 
 
-        public List<AccountModel> GetIncomeAll()
+        public List<AccountModel> GetIncomeAll(int customerid)
         {
             List<AccountModel> list = new List<AccountModel>();
 
@@ -152,9 +155,11 @@ namespace WEBIXAProduct.Repository
             FROM TblAccount A
             INNER JOIN tblType T ON A.TypeID = T.TypeID
             WHERE T.TypeMode = 'Income'
+            AND A.CustomerID = @CustomerID
             ORDER BY A.LogID DESC";
 
                 SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.AddWithValue("@CustomerID", customerid);
 
                 con.Open();
                 SqlDataReader dr = cmd.ExecuteReader();
@@ -175,7 +180,7 @@ namespace WEBIXAProduct.Repository
             return list;
         }
 
-        public List<AccountModel> GetExpenseAll()
+        public List<AccountModel> GetExpenseAll(int customerid)
         {
             List<AccountModel> list = new List<AccountModel>();
 
@@ -186,9 +191,11 @@ namespace WEBIXAProduct.Repository
             FROM TblAccount A
             INNER JOIN tblType T ON A.TypeID = T.TypeID
             WHERE T.TypeMode = 'Expense'
+AND A.CustomerID = @CustomerID
             ORDER BY A.LogID DESC";
 
                 SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.AddWithValue("@CustomerID", customerid);
 
                 con.Open();
                 SqlDataReader dr = cmd.ExecuteReader();

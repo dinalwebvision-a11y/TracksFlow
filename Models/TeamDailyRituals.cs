@@ -74,6 +74,16 @@ namespace WEBIXAProduct.Models
         public bool IsCompleted { get; set; }
     }
 
+    public class TeamDailyRitual
+    {
+        public int LogID { get; set; }
+        public DateTime CreateDate { get; set; }
+        public int TeamID { get; set; }
+        public int CustomerID { get; set; }
+        public string Task { get; set; }
+        public bool IsDeleted { get; set; }
+    }
+
 }
 
 

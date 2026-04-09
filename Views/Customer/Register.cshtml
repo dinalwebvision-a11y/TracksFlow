@@ -15,11 +15,26 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
     <link rel="stylesheet" href="~/css/responsive.css">
     <link rel="stylesheet" href="~/css/admin.css">
+    <!-- CSS -->
+    
+    <style>
+        .select2-container--default .select2-selection--single {
+            background-color: transparent;
+            color: white;
+            border: 1px solid #6c757d;
+        }
+
+        .select2-dropdown {
+            background-color: #212529;
+            color: black;
+        }
+
+    </style>
 </head>
 
 <body>
 
-    <div class="theme-gradient d-flex justify-content-center align-items-center flex-column vh-100 px-3 p-3">
+    <div class="theme-gradient d-flex justify-content-center align-items-center flex-column min-vh-100 px-3 p-3">
         <div class="col-xl-6 card shadow-sm p-md-4">
             <div class="row align-items-center justify-content-center mx-auto">
                 <div class="col-md-6">
@@ -27,8 +42,51 @@
                 </div>
                 <div class="col-md-6">
                     <h3 class="mb-4 fw-semibold text-uppercase">
-                        sign in
+                        sign Up
                     </h3>
+                    <!-- 🔥 Show validation errors -->
+@*                     <div asp-validation-summary="All" class="text-danger"></div>
+ *@
+                    <!-- SUCCESS MESSAGE -->
+                    @if (TempData["Error"] != null)
+                    {
+                        <div id="successMessage"
+                             class="alert alert-danger text-center"
+                             style="position:fixed; top:20px; right:20px; z-index:9999; min-width:250px;">
+                            @TempData["Error"]
+                        </div>
+                    }
+
+                    @if (TempData["Success"] != null)
+                    {
+                        <div id="successMessage"
+                             class="alert alert-success text-center"
+                             style="position:fixed; top:20px; right:20px; z-index:9999; min-width:250px;">
+
+                            @TempData["Success"]
+                            <br />
+                            Redirecting in <strong id="countdown">5</strong> seconds...
+                        </div>
+
+                        <script>
+                            let seconds = 5;
+                            let countdownEl = document.getElementById("countdown");
+
+                            let interval = setInterval(function () {
+                                seconds--;
+                                countdownEl.innerText = seconds;
+
+                                if (seconds <= 0) {
+                                    clearInterval(interval);
+                                    window.location.href = '/Customer';
+                                }
+                            }, 1000);
+                        </script>
+                    }
+
+
+
+                    
                     <form method="post" asp-action="Register" asp-controller="Customer">
                         <div class="mb-3">
                             <label class="form-label text-secondary small">Name <span style="color:red">*</span></label>
@@ -46,36 +104,29 @@
                                    maxlength="10"
                                    minlength="10"
                                    pattern="[0-9]{10}"
+                                   onkeypress="return event.charCode >= 48 && event.charCode <= 57"
+                                   oninput="this.value = this.value.replace(/[^0-9]/g, '')"
                                    required>
                         </div>
 
-                        <div class="mb-3">
-                            <label class="form-label text-secondary small">Email ID <span style="color:red">*</span></label>
-                            <input type="email" name="EmailID" class="form-control shadow-none outline-none"
-                                   placeholder="Enter your Email ID" required>
-                        </div>
                         <div class="md-3">
-                            <label class="form-label text-secondary small">State <span style="color:red">*</span></label>
+                            <label class="form-label text-secondary small">State </label>
                             <select id="StateID" name="StateID"
-                                    class="form-control shadow-none outline-none" required>
-                                <option class="form-control shadow-none outline-none" value="">Select State</option>
+                                    class="form-control shadow-none outline-none select2" >
+                                <option value="">Select State</option>
 
                                 @foreach (var item in ViewBag.StateList)
                                 {
                                     <option value="@item.Value">@item.Text</option>
                                 }
                             </select>
+
                         </div>
 
                         <div class="mb-3">
-                            <label class="form-label text-secondary small">Company Name <span style="color:red">*</span></label>
-                            <input type="text" name="CompanyName" class="form-control shadow-none outline-none"
-                                   placeholder="Enter your Company Name" required>
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label text-secondary small">Office Address <span style="color:red">*</span></label>
-                            <input type="text" name="OfficeAddress" class="form-control shadow-none outline-none"
-                                   placeholder="Enter your Office Address" required>
+                            <label class="form-label text-secondary small">GST Number </label>
+                            <input type="text" name="GSTNumber" class="form-control shadow-none outline-none"
+                                   placeholder="Enter your GST Number" >
                         </div>
                         <div class="mb-3">
                             <label class="form-label text-secondary small">Password <span style="color:red">*</span></label>
@@ -95,15 +146,17 @@
                             </a>
                         </div> *@
                         <button type="submit" class="btn btn-success w-100 mb-3">
-                            Sign In
+                            Sign Up
                         </button>
 
-                        @* <p class="small text-muted">
-                            Don't have an account?
-                            <a href="#" class="text-primary text-decoration-none fw-medium">
-                                Create an Account
+                        <p class="small text-muted">
+                            Already have an account?
+                            <a asp-area="" asp-action="login" asp-controller="Customer"
+                               class="text-primary text-decoration-none fw-medium">
+                                Sign In
                             </a>
-                        </p> *@
+                        </p>
+
                     </form>
                 </div>
             </div>
@@ -117,8 +170,26 @@
 </body>
 
 </html>
+<!-- jQuery FIRST -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!-- Select2 CSS -->
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+
+<!-- Select2 JS -->
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
 <script>
     document.querySelector('input[name="MobileNumber"]').addEventListener("input", function () {
         this.value = this.value.replace(/[^0-9]/g, '');
+    });
+</script>
+<script>
+    $(document).ready(function () {
+        $('#StateID').select2({
+            placeholder: "Select State",
+            allowClear: true,
+            width: '100%'
+        });
     });
 </script>

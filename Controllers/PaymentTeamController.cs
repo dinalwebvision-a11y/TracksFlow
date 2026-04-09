@@ -32,7 +32,13 @@ namespace WEBIXAProduct.Controllers
             }
             else
             {
-                _repo.Insert(model, customerId);   // ✅ INSERT
+                string result = _repo.Insert(model, customerId);
+
+                if (result == "Mobile number already in use")
+                {
+                    TempData["Error"] = result;
+                    return RedirectToAction("PaymentTeam");
+                }
                 TempData["Success"] = "Added Successfully";
             }
 

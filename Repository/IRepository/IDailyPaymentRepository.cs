@@ -6,7 +6,7 @@ namespace WEBIXAProduct.Repository.IRepository
     {
 
         bool Insert(PaymentLog model);
-        List<PaymentLog> GetAll();
+        List<PaymentLog> GetAll(int teamId);
         PaymentVM GetCurrentMonthTarget(int teamId);
     }
 }

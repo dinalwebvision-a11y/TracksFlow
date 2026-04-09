@@ -19,23 +19,46 @@ namespace WEBIXAProduct.Controllers
         public IActionResult PartnerAddCustomer()
         {
             ViewBag.StateList = _repo.GetStates();
-            return View();
+            int partnerId = HttpContext.Session.GetInt32("PartnerID") ?? 0;
+
+            if (partnerId == 0)
+                return RedirectToAction("Login", "Account");
+
+            CustomerPageVM vm = new CustomerPageVM
+            {
+                Customer = new Customer(),
+                CustomerList = _repo.GetCustomersByPartner(partnerId)
+            };
+
+            return View(vm);
+
         }
 
         // 🔹 POST: Add Customer
         [HttpPost]
-        public IActionResult PartnerAddCustomer(Customer model)
+        public IActionResult PartnerAddCustomer(CustomerPageVM vm)
         {
-            
-                _repo.Insert(model);
+            int partnerId = HttpContext.Session.GetInt32("PartnerID") ?? 0;
+
+
+            if (partnerId == 0)
+                return RedirectToAction("Login", "Account");
+
+            _repo.Insert(vm.Customer, partnerId);
             ViewBag.StateList = _repo.GetStates();
+
             TempData["Success"] = "Customer Add Successfully ";
 
-            return RedirectToAction("PartnerAddCustomer");
-            
+            // reload list after insert
+            vm.CustomerList = _repo.GetCustomersByPartner(partnerId);
 
-            //ViewBag.StateList = _repo.GetStates();
-            //return View(model);
+            // clear form
+            vm.Customer = new Customer();
+
+
+            return RedirectToAction("PartnerAddCustomer");
+
+
         }
 
     }

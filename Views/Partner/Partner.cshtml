@@ -30,7 +30,30 @@
                 }, 5000);
             </script>
 
-            <div class="container-fluid px-3 px-md-4 pb-4 admin-content">
+
+            <!-- Error MESSAGE -->
+            @if (TempData["Error"] != null)
+            {
+                <div id="successMessage"
+                     class="alert alert-danger text-center"
+                     style="position:fixed; top:20px; right:20px; z-index:9999; min-width:250px;">
+                    @TempData["Error"]
+                </div>
+            }
+
+            <script>
+                setTimeout(function () {
+                    var msg = document.getElementById("successMessage");
+                    if (msg) {
+                        msg.style.transition = "opacity 0.5s";
+                        msg.style.opacity = "0";
+                        setTimeout(() => msg.remove(), 500);
+                    }
+                }, 5000);
+            </script>
+
+
+            <div class="container-fluid px-3 px-md-4 pb-4 form-content">
                 <div class="row">
                     <div class="col-xl-6">
                         <button class="btn btn-success mb-3" onclick="showAddForm()">
@@ -66,6 +89,8 @@
                                                minlength="10"
                                                pattern="[0-9]{10}"
                                                class="form-control text-white bg-transparent border-white border-opacity-25 outline-none shadow-none"
+                                               onkeypress="return event.charCode >= 48 && event.charCode <= 57"
+                                               oninput="this.value = this.value.replace(/[^0-9]/g, '')"
                                                placeholder="Enter 10-digit mobile number"
                                                title="Mobile number must be exactly 10 digits"
                                                required />
@@ -163,7 +188,9 @@
                                 <table class="table data-table table-bordered table-hover table-dark border-secondary border-opacity-25">
 
                             <thead>
-                                <tr>
+                                        <tr>
+                                            <th>#</th> <!-- ✅ NEW -->
+
                                     <th>Name</th>
                                     <th>Mobile</th>
                                     <th>Email</th>
@@ -180,9 +207,15 @@
                             </thead>
 
                             <tbody>
+                                        @{
+                                            int i = 1;
+                                        }
+
                                 @foreach (var item in Model)
                                 {
-                                    <tr>
+                                            <tr>
+                                                <td>@i</td> <!-- ✅ SERIAL NUMBER -->
+
                                         <td>@item.PartnerName</td>
                                         <td>@item.MobileNumber</td>
                                         <td>@item.EmailID</td>
@@ -199,6 +232,8 @@
                                             <button class="btn btn-danger btn-sm" onclick="confirmDelete(@item.PartnerID)">Delete</button>
                                         </td>
                                     </tr>
+                                            i++;
+
                                 }
                             </tbody>
 

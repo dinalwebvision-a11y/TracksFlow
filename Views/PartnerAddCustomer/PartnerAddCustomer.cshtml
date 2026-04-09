@@ -1,4 +1,4 @@
-﻿@model Customer
+﻿@model CustomerPageVM
 @Html.Partial("_PartnerHeader")
 <!-- Select2 CSS -->
 <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
@@ -11,23 +11,23 @@
 
 <style>
     .select2-container--default .select2-selection--single {
-        background-color: #212529;
-        color: white;
-        border: 1px solid #6c757d;
-        height: 38px;
+    background-color: #212529;
+    color: white;
+    border: 1px solid #6c757d;
+    height: 38px;
     }
 
     .select2-selection__rendered {
-        color: white !important;
+    color: white !important;
     }
 
     .select2-dropdown {
-        background-color: #212529;
-        color: white;
+    background-color: #212529;
+    color: white;
     }
 
     .select2-results__option {
-        color: white;
+    color: white;
     }
 </style>
 <body>
@@ -55,42 +55,42 @@
             @if (TempData["Success"] != null)
             {
                 <div id="successMessage"
-                     class="alert alert-success text-center"
-                     style="position:fixed; top:20px; right:20px; z-index:9999;">
+                class="alert alert-success text-center"
+                style="position:fixed; top:20px; right:20px; z-index:9999;">
                     @TempData["Success"]
                 </div>
             }
 
             <script>
                 setTimeout(function () {
-                    var msg = document.getElementById("successMessage");
-                    if (msg) {
-                        msg.style.opacity = "0";
-                        setTimeout(() => msg.remove(), 500);
-                    }
+                var msg = document.getElementById("successMessage");
+                if (msg) {
+                msg.style.opacity = "0";
+                setTimeout(() => msg.remove(), 500);
+                }
                 }, 5000);
             </script>
 
             <!-- FORM -->
-            <div class="container-fluid px-3 px-md-4 pb-4 admin-content">
+            <div class="container-fluid px-3 px-md-4 pb-4 form-content">
                 <div class="row">
                     <div class="col-xl-6">
 
                         <div id="formCard"
-                             class="card bg-dark text-white border border-secondary mb-5"
-                             >
+                        class="card bg-dark text-white border border-secondary mb-5"
+                        >
 
                             <h6 class="p-3 border-bottom">Add Customer</h6>
 
                             <form asp-action="PartnerAddCustomer" method="post" class="p-3">
 
-                                <input type="hidden" asp-for="CustomerID" id="CustomerID" />
+                                <input type="hidden" asp-for="Customer.CustomerID" id="CustomerID" />
 
                                 <div class="row">
                                     <style>
                                         .required {
-                                            color: red;
-                                            margin-left: 2px;
+                                        color: red;
+                                        margin-left: 2px;
                                         }
                                     </style>
 
@@ -98,29 +98,32 @@
 
                                     <div class="col-md-6 mb-3">
                                         <label>Customer Name <span style="color:red;">*</span></label>
-                                        <input type="text" asp-for="CustomerName"
-                                               class="form-control bg-transparent text-white border-secondary" required />
+                                        <input type="text" asp-for="Customer.CustomerName"
+                                        class="form-control bg-transparent text-white border-secondary" required />
                                     </div>
 
                                     <div class="col-md-6 mb-3">
                                         <label>Mobile <span style="color:red;">*</span></label>
-                                        <input type="text" asp-for="MobileNumber"
-                                               maxlength="10" pattern="[0-9]{10}"
-                                               class="form-control bg-transparent text-white border-secondary" required />
+                                        <input type="text" asp-for="Customer.MobileNumber"
+                                        maxlength="10" pattern="[0-9]{10}"
+                                        onkeypress="return event.charCode >= 48 && event.charCode <= 57"
+                                        oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+
+                                        class="form-control bg-transparent text-white border-secondary" required />
                                     </div>
 
                                     <div class="col-md-6 mb-3">
-                                        <label>Email <span style="color:red;">*</span></label>
-                                        <input type="email" asp-for="EmailID"
-                                               class="form-control bg-transparent text-white border-secondary" />
+                                        <label>Email </label>
+                                        <input type="email" asp-for="Customer.EmailID"
+                                        class="form-control bg-transparent text-white border-secondary" />
                                     </div>
 
 
                                     <!-- ✅ State Dropdown -->
                                     <div class="col-md-6 mb-3">
                                         <label>State <span style="color:red;">*</span></label>
-                                        <select asp-for="StateID"
-                                                class="form-select select2 bg-transparent  bg-dark text-white border-secondary" required>
+                                        <select asp-for="Customer.StateID"
+                                        class="form-select select2 bg-transparent  bg-dark text-white border-secondary" required>
                                             <option value="">-- Select State --</option>
                                             @foreach (var s in ViewBag.StateList)
                                             {
@@ -131,41 +134,41 @@
 
                                     <div class="col-md-6 mb-3">
                                         <label>Company Name <span style="color:red;">*</span></label>
-                                        <input type="text" asp-for="CompanyName"
-                                               class="form-control bg-transparent text-white border-secondary" />
+                                        <input type="text" asp-for="Customer.CompanyName"
+                                        class="form-control bg-transparent text-white border-secondary" />
                                     </div>
-                                    
+
                                     <div class="col-md-6 mb-3">
                                         <label>Office Address <span style="color:red;">*</span></label>
-                                        <input type="text" asp-for="OfficeAddress"
-                                               class="form-control bg-transparent text-white border-secondary" />
+                                        <input type="text" asp-for="Customer.OfficeAddress"
+                                        class="form-control bg-transparent text-white border-secondary" />
                                     </div>
 
 
 
                                     <div class="col-md-6 mb-3">
                                         <label>DOB </label>
-                                        <input type="date" asp-for="DOB"
-                                               class="form-control bg-transparent text-white border-secondary" />
+                                        <input type="date" asp-for="Customer.DOB"
+                                        class="form-control bg-transparent text-white border-secondary" />
                                     </div>
 
 
                                     <div class="col-md-6 mb-3">
                                         <label>GST Number</label>
-                                        <input type="text" asp-for="GSTNumber"
-                                               class="form-control bg-transparent text-white border-secondary" />
+                                        <input type="text" asp-for="Customer.GSTNumber"
+                                        class="form-control bg-transparent text-white border-secondary" />
                                     </div>
-                                    
+
                                     <div class="col-md-6 mb-3">
                                         <label>Home Address </label>
-                                        <input type="text" asp-for="HomeAddress"
-                                               class="form-control bg-transparent text-white border-secondary" />
+                                        <input type="text" asp-for="Customer.HomeAddress"
+                                        class="form-control bg-transparent text-white border-secondary" />
                                     </div>
 
                                     <div class="col-md-6 mb-3">
                                         <label>Password <span style="color:red;">*</span></label>
-                                        <input type="password" asp-for="UserPassword"
-                                               class="form-control bg-transparent text-white border-secondary" required />
+                                        <input type="password" asp-for="Customer.UserPassword"
+                                        class="form-control bg-transparent text-white border-secondary" required />
                                     </div>
 
                                 </div>
@@ -179,11 +182,191 @@
                 </div>
             </div>
 
+            <!-- TABLE -->
+            <div class="container-fluid px-3 px-md-4 pb-4 admin-content">
+                <div class="card p-3 bg-dark text-white border border-secondary">
+
+                    <h6>Customer List</h6>
+
+                    <div class="d-flex justify-content-between my-3">
+                        <div>
+                            <select id="entries"
+                            class="form-select bg-dark text-white border-secondary border-opacity-25 shadow-none">
+                                <option value="10">Show 10</option>
+                                <option value="25">Show 25</option>
+                                <option value="50">Show 50</option>
+                                <option value="all">Show All</option>
+                            </select>
+                        </div>
+                        <input type="text" id="search"
+                        class="form-control bg-transparent border-secondary border-opacity-25 shadow-none text-white w-25"
+                        placeholder="Search...">
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table data-table table-dark table-bordered table-hover">
+
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Name</th>
+                                    <th>Mobile</th>
+                                    <th>Email</th>
+                                    <th>Company</th>
+                                    <th>Register Date</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                @{
+                                    int i = 1;
+                                }
+                                @if (Model.CustomerList != null && Model.CustomerList.Count > 0)
+                                {
+                                    foreach (var item in Model.CustomerList)
+                                    {
+                                        <tr>
+                                            <td>@i</td>
+                                            <td>@item.CustomerName</td>
+                                            <td>@item.MobileNumber</td>
+                                            <td>@item.EmailID</td>
+                                            <td>@item.CompanyName</td>
+                                            <td>@item.RegisterDate.ToString("dd-MM-yyyy")</td>
+
+                                        </tr>
+                                        i++;
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="6" class="text-center">No Data Found</td>
+                                    </tr>
+                                }
+
+
+                            </tbody>
+
+                        </table>
+                    </div>
+
+                    <div class="row row-gap-3 align-items-center mt-3">
+                        <div class="col-md-6">
+                            <div id="info"></div>
+                        </div>
+                        <div class="col-md-6">
+                            <ul class="pagination gap-1 d-flex justify-content-end" id="pagination"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             
         </div>
     </main>
 </body>
 
+<script>
+    let rowsPerPage = 10;
+    let currentPage = 1;
+
+    const table = document.querySelector(".data-table tbody");
+    const rows = Array.from(table.querySelectorAll("tr"));
+
+    const searchInput = document.getElementById("search");
+    const entriesSelect = document.getElementById("entries");
+    const pagination = document.getElementById("pagination");
+    const info = document.getElementById("info");
+
+    let filteredRows = [...rows];
+
+    // ===== RENDER TABLE =====
+    function renderTable() {
+        table.innerHTML = "";
+
+        let start = (currentPage - 1) * rowsPerPage;
+        let end = rowsPerPage === "all" ? filteredRows.length : start + rowsPerPage;
+
+        let pageRows = rowsPerPage === "all"
+            ? filteredRows
+            : filteredRows.slice(start, end);
+
+        pageRows.forEach(row => table.appendChild(row));
+
+        updateInfo(start, end);
+        renderPagination();
+    }
+
+    // ===== INFO =====
+    function updateInfo(start, end) {
+        if (filteredRows.length === 0) {
+            info.innerHTML = "No entries found";
+            return;
+        }
+
+        info.innerHTML = `Showing ${start + 1} to ${Math.min(end, filteredRows.length)} of ${filteredRows.length} entries`;
+    }
+
+    // ===== PAGINATION =====
+    function renderPagination() {
+        pagination.innerHTML = "";
+
+        if (rowsPerPage === "all") return;
+
+        let totalPages = Math.ceil(filteredRows.length / rowsPerPage);
+
+        // Previous
+        pagination.innerHTML += `
+            <li class="page-item ${currentPage === 1 ? "disabled" : ""}">
+                <a class="page-link" href="#" onclick="changePage(${currentPage - 1})">Prev</a>
+            </li>`;
+
+        // Pages
+        for (let i = 1; i <= totalPages; i++) {
+            pagination.innerHTML += `
+                <li class="page-item ${i === currentPage ? "active" : ""}">
+                    <a class="page-link" href="#" onclick="changePage(${i})">${i}</a>
+                </li>`;
+        }
+
+        // Next
+        pagination.innerHTML += `
+            <li class="page-item ${currentPage === totalPages ? "disabled" : ""}">
+                <a class="page-link" href="#" onclick="changePage(${currentPage + 1})">Next</a>
+            </li>`;
+    }
+
+    // ===== CHANGE PAGE =====
+    function changePage(page) {
+        let totalPages = Math.ceil(filteredRows.length / rowsPerPage);
+        if (page < 1 || page > totalPages) return;
+
+        currentPage = page;
+        renderTable();
+    }
+
+    // ===== SEARCH =====
+    searchInput.addEventListener("keyup", function () {
+        let value = this.value.toLowerCase();
+
+        filteredRows = rows.filter(row =>
+            row.innerText.toLowerCase().includes(value)
+        );
+
+        currentPage = 1;
+        renderTable();
+    });
+
+    // ===== ENTRIES =====
+    entriesSelect.addEventListener("change", function () {
+        rowsPerPage = this.value === "all" ? "all" : parseInt(this.value);
+
+        currentPage = 1;
+        renderTable();
+    });
+
+    // ===== INIT =====
+    renderTable();
+</script>
 
 <script>
     $(document).ready(function () {

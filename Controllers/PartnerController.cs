@@ -21,7 +21,13 @@ namespace WEBIXAProduct.Controllers
         [HttpPost]
         public IActionResult Save(Partner p)
         {
-            _repo.Save(p);
+            string result = _repo.Save(p);
+
+            if (result == "Mobile number already in use")
+            {
+                TempData["Error"] = result;
+                return RedirectToAction("Partner");
+            }
 
             TempData["Success"] = p.PartnerID == 0
                 ? "Partner added successfully!"
@@ -29,6 +35,7 @@ namespace WEBIXAProduct.Controllers
 
             return RedirectToAction("Partner");
         }
+
 
         public IActionResult Edit(int id)
         {

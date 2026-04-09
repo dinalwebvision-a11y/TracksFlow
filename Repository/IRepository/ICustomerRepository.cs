@@ -16,6 +16,12 @@ namespace WEBIXAProduct.Repository.IRepository
         decimal GetTotalTarget(int customerId);
         decimal GetTotalAchieved(int customerId);
         decimal GetTotalSales(int customerId);
+        SalesChartVM GetDashboardSummary(int customerId);
+        decimal GetTotalSalesAmount(int customerId);
+        decimal GetTotalPaymentCollection(int customerId);
+        decimal GetTodaySales(int customerId);
+        decimal GetThisMonthTarget(int customerId);
+        decimal GetThisMonthAchieved(int customerId);
 
         //---payment -----
 
@@ -34,11 +40,25 @@ namespace WEBIXAProduct.Repository.IRepository
         AccountentryVM GetExpenseCategoryWise(int customerId);
         decimal GetTotalIncome(int customerId);
         decimal GetTotalExpense(int customerId);
+        decimal GetCurrentMonthIncome(int customerId);
+        decimal GetCurrentMonthExpense(int customerId);
 
+        //payment module 
+        decimal GetTodayPayment(int customerId);
+        decimal GetThisMonthPaymentTarget(int customerId);
+        decimal GetThisMonthTargetAchieved(int customerId);
+
+        List<DRSummaryTeamVM> GetCurrentMonthSummary(int teamId);
         // Pring Page 
         List<Module> GetModules();
 
+        List<ModuleVM> GetModulesWithFeatures();
+
         void ActivateModule(int customerId, int moduleId, string plan, string orderId, string paymentId, string ipAddress);
         List<int> GetCustomerModules(int customerId);
+
+        // Rituals chart
+
+        List<TeamRitualChartVM> GetTeamDailyRitualChart(int customerId);
     }
 }

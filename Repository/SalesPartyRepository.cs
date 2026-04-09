@@ -13,13 +13,38 @@ namespace WEBIXAProduct.Repository
             _con = configuration.GetConnectionString("CRMDatabase");
         }
 
-        public List<SalesParty> GetAll()
+        public int GetCustomerIdByTeam(int teamId)
+        {
+            using (SqlConnection con = new SqlConnection(_con))
+            {
+                string query = "SELECT CustomerID FROM tblSalesTeam WHERE TeamID = @TeamID";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.AddWithValue("@TeamID", teamId);
+
+                con.Open();
+                object result = cmd.ExecuteScalar();
+
+                return result != null ? Convert.ToInt32(result) : 0;
+            }
+        }
+
+        public List<SalesParty> GetByCustomer(int customerId)
         {
             List<SalesParty> list = new List<SalesParty>();
 
             using (SqlConnection con = new SqlConnection(_con))
             {
-                SqlCommand cmd = new SqlCommand("SELECT * FROM tblSalesParty WHERE IsDisable = 0 ORDER BY PartyName ASC", con);
+                string query = @"
+        SELECT * 
+        FROM tblSalesParty 
+        WHERE IsDisable = 0 
+        AND CustomerID = @CustomerID
+        ORDER BY PartyName ASC";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.AddWithValue("@CustomerID", customerId);
+
                 con.Open();
 
                 SqlDataReader dr = cmd.ExecuteReader();
@@ -45,6 +70,91 @@ namespace WEBIXAProduct.Repository
 
             return list;
         }
+
+        public List<SalesParty> GetByTeamCustomer(int customerId)
+        {
+            List<SalesParty> list = new List<SalesParty>();
+
+            using (SqlConnection con = new SqlConnection(_con))
+            {
+                string query = @"
+        SELECT * 
+        FROM tblSalesParty 
+        WHERE IsDisable = 0 
+        AND CustomerID = @CustomerID
+        ORDER BY PartyName ASC";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.AddWithValue("@CustomerID", customerId);
+
+                con.Open();
+
+                SqlDataReader dr = cmd.ExecuteReader();
+                while (dr.Read())
+                {
+                    list.Add(new SalesParty
+                    {
+                        PartyID = Convert.ToInt32(dr["PartyID"]),
+                        PartyName = dr["PartyName"].ToString(),
+                        MobileNumber = dr["MobileNumber"].ToString(),
+                        EmailID = dr["EmailID"].ToString(),
+                        CompanyName = dr["CompanyName"].ToString(),
+                        GSTNumber = dr["GSTNumber"].ToString(),
+                        DOB = dr["DOB"] as DateTime?,
+                        OfficeAddress = dr["OfficeAddress"].ToString(),
+                        TotalBusiness = dr["TotalBusiness"] as decimal?,
+                        TotalOutstanding = dr["TotalOutstanding"] as decimal?,
+                        TotalBalance = dr["TotalBalance"] as decimal?,
+                        IsDisable = Convert.ToBoolean(dr["IsDisable"])
+                    });
+                }
+            }
+
+            return list;
+        }
+
+
+        public List<SalesParty> GetAll()
+        {
+            List<SalesParty> list = new List<SalesParty>();
+
+            using (SqlConnection con = new SqlConnection(_con))
+            {
+                string query = @"
+        SELECT * 
+        FROM tblSalesParty 
+        WHERE IsDisable = 0 
+        
+        ORDER BY PartyName ASC";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+
+                con.Open();
+
+                SqlDataReader dr = cmd.ExecuteReader();
+                while (dr.Read())
+                {
+                    list.Add(new SalesParty
+                    {
+                        PartyID = Convert.ToInt32(dr["PartyID"]),
+                        PartyName = dr["PartyName"].ToString(),
+                        MobileNumber = dr["MobileNumber"].ToString(),
+                        EmailID = dr["EmailID"].ToString(),
+                        CompanyName = dr["CompanyName"].ToString(),
+                        GSTNumber = dr["GSTNumber"].ToString(),
+                        DOB = dr["DOB"] as DateTime?,
+                        OfficeAddress = dr["OfficeAddress"].ToString(),
+                        TotalBusiness = dr["TotalBusiness"] as decimal?,
+                        TotalOutstanding = dr["TotalOutstanding"] as decimal?,
+                        TotalBalance = dr["TotalBalance"] as decimal?,
+                        IsDisable = Convert.ToBoolean(dr["IsDisable"])
+                    });
+                }
+            }
+
+            return list;
+        }
+
 
         public SalesParty GetById(int id)
         {
@@ -80,10 +190,10 @@ namespace WEBIXAProduct.Repository
             {
                 string query = @"INSERT INTO tblSalesParty
             (PartyName, MobileNumber, EmailID, CompanyName, GSTNumber, DOB, OfficeAddress,
-             TotalBusiness, TotalOutstanding, TotalBalance, IsDisable)
+             TotalBusiness, TotalOutstanding, TotalBalance, IsDisable, CustomerID)
             VALUES
             (@PartyName, @MobileNumber, @EmailID, @CompanyName, @GSTNumber, @DOB, @OfficeAddress,
-             0, 0, 0, 0)";
+             0, 0, 0, 0, @CustomerID)";
 
                 SqlCommand cmd = new SqlCommand(query, con);
 
@@ -94,6 +204,7 @@ namespace WEBIXAProduct.Repository
                 cmd.Parameters.AddWithValue("@GSTNumber", model.GSTNumber ?? "");
                 cmd.Parameters.AddWithValue("@DOB", (object)model.DOB ?? DBNull.Value);
                 cmd.Parameters.AddWithValue("@OfficeAddress", model.OfficeAddress ?? "");
+                cmd.Parameters.AddWithValue("@CustomerID", model.CustomerID);
 
                 con.Open();
                 return cmd.ExecuteNonQuery() > 0;
@@ -134,10 +245,25 @@ namespace WEBIXAProduct.Repository
         {
             using (SqlConnection con = new SqlConnection(_con))
             {
-                SqlCommand cmd = new SqlCommand("DELETE FROM tblSalesParty WHERE PartyID=@id", con);
+                con.Open();
+
+                // Check reference
+                SqlCommand checkCmd = new SqlCommand(
+                    "SELECT COUNT(*) FROM tblDailySales WHERE PartyID=@id", con);
+                checkCmd.Parameters.AddWithValue("@id", id);
+
+                int count = (int)checkCmd.ExecuteScalar();
+
+                if (count > 0)
+                {
+                    throw new Exception("Cannot delete. This party is used in Daily Sales.");
+                }
+
+                // Delete if safe
+                SqlCommand cmd = new SqlCommand(
+                    "DELETE FROM tblSalesParty WHERE PartyID=@id", con);
                 cmd.Parameters.AddWithValue("@id", id);
 
-                con.Open();
                 return cmd.ExecuteNonQuery() > 0;
             }
         }

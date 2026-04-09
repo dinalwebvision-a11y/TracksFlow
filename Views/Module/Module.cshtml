@@ -44,7 +44,7 @@
                 }, 5000);
             </script>
 
-            <div class="container-fluid px-3 px-md-4 pb-4 admin-content">
+            <div class="container-fluid px-3 px-md-4 pb-4 form-content">
                 <div class="row">
                     <div class="col-xl-6">
                         <button class="btn btn-success mb-3" onclick="showAddForm()">
@@ -125,7 +125,9 @@
                                 <table class="table data-table table-bordered table-hover table-dark border-secondary border-opacity-25">
 
                             <thead>
-                                <tr>
+                                        <tr>
+                                            <th>#</th> <!-- ✅ NEW -->
+
                                     <th>Name</th>
                                     <th>Price</th>
                                     <th>Action</th>
@@ -133,9 +135,15 @@
                             </thead>
 
                             <tbody>
+                                        @{
+                                            int i = 1;
+                                        }
+
                                 @foreach (var item in Model)
                                 {
-                                    <tr>
+                                            <tr>
+                                                <td>@i</td> <!-- ✅ SERIAL NUMBER -->
+
                                         <td>@item.ModuleName</td>
                                         <td>@item.Price</td>
                                        
@@ -151,6 +159,8 @@
                                             </button>
                                         </td>
                                     </tr>
+                                            i++;
+
                                 }
                             </tbody>
 

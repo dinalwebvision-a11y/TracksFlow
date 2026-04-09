@@ -17,12 +17,14 @@ namespace WEBIXAProduct.Controllers
         {
             int customerId = HttpContext.Session.GetInt32("CustomerID") ?? 0;
 
+            //_repo.InsertDailyTasks(customerId); // 🔥 FIXED
+
             DailyRitualsVM vm = new DailyRitualsVM();
-            vm.RitualList = _repo.GetByCustomer(customerId); // ✅ FILTERED
-            _repo.InsertDailyTasks();
+            vm.RitualList = _repo.GetAll(customerId);
 
             return View(vm);
         }
+
 
         [HttpPost]
         public IActionResult Save(DailyRitualsVM model)
@@ -52,7 +54,7 @@ namespace WEBIXAProduct.Controllers
         public IActionResult Delete(int id)
         {
             _repo.Delete(id);
-            TempData["Success"] = "Module deleted successfully!";
+            TempData["Success"] = " deleted successfully!";
             return RedirectToAction("DailyRituals");
         }
 
@@ -61,6 +63,27 @@ namespace WEBIXAProduct.Controllers
         {
             _repo.UpdateTaskStatus(model.LogID, model.IsCompleted);
             return Json(new { success = true });
+        }
+
+        public IActionResult MyProductivity(DateTime? selectedDate)
+        {
+            int customerId = HttpContext.Session.GetInt32("CustomerID") ?? 0;
+
+            DateTime date = selectedDate ?? DateTime.Today;
+
+            // 🔥 Insert ONLY for today
+            if (date.Date == DateTime.Today)
+            {
+                _repo.InsertDailyTasks(customerId, date);
+            }
+
+            DailyRitualsVM vm = new DailyRitualsVM
+            {
+                SelectedDate = date,
+                RitualList = _repo.GetTasksByDate(customerId, date)
+            };
+
+            return View(vm);
         }
 
     }
