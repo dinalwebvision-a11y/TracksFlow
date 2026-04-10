@@ -14,7 +14,7 @@ namespace WEBIXAProduct.Controllers
         }
         public IActionResult TeamAddSalesParty()
         {
-            string username = HttpContext.Session.GetString("UserName");
+            string username = HttpContext.Session.GetString("Name");
             //ViewBag.PartyList = _repo.GetPartyByUser(username);
 
             //var list = _repo.GetAll();
@@ -30,7 +30,7 @@ namespace WEBIXAProduct.Controllers
             model.CustomerID = _repo.GetCustomerIdByTeam(teamId);
 
             // created by team member name
-            model.CreatedBy = HttpContext.Session.GetString("UserName");
+            model.CreatedBy = HttpContext.Session.GetString("Name");
 
             _repo.Insert(model);
             TempData["Success"] = "Sales Party added successfully!";

@@ -31,7 +31,7 @@ namespace WEBIXAProduct.Repository
                 t.TargetDate,
                 t.IPAddress,
 
-                tm.UserName,
+                tm.Name,
                 m.MonName,
                 y.YearNo
 
@@ -55,7 +55,7 @@ namespace WEBIXAProduct.Repository
                 }
 
 
-                query += " ORDER BY t.AchievedPer DESC, tm.UserName";
+                query += " ORDER BY t.AchievedPer DESC, tm.Name";
 
                 SqlCommand cmd = new SqlCommand(query, con);
 
@@ -87,7 +87,7 @@ namespace WEBIXAProduct.Repository
                     t.IPAddress = dr["IPAddress"].ToString();
 
                     // 🔽 DISPLAY FIELDS
-                    t.UserName = dr["UserName"] != DBNull.Value ? dr["UserName"].ToString() : "";
+                    t.UserName = dr["Name"] != DBNull.Value ? dr["Name"].ToString() : "";
                     t.MonthName = dr["MonName"] != DBNull.Value ? dr["MonName"].ToString() : "";
                     t.YearNo = dr["YearNo"] != DBNull.Value ? dr["YearNo"].ToString() : "";
 
@@ -110,7 +110,7 @@ namespace WEBIXAProduct.Repository
                 string query = @"
             SELECT 
                 t.TeamID,
-                t.UserName AS TeamName,
+                t.Name AS TeamName,
                 ISNULL(SUM(s.SalesAmount), 0) AS TotalSales
 
             FROM tblSalesTeam t
@@ -123,8 +123,8 @@ namespace WEBIXAProduct.Repository
             WHERE t.CustomerID = @CustomerID
                 AND t.TeamType = 'SalesTeam'
 
-            GROUP BY t.TeamID, t.UserName
-            ORDER BY TotalSales DESC, t.UserName";
+            GROUP BY t.TeamID, t.Name
+            ORDER BY TotalSales DESC, t.Name";
 
                 SqlCommand cmd = new SqlCommand(query, con);
 

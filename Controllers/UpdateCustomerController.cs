@@ -29,18 +29,15 @@ namespace WEBIXAProduct.Controllers
         [HttpPost]
         public IActionResult UpdateProfile(Customer model)
         {
-            if (ModelState.IsValid)
-            {
+            
                 _repo.UpdateCustomer(model);
                 TempData["Success"] = "Profile Updated Successfully!";
                 ViewBag.StateList = _repo.GetStates();
 
                 return RedirectToAction("UpdateProfile");
 
-            }
-            ViewBag.StateList = _repo.GetStates();
+            
 
-            return RedirectToAction("UpdateProfile");
         }
 
     }

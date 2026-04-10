@@ -30,7 +30,7 @@
             <img src="~/images/user.jpg" width="80" class="img-fluid user-img rounded-circle mb-2">
             <div class="user-name">
                 <h6 class="py-1">
-                    @(Context.Session.GetString("UserName") ?? "Guest")
+                    @(Context.Session.GetString("Name") ?? "Guest")
                 </h6>
                 <p class="text-light small">Administrator</p>
             </div>
@@ -391,14 +391,14 @@
                     <button class="p-0 d-flex align-items-center gap-2 bg-transparent border-0 text-white"
                             data-bs-toggle="dropdown">
                         <img src="~/images/user.jpg" width="40" height="40" class="rounded-circle">
-                        <span class="d-md-block d-none">@(Context.Session.GetString("UserName") ?? "Guest")</span>
+                        <span class="d-md-block d-none">@(Context.Session.GetString("Name") ?? "Guest")</span>
                     </button>
                     <ul class="dropdown-menu dropdown-menu-end bg-dark border-0 shadow p-0">
                         <li class="text-center py-2 theme-gradient">
                             <img src="~/images/user.jpg" alt="" width="80"
                                  class="img-fluid user-img rounded-circle mb-2">
                             <div class="user-name text-white">
-                                <h6 class="py-2">@(Context.Session.GetString("UserName") ?? "Guest")</h6>
+                                <h6 class="py-2">@(Context.Session.GetString("Name") ?? "Guest")</h6>
                                 <p class="text-sm text-light">Administrator</p>
                             </div>
                         </li>

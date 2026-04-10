@@ -24,14 +24,9 @@ namespace WEBIXAProduct.Repository
                         CompanyName=@CompanyName,
                         OfficeAddress=@OfficeAddress,
                         GSTNumber=@GSTNumber,
-                        ModuleID=@ModuleID,
                         DOB=@DOB,
                         HomeAddress=@HomeAddress,
-                        ExpiredDate=@ExpiredDate,
-                        SponsorID=@SponsorID,
-                        UserPassword=@UserPassword,
-                        StateID=@StateID,
-                        PartnerID=@PartnerID
+                        StateID=@StateID
                         WHERE CustomerID=@CustomerID";
 
                 SqlCommand cmd = new SqlCommand(query, con);
@@ -43,12 +38,8 @@ namespace WEBIXAProduct.Repository
                 cmd.Parameters.AddWithValue("@CompanyName", c.CompanyName ?? "");
                 cmd.Parameters.AddWithValue("@OfficeAddress", c.OfficeAddress ?? "");
                 cmd.Parameters.AddWithValue("@GSTNumber", c.GSTNumber ?? "");
-                cmd.Parameters.AddWithValue("@ModuleID", c.ModuleID);
                 cmd.Parameters.AddWithValue("@DOB", (object)c.DOB ?? DBNull.Value);
                 cmd.Parameters.AddWithValue("@HomeAddress", c.HomeAddress ?? "");
-                cmd.Parameters.AddWithValue("@ExpiredDate", (object)c.ExpiredDate ?? DBNull.Value);
-                cmd.Parameters.AddWithValue("@SponsorID", (object)c.SponsorID ?? DBNull.Value);
-                cmd.Parameters.AddWithValue("@UserPassword", c.UserPassword ?? "");
                 cmd.Parameters.AddWithValue("@StateID", (object)c.StateID ?? DBNull.Value);
                // cmd.Parameters.AddWithValue("@PartnerID", (object)c.PartnerID ?? DBNull.Value);
 

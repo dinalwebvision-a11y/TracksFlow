@@ -27,7 +27,7 @@ namespace WEBIXAProduct.Controllers
             model.CustomerID = _repo.GetCustomerIdByTeam(teamId);
 
             // created by team member name
-            model.CreatedBy = HttpContext.Session.GetString("UserName");
+            model.CreatedBy = HttpContext.Session.GetString("Name");
 
             _repo.Insert(model);
             TempData["Success"] = "Sales Party added successfully!";

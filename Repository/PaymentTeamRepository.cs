@@ -35,7 +35,7 @@ AND TeamType = 'PaymentTeam'", con);
                     list.Add(new PaymentTeam
                     {
                         TeamID = Convert.ToInt32(dr["TeamID"]),
-                        UserName = dr["UserName"]?.ToString(),
+                        UserName = dr["Name"]?.ToString(),
                         UserPassword = dr["UserPassword"]?.ToString(),
                         TeamName = dr["TeamName"]?.ToString(),
                         MobileNumber = dr["MobileNumber"]?.ToString(),
@@ -76,7 +76,7 @@ AND TeamType = 'PaymentTeam'", con);
                 if (dr.Read())
                 {
                     obj.TeamID = Convert.ToInt32(dr["TeamID"]);
-                    obj.UserName = dr["UserName"].ToString();
+                    obj.UserName = dr["Name"].ToString();
                     obj.UserPassword = dr["UserPassword"].ToString();
                     obj.TeamName = dr["TeamName"].ToString();
                     obj.MobileNumber = dr["MobileNumber"].ToString();
@@ -124,17 +124,17 @@ AND TeamType = 'PaymentTeam'", con);
 
                 // 🔥 2. Insert if not exists
                 string query = @"INSERT INTO tblSalesTeam
-        (UserName, UserPassword, TeamName, MobileNumber, EmailID, DOB, CommPer,
+        (Name, UserPassword, TeamName, MobileNumber, EmailID, DOB, CommPer,
          HomeAddress, AdharNumber, PanNumber, BankName, AccountNumber, IFSCCode,
          CustomerID, IsTestingID, IsDeleted, TeamType)
         VALUES
-        (@UserName, @UserPassword, @TeamName, @MobileNumber, @EmailID, @DOB, @CommPer,
+        (@Name, @UserPassword, @TeamName, @MobileNumber, @EmailID, @DOB, @CommPer,
          @HomeAddress, @AdharNumber, @PanNumber, @BankName, @AccountNumber, @IFSCCode,
          @CustomerID, @IsTestingID, 0, 'PaymentTeam')";
 
                 SqlCommand cmd = new SqlCommand(query, con);
 
-                cmd.Parameters.AddWithValue("@UserName", model.UserName);
+                cmd.Parameters.AddWithValue("@Name", model.UserName);
                 cmd.Parameters.AddWithValue("@UserPassword", model.UserPassword);
                 cmd.Parameters.AddWithValue("@TeamName", model.TeamName ?? "");
                 cmd.Parameters.AddWithValue("@MobileNumber", model.MobileNumber);
@@ -161,7 +161,7 @@ AND TeamType = 'PaymentTeam'", con);
             using (SqlConnection con = new SqlConnection(_con))
             {
                 string query = @"UPDATE tblSalesTeam SET
-            UserName = @UserName,
+            Name = @Name,
             UserPassword = @UserPassword,
             TeamName = @TeamName,
             MobileNumber = @MobileNumber,
@@ -181,7 +181,7 @@ AND TeamType = 'PaymentTeam'", con);
                 cmd.Parameters.AddWithValue("@TeamID", model.TeamID);
                 cmd.Parameters.AddWithValue("@CustomerID", customerId);
 
-                cmd.Parameters.AddWithValue("@UserName", model.UserName ?? "");
+                cmd.Parameters.AddWithValue("@Name", model.UserName ?? "");
                 cmd.Parameters.AddWithValue("@UserPassword", model.UserPassword ?? "");
                 cmd.Parameters.AddWithValue("@TeamName", model.TeamName ?? "");
                 cmd.Parameters.AddWithValue("@MobileNumber", model.MobileNumber ?? "");

@@ -180,7 +180,7 @@ namespace WEBIXAProduct.Repository
             using (SqlConnection con = new SqlConnection(_con))
             {
                 string query = @"
-        SELECT st.UserName, SUM(t.Achieved) AS TotalAchieved
+        SELECT st.Name, SUM(t.Achieved) AS TotalAchieved
         FROM tblTarget t
         INNER JOIN tblSalesTeam st ON t.TeamID = st.TeamID
         WHERE st.CustomerID = @CustomerID
@@ -190,7 +190,7 @@ namespace WEBIXAProduct.Repository
         AND t.YearID = (
             SELECT YearID FROM tblYear WHERE YearNo = YEAR(GETDATE())
         )
-        GROUP BY st.UserName";
+        GROUP BY st.Name";
 
                 SqlCommand cmd = new SqlCommand(query, con);
                 cmd.Parameters.AddWithValue("@CustomerID", customerId);
@@ -200,7 +200,7 @@ namespace WEBIXAProduct.Repository
 
                 while (dr.Read())
                 {
-                    data.Labels.Add(dr["UserName"].ToString());
+                    data.Labels.Add(dr["Name"].ToString());
                     data.Values.Add(Convert.ToDecimal(dr["TotalAchieved"]));
                 }
             }
@@ -1142,7 +1142,7 @@ AND ExpiredDate >= GETDATE()";
                 string query = @"
 SELECT 
     t.TeamID,
-    t.UserName,
+    t.Name,
     CONVERT(date, d.LogDate) as LogDate,
     d.Effectivness
 FROM tblDRSummaryTeam d
@@ -1163,7 +1163,7 @@ ORDER BY LogDate";
                     list.Add(new TeamRitualChartVM
                     {
                         TeamID = Convert.ToInt32(dr["TeamID"]),
-                        TeamName = dr["UserName"].ToString(),
+                        TeamName = dr["Name"].ToString(),
                         LogDate = Convert.ToDateTime(dr["LogDate"]),
                         Effectivness = Convert.ToInt32(dr["Effectivness"])
                     });

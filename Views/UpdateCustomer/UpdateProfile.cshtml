@@ -1,4 +1,4 @@
-﻿@model Customer
+﻿@* @model Customer
 @Html.Partial("_CustomerHeader")
 
 
@@ -122,3 +122,312 @@
     </main>
 </body>
         </div>
+ *@
+
+@Html.Partial("_CustomerHeader")
+
+<main>
+    <!-- Main -->
+    <div class="main">
+
+    <div class="top-content">
+        <div class="top-header px-4 py-4">
+            <h4 class="text-capitalize">Edit profile</h4>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb pt-3">
+                    <li class="breadcrumb-item">
+                        <a href="#" class="nav-link text-capitalize">Pages</a>
+                    </li>
+                    <li class="breadcrumb-item active text-white text-capitalize" aria-current="page">
+                        Edit
+                        profile
+                    </li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+    <div class="container-fluid px-3 px-md-4 pb-4 admin-content">
+        <!-- Cards -->
+        <div class="row row-gap-3">
+            <div class="col-xl-4">
+                <div class="card p-3 p-md-4 bg-dark text-white rounded-2 border border-secondary border-opacity-25">
+                    <div class="d-flex justify-content-start align-items-start">
+                        <span class="position-relative">
+                            <img src="~/images/user.jpg" alt="" class="rounded-3">
+                            <a href="#"
+                               class="position-absolute top-0 end-0 text-white bg-dark px-2 py-1 rounded-2 m-1">
+                                <i class="bi bi-camera"></i>
+                            </a>
+                        </span>
+                    </div>
+                    <div class="my-3">
+                        <h6">
+                            Redashna</h6>
+                            <p class="text-light text-sm pb-3">Web Designer</p>
+                            <span class="my-2 small">Bio</span>
+                            <p class="small text-light">
+                                pleasure rationally encounter but because pursue
+                                consequences that are extremely painful.occur in which toil and pain can procure
+                                him
+                                some great pleasure.. <a href="#">More</a>
+                            </p>
+                    </div>
+                    <div class="d-flex align-items-start gap-3 my-3">
+                        <h6 class="bg-success bg-opacity-25 text-success p-2 rounded-circle fs-5">
+                            <i class="bi bi-whatsapp"></i>
+                        </h6>
+                        <div>
+                            <h6 class="small">Web Designer at <a href="#" class="text-primary">Spruko</a></h6>
+                            <span class="small">2018 - present</span>
+                            <p class="text-sm text-light">Past Work: Spruko, Inc.</p>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-start gap-3 my-3">
+                        <h6 class="bg-info bg-opacity-25 text-info p-2 rounded-circle fs-5">
+                            <i class="bi bi-box"></i>
+                        </h6>
+                        <div>
+                            <h6 class="small">Studied at <a href="#" class="text-primary">University</a></h6>
+                            <span class="small">2004-2008</span>
+                            <p class="text-sm text-light">
+                                Graduation: Bachelor of Science in Computer Science
+                            </p>
+                        </div>
+                    </div>
+                    <div class="pt-4 mt-2 border-top border-secondary border-opacity-25">
+                        <h6 class="mb-3 text-uppercase small">Social</h6>
+                        <div class="d-flex align-items-start gap-3 my-3">
+                            <h6 class="bg-primary bg-opacity-25 text-primary p-2 rounded-circle fs-5">
+                                <i class="bi bi-github"></i>
+                            </h6>
+                            <div>
+                                <h6 class="text-sm">Github</h6>
+                                <a href="#" class="text-primary text-sm">github.com/spruko</a>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-start gap-3 my-3">
+                            <h6 class="bg-success bg-opacity-25 text-success p-2 rounded-circle fs-5">
+                                <i class="bi bi-twitter-x"></i>
+                            </h6>
+                            <div>
+                                <h6 class="text-sm">Twitter</h6>
+                                <a href="#" class="text-primary text-sm">twitter.com/spruko.me</a>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-start gap-3 my-3">
+                            <h6 class="bg-info bg-opacity-25 text-info p-2 rounded-circle fs-5">
+                                <i class="bi bi-linkedin"></i>
+                            </h6>
+                            <div>
+                                <h6 class="text-sm">Linkedin</h6>
+                                <a href="#" class="text-primary text-sm">linkedin.com/in/spruko</a>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-start gap-3 my-3">
+                            <h6 class="bg-danger bg-opacity-25 text-danger p-2 rounded-circle fs-5">
+                                <i class="bi bi-link-45deg"></i>
+                            </h6>
+                            <div>
+                                <h6 class="text-sm">My Portfolio</h6>
+                                <a href="#" class="text-primary text-sm">spruko.com/</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card p-3 bg-dark text-white rounded-2 border border-secondary border-opacity-25 mt-3">
+                    <h6 class="mb-3 text-uppercase small">Conatct</h6>
+                    <div class="d-flex align-items-start gap-3 my-2">
+                        <h6 class="bg-primary bg-opacity-25 text-primary p-2 rounded-circle fs-5">
+                            <i class="bi bi-phone"></i>
+                        </h6>
+                        <div>
+                            <h6 class="text-sm text-light">Mobile</h6>
+                            <a href="tel:+245354654" class="text-white small">+245 354 654</a>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-start gap-3 my-2">
+                        <h6 class="bg-success bg-opacity-25 text-success p-2 rounded-circle fs-5">
+                            <i class="bi bi-slack"></i>
+                        </h6>
+                        <div>
+                            <h6 class="text-sm text-light">Slack</h6>
+                            <a href="tel:+245354654" class="text-white small">spruko.w</a>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-start gap-3 my-2">
+                        <h6 class="bg-info bg-opacity-25 text-info p-2 rounded-circle fs-5">
+                            <i class="bi bi-crosshair"></i>
+                        </h6>
+                        <div>
+                            <h6 class="text-sm text-light">Current Address</h6>
+                            <a href="tel:+245354654" class="text-white small">San Francisco, CA</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-8">
+                <div class="card p-3 p-md-4 bg-dark text-white rounded-2 border border-secondary border-opacity-25">
+                    <form action="">
+                        <h6 class="mb-3 text-uppercase small">Personal Information</h6>
+                        <div class="row align-items-center">
+                            <div class="col-md-3">
+                                <label class="form-label small text-light">Language</label>
+                            </div>
+                            <div class="col-md-9">
+                                <select class="form-select form-control text-white bg-transparent border-secondary border-opacity-25 shadow-none outline-none small bg-dark">
+                                    <option value="">US English</option>
+                                    <option value="">UK English</option>
+                                    <option value="">Korean</option>
+                                </select>
+                            </div>
+                        </div>
+                        <h6 class="my-3 text-uppercase small">Name</h6>
+                        <div class="row align-items-center">
+                            <div class="col-md-3">
+                                <label class="form-label small text-light">User Name</label>
+                            </div>
+                            <div class="col-md-9">
+                                <input type="text" placeholder="User Name"
+                                       class="form-control text-white bg-transparent border-secondary border-opacity-25 shadow-none outline-none mb-2">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label small text-light">First Name</label>
+                            </div>
+                            <div class="col-md-9">
+                                <input type="text" placeholder="First Name"
+                                       class="form-control text-white bg-transparent border-secondary border-opacity-25 shadow-none outline-none mb-2">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label small text-light">last Name</label>
+                            </div>
+                            <div class="col-md-9">
+                                <input type="text" placeholder="last Name"
+                                       class="form-control text-white bg-transparent border-secondary border-opacity-25 shadow-none outline-none mb-2">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label small text-light">Nick Name</label>
+                            </div>
+                            <div class="col-md-9">
+                                <input type="text" placeholder="Nick Name"
+                                       class="form-control text-white bg-transparent border-secondary border-opacity-25 shadow-none outline-none mb-2">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label small text-light">Designation</label>
+                            </div>
+                            <div class="col-md-9">
+                                <input type="text" placeholder="Designation"
+                                       class="form-control text-white bg-transparent border-secondary border-opacity-25 shadow-none outline-none mb-2">
+                            </div>
+                        </div>
+                        <h6 class="my-3 text-uppercase small">Contact Info</h6>
+                        <div class="row align-items-center">
+                            <div class="col-md-3">
+                                <label class="form-label small text-light">
+                                    Email <span class="fst-italic">(required)</span>
+                                </label>
+                            </div>
+                            <div class="col-md-9">
+                                <input type="text" placeholder="Email"
+                                       class="form-control text-white bg-transparent border-secondary border-opacity-25 shadow-none outline-none mb-2">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label small text-light">Website</label>
+                            </div>
+                            <div class="col-md-9">
+                                <input type="text" placeholder="Website"
+                                       class="form-control text-white bg-transparent border-secondary border-opacity-25 shadow-none outline-none mb-2">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label small text-light">Phone</label>
+                            </div>
+                            <div class="col-md-9">
+                                <input type="text" placeholder="Phone Number"
+                                       class="form-control text-white bg-transparent border-secondary border-opacity-25 shadow-none outline-none mb-2">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label small text-light">Address</label>
+                            </div>
+                            <div class="col-md-9">
+                                <input type="text" placeholder="Address"
+                                       class="form-control text-white bg-transparent border-secondary border-opacity-25 shadow-none outline-none mb-2">
+                            </div>
+                        </div>
+                        <h6 class="my-3 text-uppercase small">Social Info</h6>
+                        <div class="row align-items-center">
+                            <div class="col-md-3">
+                                <label class="form-label small text-light">Twitter</label>
+                            </div>
+                            <div class="col-md-9">
+                                <input type="text" placeholder="Twitter"
+                                       class="form-control text-white bg-transparent border-secondary border-opacity-25 shadow-none outline-none mb-2">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label small text-light">Facebook</label>
+                            </div>
+                            <div class="col-md-9">
+                                <input type="text" placeholder="Facebook"
+                                       class="form-control text-white bg-transparent border-secondary border-opacity-25 shadow-none outline-none mb-2">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label small text-light">Google+</label>
+                            </div>
+                            <div class="col-md-9">
+                                <input type="text" placeholder="Google"
+                                       class="form-control text-white bg-transparent border-secondary border-opacity-25 shadow-none outline-none mb-2">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label small text-light">Linked</label>
+                            </div>
+                            <div class="col-md-9">
+                                <input type="text" placeholder="Linked"
+                                       class="form-control text-white bg-transparent border-secondary border-opacity-25 shadow-none outline-none mb-2">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label small text-light">Github</label>
+                            </div>
+                            <div class="col-md-9">
+                                <input type="text" placeholder="Github"
+                                       class="form-control text-white bg-transparent border-secondary border-opacity-25 shadow-none outline-none mb-2">
+                            </div>
+                        </div>
+                        <h6 class="my-3 text-uppercase small">About Yourself</h6>
+                        <div class="row">
+                            <div class="col-md-3">
+                                <label class="form-label small text-light">Biographical Info</label>
+                            </div>
+                            <div class="col-md-9">
+                                <textarea type="text"
+                                          class="form-control text-white bg-transparent border-secondary border-opacity-25 shadow-none outline-none mb-2"></textarea>
+                            </div>
+                        </div>
+                        <h6 class="my-3 text-uppercase small">Email Preferences</h6>
+                        <div class="row">
+                            <div class="col-md-3">
+                                <label class="form-label small text-light">Verified User</label>
+                            </div>
+                            <div class="col-md-9">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="">
+                                    <label class="form-check-label">
+                                        Accept to receive post or page notification emails
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="">
+                                    <label class="form-check-label">
+                                        Accept to receive email sent to multiple recipients
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pt-4 mt-4 border-top border-secondary border-opacity-25">
+                            <button type="update" class="btn btn-primary">Update Profile</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+
+</main>

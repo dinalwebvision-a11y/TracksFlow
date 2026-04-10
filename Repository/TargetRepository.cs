@@ -21,7 +21,7 @@ namespace WEBIXAProduct.Repository
 
             using (SqlConnection con = new SqlConnection(_con))
             {
-                string query = @"SELECT t.*, st.UserName, m.MonName, y.YearNo
+                string query = @"SELECT t.*, st.Name, m.MonName, y.YearNo
                              FROM tblTarget t
                              LEFT JOIN tblSalesTeam st ON t.TeamID = st.TeamID
                              LEFT JOIN tblMonth m ON t.MonthID = m.MonthID
@@ -39,7 +39,7 @@ namespace WEBIXAProduct.Repository
                     list.Add(new Target
                     {
                         TargetID = Convert.ToInt32(dr["TargetID"]),
-                        UserName = dr["UserName"]?.ToString(),
+                        UserName = dr["Name"]?.ToString(),
                         MonthName = dr["MonName"]?.ToString(),
                         YearNo = dr["YearNo"]?.ToString(),
                         TargetAmount = Convert.ToDecimal(dr["TargetAmount"]),
@@ -108,7 +108,7 @@ namespace WEBIXAProduct.Repository
             using (SqlConnection con = new SqlConnection(_con))
             {
                 SqlCommand cmd = new SqlCommand(
-                    "SELECT TeamID, UserName FROM tblSalesTeam WHERE CustomerID=@cid AND IsDeleted=0 AND TeamType = 'SalesTeam'",
+                    "SELECT TeamID, Name FROM tblSalesTeam WHERE CustomerID=@cid AND IsDeleted=0 AND TeamType = 'SalesTeam'",
                     con);
 
                 cmd.Parameters.AddWithValue("@cid", customerId);
@@ -121,7 +121,7 @@ namespace WEBIXAProduct.Repository
                     list.Add(new SelectListItem
                     {
                         Value = dr["TeamID"].ToString(),
-                        Text = dr["UserName"].ToString()
+                        Text = dr["Name"].ToString()
                     });
                 }
             }

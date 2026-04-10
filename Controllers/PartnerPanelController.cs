@@ -14,6 +14,8 @@ namespace WEBIXAProduct.Controllers
         }
 
         // 🔹 GET: Login Page
+        [Route("Partner")]
+
         public IActionResult PartnerLogin()
         {
             return View();
@@ -21,6 +23,8 @@ namespace WEBIXAProduct.Controllers
 
         // 🔹 POST: Login
         [HttpPost]
+        [Route("Partner")]
+
         public IActionResult PartnerLogin(string MobileNumber, string Password)
         {
             var user = _repo.Login(MobileNumber, Password);
@@ -52,9 +56,40 @@ namespace WEBIXAProduct.Controllers
         // 🔹 Logout
         public IActionResult Logout()
         {
-            HttpContext.Session.Clear();
-            return RedirectToAction("PartnerLogin");
+            try
+            {
+
+                Response.Headers["Cache-Control"] = "no-cache, no-store, must-revalidate, max-age=0";
+                Response.Headers["Pragma"] = "no-cache";
+                Response.Headers["Expires"] = "-1";
+                Response.Headers["X-Frame-Options"] = "DENY";
+                Response.Headers["X-Content-Type-Options"] = "nosniff";
+
+                var userName = HttpContext.Session.GetString("UserName");
+                var customerId = HttpContext.Session.GetString("CustomerID");
+
+                HttpContext.Session.Clear();
+
+                foreach (var cookie in Request.Cookies.Keys)
+                {
+                    Response.Cookies.Append(cookie, "", new Microsoft.AspNetCore.Http.CookieOptions
+                    {
+                        Expires = DateTime.UtcNow.AddDays(-1),
+                        Path = "/"
+                    });
+                }
+
+                System.Diagnostics.Debug.WriteLine($"User {userName} (ID: {customerId}) logged out at {DateTime.Now}");
+
+                return RedirectToAction("PartnerLogin", "PartnerPanel");
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Logout error: {ex.Message}");
+                return RedirectToAction("PartnerLogin", "PartnerPanel");
+            }
         }
+
 
     }
 }

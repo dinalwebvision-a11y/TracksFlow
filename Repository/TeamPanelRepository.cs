@@ -20,7 +20,7 @@ namespace WEBIXAProduct.Repository
 
             using (SqlConnection con = new SqlConnection(_con))
             {
-                string query = @"SELECT TeamID, UserName, MobileNumber ,TeamType
+                string query = @"SELECT TeamID, Name, MobileNumber ,TeamType
                          FROM TblSalesTeam
                          WHERE MobileNumber = @MobileNumber 
                          AND UserPassword = @UserPassword";
@@ -38,7 +38,7 @@ namespace WEBIXAProduct.Repository
                     user = new SalesTeam
                     {
                          TeamID= Convert.ToInt32(reader["TeamID"]),
-                        UserName = reader["UserName"].ToString(),
+                        UserName = reader["Name"].ToString(),
                         MobileNumber = reader["MobileNumber"].ToString(),
                         TeamType = reader["TeamType"].ToString()
                     };
@@ -54,7 +54,7 @@ namespace WEBIXAProduct.Repository
 
             using (SqlConnection con = new SqlConnection(_con))
             {
-                string query = @"SELECT TeamID, UserName, MobileNumber 
+                string query = @"SELECT TeamID, Name, MobileNumber 
                          FROM tblSalesTeam
                          WHERE MobileNumber = @MobileNumber 
                          AND UserPassword = @UserPassword";
@@ -72,7 +72,7 @@ namespace WEBIXAProduct.Repository
                     user = new SalesTeam
                     {
                         TeamID = Convert.ToInt32(reader["TeamID"]),
-                        UserName = reader["UserName"].ToString(),
+                        UserName = reader["Name"].ToString(),
                         MobileNumber = reader["MobileNumber"].ToString()
                     };
                 }
@@ -81,7 +81,7 @@ namespace WEBIXAProduct.Repository
             return user;
         }
 
-        public ChartVM GetTeamMonthlyTargetVsAchieved(int teamId)
+        public ChartVM GetTeamMonthlyTargetVsAchieved(int teamId, string teamType)
         {
             ChartVM vm = new ChartVM
             {
@@ -89,15 +89,17 @@ namespace WEBIXAProduct.Repository
                 Values = new List<decimal>()
             };
 
+            string tableName = teamType == "PaymentTeam" ? "tblPaymentTarget" : "tblTarget";
+
             using (SqlConnection con = new SqlConnection(_con))
             {
-                string query = @"
+                string query = $@"
 SELECT 
     m.MonName,
     y.YearNo,
     SUM(t.TargetAmount) AS TotalTarget,
     SUM(t.Achieved) AS TotalAchieved
-FROM tblTarget t
+FROM {tableName} t
 INNER JOIN tblMonth m ON t.MonthID = m.MonthID
 INNER JOIN tblYear y ON t.YearID = y.YearID
 WHERE t.TeamID = @TeamID
@@ -116,14 +118,13 @@ ORDER BY t.YearID, t.MonthID";
 
                     vm.Labels.Add(label);
                     vm.Values.Add(Convert.ToDecimal(dr["TotalAchieved"]));
-                    // 👉 or use Target if needed
                 }
             }
 
             return vm;
         }
 
-        public ChartVM GetTeamPartyContributionCurrentMonth(int teamId)
+        public ChartVM GetTeamPartyContributionCurrentMonth(int teamId, string teamType)
         {
             ChartVM vm = new ChartVM
             {
@@ -131,19 +132,22 @@ ORDER BY t.YearID, t.MonthID";
                 Values = new List<decimal>()
             };
 
+            string tableName = teamType == "PaymentTeam" ? "tblDailyPayment" : "tblDailySales";
+            string amountColumn = teamType == "PaymentTeam" ? "PaymentAmount" : "SalesAmount";
+
             using (SqlConnection con = new SqlConnection(_con))
             {
-                string query = @"
+                string query = $@"
 SELECT 
     p.PartyName,
-    SUM(s.SalesAmount) AS TotalSales
-FROM tblDailySales s
+    SUM(s.{amountColumn}) AS TotalAmount
+FROM {tableName} s
 INNER JOIN tblSalesParty p ON s.PartyID = p.PartyID
 WHERE s.TeamID = @TeamID
 AND MONTH(s.LogDate) = MONTH(GETDATE())
 AND YEAR(s.LogDate) = YEAR(GETDATE())
 GROUP BY p.PartyName
-ORDER BY TotalSales DESC";
+ORDER BY TotalAmount DESC";
 
                 SqlCommand cmd = new SqlCommand(query, con);
                 cmd.Parameters.AddWithValue("@TeamID", teamId);
@@ -154,21 +158,24 @@ ORDER BY TotalSales DESC";
                 while (dr.Read())
                 {
                     vm.Labels.Add(dr["PartyName"].ToString());
-                    vm.Values.Add(Convert.ToDecimal(dr["TotalSales"]));
+                    vm.Values.Add(Convert.ToDecimal(dr["TotalAmount"]));
                 }
             }
 
             return vm;
         }
-        public (decimal target, decimal achieved) GetCurrentMonthTotals(int teamId)
+
+        public (decimal target, decimal achieved) GetCurrentMonthTotals(int teamId, string teamType)
         {
+            string tableName = teamType == "PaymentTeam" ? "tblPaymentTarget" : "tblTarget";
+
             using (SqlConnection con = new SqlConnection(_con))
             {
-                string query = @"
+                string query = $@"
 SELECT 
     ISNULL(SUM(TargetAmount),0) AS TotalTarget,
     ISNULL(SUM(Achieved),0) AS TotalAchieved
-FROM tblTarget
+FROM {tableName}
 WHERE TeamID = @TeamID
 AND MONTH(TargetDate) = MONTH(GETDATE())
 AND YEAR(TargetDate) = YEAR(GETDATE())";

@@ -62,7 +62,7 @@ namespace WEBIXAProduct.Repository
                         OfficeAddress = dr["OfficeAddress"].ToString(),
                         TotalBusiness = dr["TotalBusiness"] as decimal?,
                         TotalOutstanding = dr["TotalOutstanding"] as decimal?,
-                        TotalBalance = dr["TotalBalance"] as decimal?,
+                        TotalBalance = dr["TotalCollection"] as decimal?,
                         IsDisable = Convert.ToBoolean(dr["IsDisable"])
                     });
                 }
@@ -104,7 +104,7 @@ namespace WEBIXAProduct.Repository
                         OfficeAddress = dr["OfficeAddress"].ToString(),
                         TotalBusiness = dr["TotalBusiness"] as decimal?,
                         TotalOutstanding = dr["TotalOutstanding"] as decimal?,
-                        TotalBalance = dr["TotalBalance"] as decimal?,
+                        TotalBalance = dr["TotalCollection"] as decimal?,
                         IsDisable = Convert.ToBoolean(dr["IsDisable"])
                     });
                 }

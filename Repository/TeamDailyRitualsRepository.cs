@@ -22,7 +22,7 @@ namespace WEBIXAProduct.Repository
 
             using (SqlConnection con = new SqlConnection(_con))
             {
-                string query = "SELECT TeamID, UserName FROM tblSalesTeam WHERE CustomerID = @CustomerID";
+                string query = "SELECT TeamID, Name FROM tblSalesTeam WHERE CustomerID = @CustomerID";
                 SqlCommand cmd = new SqlCommand(query, con);
                 cmd.Parameters.AddWithValue("@CustomerID", customerId);
 
@@ -34,7 +34,7 @@ namespace WEBIXAProduct.Repository
                     list.Add(new SelectListItem
                     {
                         Value = dr["TeamID"].ToString(),
-                        Text = dr["UserName"].ToString()
+                        Text = dr["Name"].ToString()
                     });
                 }
             }
@@ -50,7 +50,7 @@ namespace WEBIXAProduct.Repository
             using (SqlConnection con = new SqlConnection(_con))
             {
                 string query = @"
-            SELECT r.*, t.UserName
+            SELECT r.*, t.Name
             FROM tblTeamDailyRituals r
             INNER JOIN tblSalesTeam t ON r.TeamID = t.TeamID
             WHERE r.CustomerID = @CustomerID AND r.IsDeleted = 0";
@@ -70,7 +70,7 @@ namespace WEBIXAProduct.Repository
                         TeamID = Convert.ToInt32(dr["TeamID"]),
                         CustomerID = Convert.ToInt32(dr["CustomerID"]),
                         Task = dr["Task"].ToString(),
-                        TeamName = dr["UserName"].ToString()
+                        TeamName = dr["Name"].ToString()
                     });
                 }
             }
@@ -228,7 +228,7 @@ namespace WEBIXAProduct.Repository
             using (SqlConnection con = new SqlConnection(_con))
             {
                 string query = @"
-        SELECT s.*, t.UserName
+        SELECT s.*, t.Name
         FROM tblDRSummaryTeam s
         INNER JOIN tblSalesTeam t ON s.TeamID = t.TeamID
         WHERE CAST(LogDate AS DATE)=CAST(GETDATE() AS DATE)";
@@ -242,7 +242,7 @@ namespace WEBIXAProduct.Repository
                 {
                     list.Add(new TeamSummaryVM
                     {
-                        TeamName = dr["UserName"].ToString(),
+                        TeamName = dr["Name"].ToString(),
                         TotalTask = Convert.ToInt32(dr["TotalTask"]),
                         CompletedTask = Convert.ToInt32(dr["CompletedTask"]),
                         PendingTask = Convert.ToInt32(dr["PendingTask"]),
@@ -261,7 +261,7 @@ namespace WEBIXAProduct.Repository
             using (SqlConnection con = new SqlConnection(_con))
             {
                 string query = @"
-        SELECT d.*, t.UserName
+        SELECT d.*, t.Name
         FROM tblDailyTaskTeam d
         INNER JOIN tblSalesTeam t ON d.TeamID = t.TeamID
         WHERE CAST(d.TaskDate AS DATE) = CAST(GETDATE() AS DATE) AND t.CustomerID = @CustomerID
@@ -282,7 +282,7 @@ namespace WEBIXAProduct.Repository
                         TaskDate = Convert.ToDateTime(dr["TaskDate"]),
                         TaskID = Convert.ToInt32(dr["TaskID"]),
                         TeamID = Convert.ToInt32(dr["TeamID"]),
-                        TeamName = dr["UserName"].ToString(),
+                        TeamName = dr["Name"].ToString(),
                         Task = dr["Task"].ToString(),
 
                         IsCompleted = dr["IsCompleted"] != DBNull.Value
