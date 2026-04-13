@@ -84,6 +84,19 @@ namespace WEBIXAProduct.Repository
 
                         cmd.ExecuteNonQuery();
 
+                        // 2. Update TotalBusiness in tblSalesParty
+                        string updateParty = @"UPDATE tblSalesParty
+                       SET TotalCollection = ISNULL(TotalCollection,0) + @PaymentAmount,
+                           TotalOutStanding = ISNULL(TotalOutStanding,0) - @PaymentAmount
+                       WHERE PartyID = @PartyID";
+
+                        SqlCommand cmdUpdateParty = new SqlCommand(updateParty, con, trans);
+                        cmdUpdateParty.Parameters.AddWithValue("@PaymentAmount", model.PaymentAmount);
+                        cmdUpdateParty.Parameters.AddWithValue("@PartyID", model.PartyID);
+
+                        cmdUpdateParty.ExecuteNonQuery();
+
+
                         // ================= UPDATE TARGET =================
                         string updateTarget = @"
                 UPDATE t

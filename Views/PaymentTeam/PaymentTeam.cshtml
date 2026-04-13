@@ -180,6 +180,9 @@
                                 </div>
 
                                 <button type="submit" class="btn btn-primary mt-2">Save</button>
+                                <button type="button" class="btn btn-secondary mt-2 ms-2" onclick="closeForm()">
+                                    Cancel
+                                </button>
 
                             </form>
                         </div>
@@ -322,6 +325,19 @@
 </script>
 
 <script>
+
+        function closeForm() {
+
+        // Hide form
+        $('#paymentFormCard').hide();
+
+        // Clear all fields
+        clearForm();
+
+        // Reset edit mode
+        isEditMode = false;
+    }
+
          function edit(id) {
         $.get('/PaymentTeam/Edit/' + id, function (data) {
 

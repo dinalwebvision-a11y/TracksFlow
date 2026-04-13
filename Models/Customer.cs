@@ -24,7 +24,33 @@
     {
         public Customer Customer { get; set; }
         public List<Customer> CustomerList { get; set; }
+        public List<Module> ModuleList { get; set; }   // NEW
+
     }
+
+    public class Topup
+    {
+        public int TopupID { get; set; }
+
+        public DateTime TopupDate { get; set; } = DateTime.Now;
+
+        public int CustomerID { get; set; }
+
+        public int ModuleID { get; set; }
+
+        public string TopupType { get; set; }   // "Monthly" / "Yearly"
+
+        public DateTime ExpiredDate { get; set; }
+
+        public string OrderID { get; set; }
+
+        public string TransactionID { get; set; }
+
+        public DateTime CreateDate { get; set; } = DateTime.Now;
+
+        public string IPAddress { get; set; }
+    }
+
 
     public class State
     {

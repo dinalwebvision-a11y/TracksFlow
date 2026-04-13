@@ -7,5 +7,7 @@ namespace WEBIXAProduct.Repository.IRepository
         bool Insert(SalesLog model);
         List<SalesLog> GetAll(int teamId);
         SalesLogVM GetCurrentMonthTarget(int teamId);
+        List<Product> GetByCustomer(int customerId);
+
     }
 }

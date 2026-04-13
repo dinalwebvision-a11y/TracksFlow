@@ -1,4 +1,4 @@
-﻿@model TeamDailyRitualsVM
+﻿@model List<TeamSummaryVM>
 @Html.Partial("_CustomerHeader")
 
 <body>
@@ -25,20 +25,20 @@
             <!-- SUCCESS -->
             @if (TempData["Success"] != null)
             {
-                    <div id="successMessage"
-                         class="alert alert-success text-center"
-                         style="position:fixed; top:20px; right:20px; z-index:9999;">
+                <div id="successMessage"
+                class="alert alert-success text-center"
+                style="position:fixed; top:20px; right:20px; z-index:9999;">
                     @TempData["Success"]
-                    </div>
+                </div>
             }
 
             <script>
                 setTimeout(() => {
-                    let msg = document.getElementById("successMessage");
-                    if (msg) {
-                        msg.style.opacity = "0";
-                        setTimeout(() => msg.remove(), 500);
-                    }
+                let msg = document.getElementById("successMessage");
+                if (msg) {
+                msg.style.opacity = "0";
+                setTimeout(() => msg.remove(), 500);
+                }
                 }, 4000);
             </script>
 
@@ -50,31 +50,13 @@
                         <div class="card p-3 bg-dark text-white border border-secondary">
 
                             <h6>Team Productivity List</h6>
-                            <div class="row mb-3">
-                                <div class="col-md-3">
-                                    <input type="date" id="filterDate"
-                                           class="form-control bg-dark text-white border-secondary" />
-                                </div>
 
-                                <div class="col-md-3">
-                                    <select id="teamFilter"
-                                            class="form-select bg-dark text-white border-secondary">
-                                        <option value="">All Teams</option>
-
-                                        @foreach (var team in Model.TaskList.Select(x => x.TeamName).Distinct())
-                                        {
-                                            <option value="@team.Trim()">@team.Trim()</option>
-                                        }
-                                    </select>
-                                </div>
-                            </div>
-                            
 
 
                             <div class="d-flex justify-content-between my-3">
                                 <div>
                                     <select id="entries"
-                                            class="form-select bg-dark text-white border-secondary border-opacity-25 shadow-none">
+                                    class="form-select bg-dark text-white border-secondary border-opacity-25 shadow-none">
                                         <option value="10">Show 10</option>
                                         <option value="25">Show 25</option>
                                         <option value="50">Show 50</option>
@@ -83,8 +65,8 @@
                                 </div>
 
                                 <input type="text" id="search"
-                                       class="form-control bg-transparent border-secondary border-opacity-25 shadow-none text-white w-25"
-                                       placeholder="Search...">
+                                class="form-control bg-transparent border-secondary border-opacity-25 shadow-none text-white w-25"
+                                placeholder="Search...">
                             </div>
 
                             <div class="table-responsive">
@@ -94,10 +76,12 @@
                                         <tr>
                                             <th>#</th> <!-- ✅ NEW -->
                                             <th>Date</th>
-                                            <th>Team</th>
-                                            <th>Task</th>
-                                            <th>Status</th>
-                                            <th>Completed On</th>
+                                            <th>Team Name</th>
+                                            <th>Total Task</th>
+                                            <th>Pending Task</th>
+                                            <th>Completed Task</th>
+                                            <th>Effectiveness (%)</th>
+
 
                                         </tr>
                                     </thead>
@@ -107,35 +91,27 @@
                                             int i = 1;
                                         }
 
-                                        @foreach (var item in Model.TaskList)
+                                        @if (Model != null && Model.Count > 0)
                                         {
-                                            <tr data-date="@item.TaskDate.ToString("yyyy-MM-dd")"
-                                                data-team="@item.TeamName.Trim()">
-                                                <td>@i</td> <!-- ✅ SERIAL NUMBER -->
-
-                                                <td>@item.TaskDate.ToString("dd-MM-yyyy")</td>
+                                            foreach (var item in Model)
+                                            {
+                                                <tr>
+                                                    <td>@i</td>
+                                                    <td>@item.LogDate.ToString("dd-MM-yyyy")</td>
                                                     <td>@item.TeamName</td>
-                                                    <td>@item.Task</td>
-
-                                                    <td>
-                                                    @if (item.IsCompleted)
-                                                    {
-                                                                <span class="badge bg-success">Completed</span>
-                                                    }
-                                                    else
-                                                    {
-                                                                <span class="badge bg-danger">Pending</span>
-                                                    }
-                                                    </td>
-
-                                                    <td>
-                                                    @(item.CompleteDate != null
-                                                            ? item.CompleteDate.Value.ToString("dd-MM-yyyy hh:mm tt")
-                                                            : "-")
-                                                    </td>
+                                                    <td>@item.TotalTask</td>
+                                                    <td>@item.PendingTask</td>
+                                                    <td>@item.CompletedTask</td>
+                                                    <td>@item.Effectivness</td>
                                                 </tr>
-                                            i++;
-
+                                                i++;
+                                            }
+                                        }
+                                        else
+                                        {
+                                            <tr>
+                                                <td colspan="6" class="text-center">No data found</td>
+                                            </tr>
                                         }
 
                                     </tbody>

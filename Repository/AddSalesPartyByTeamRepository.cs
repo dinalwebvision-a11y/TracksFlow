@@ -18,7 +18,7 @@ namespace WEBIXAProduct.Repository
             {
                 string query = @"INSERT INTO tblSalesParty
 (PartyName, MobileNumber, EmailID, CompanyName, GSTNumber, DOB, OfficeAddress,
- TotalBusiness, TotalOutstanding, TotalBalance, IsDisable, CustomerID, CreatedBy)
+ TotalBusiness, TotalOutstanding, TotalCollection, IsDisable, CustomerID, CreatedBy)
 VALUES
 (@PartyName, @MobileNumber, @EmailID, @CompanyName, @GSTNumber, @DOB, @OfficeAddress,
  0, 0, 0, 0, @CustomerID, @CreatedBy)";
@@ -26,7 +26,7 @@ VALUES
                 SqlCommand cmd = new SqlCommand(query, con);
 
                 cmd.Parameters.AddWithValue("@PartyName", model.PartyName);
-                cmd.Parameters.AddWithValue("@MobileNumber", model.MobileNumber);
+                cmd.Parameters.AddWithValue("@MobileNumber", model.MobileNumber ?? "");
                 cmd.Parameters.AddWithValue("@EmailID", model.EmailID ?? "");
                 cmd.Parameters.AddWithValue("@CompanyName", model.CompanyName ?? "");
                 cmd.Parameters.AddWithValue("@GSTNumber", model.GSTNumber ?? "");

@@ -20,6 +20,8 @@ namespace WEBIXAProduct.Repository
 
             using (SqlConnection con = new SqlConnection(_con))
             {
+                UpdateExpiredCoupons();
+
                 SqlCommand cmd = new SqlCommand("SELECT * FROM tblCoupon WHERE IsDeleted = 0", con);
                 con.Open();
                 SqlDataReader dr = cmd.ExecuteReader();
@@ -100,6 +102,21 @@ namespace WEBIXAProduct.Repository
             return c;
         }
 
+        public void UpdateExpiredCoupons()
+        {
+            using (SqlConnection con = new SqlConnection(_con))
+            {
+                string query = @"UPDATE tblCoupon
+                         SET IsExpired = 1
+                         WHERE ExpiredDate < GETDATE()
+                         AND IsExpired = 0";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+
+                con.Open();
+                cmd.ExecuteNonQuery();
+            }
+        }
         // DELETE (Soft Delete)
         public void Delete(int id)
         {

@@ -87,14 +87,17 @@
                                     </div>
 
                                     <div class="col-md-6 mb-3">
-                                        <label class="small">Remarks <span style="color:red">*</span></label>
+                                        <label class="small">Remarks </label>
                                         <input type="text" asp-for="Account.Remarks"
-                                               class="form-control bg-transparent text-white border-secondary" required />
+                                               class="form-control bg-transparent text-white border-secondary"  />
                                     </div>
 
                                 </div>
 
                                 <button type="submit" class="btn btn-primary mt-2">Save</button>
+                                <button type="button" class="btn btn-secondary mt-2 ms-2" onclick="closeForm()">
+                                    Cancel
+                                </button>
 
                             </form>
                         </div>
@@ -208,6 +211,30 @@
 
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script>
+
+    
+        function clearForm(setFocus = true) {
+
+        document.getElementById("LogID").value = "";
+        document.getElementById("Account_TypeID").value = "";
+        document.getElementById("Account_Amount").value = "";
+        document.getElementById("Account_Remarks").value = "";
+
+        if (setFocus) {
+            setTimeout(() => {
+                document.getElementById("Account_TypeID").focus();
+            }, 100);
+        }
+    }
+        function closeForm() {
+
+        // Hide form
+        document.getElementById("incomeFormCard").style.display = "none";
+
+        // Clear fields
+        clearForm(false);
+    }
+
     const formCard = document.getElementById("incomeFormCard");
     const btn = document.getElementById("toggleFormBtn");
 

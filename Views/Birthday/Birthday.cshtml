@@ -1,0 +1,489 @@
+﻿@* @model BirthdayVM
+@Html.Partial("_CustomerHeader")
+
+<div class="container mt-4">
+
+    <!-- 🎉 Party Birthday -->
+    <h4 class="mb-3 text-primary">Today's Party Birthday</h4>
+
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Party Name</th>
+                <th>Company</th>
+                <th>Mobile</th>
+                <th>DOB</th>
+                <th>Office Address</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.PartyBirthdays.Count > 0)
+            {
+                foreach (var item in Model.PartyBirthdays)
+                {
+                    <tr>
+                        <td>@item.PartyName</td>
+                        <td>@item.CompanyName</td>
+                        <td>@item.MobileNo</td>
+                        <td>@item.DOB.ToString("dd-MM-yyyy")</td>
+                        <td>@item.OfficeAddress</td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="5" class="text-center">No Party Birthdays Today</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <!-- 🎉 Team Birthday -->
+    <h4 class="mt-5 mb-3 text-success">Today's Team Birthday</h4>
+
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Mobile</th>
+                <th>DOB</th>
+                <th>Address</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.TeamBirthdays.Count > 0)
+            {
+                foreach (var item in Model.TeamBirthdays)
+                {
+                    <tr>
+                        <td>@item.UserName</td>
+                        <td>@item.MobileNo</td>
+                        <td>@item.DOB.ToString("dd-MM-yyyy")</td>
+                        <td>@item.Address</td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="4" class="text-center">No Team Birthdays Today</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+</div>
+ *@
+
+
+
+                        @model BirthdayVM
+@Html.Partial("_CustomerHeader")
+
+<body>
+
+    <main>
+        <div class="main">
+
+            <!-- HEADER -->
+            <div class="top-content">
+                <div class="top-header px-4 py-4">
+                    <h4 class="text-capitalize">Today's Birthday'</h4>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb pt-3">
+                            <li class="breadcrumb-item">
+                                <a href="#" class="nav-link text-capitalize">Birthday</a>
+                            </li>
+                            <li class="breadcrumb-item active text-white text-capitalize">
+                                List
+                            </li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+
+
+            <!-- PARTY TABLE -->
+            <div class="container-fluid px-3 px-md-4 pb-4 admin-content">
+                <div class="row row-gap-3 mb-4">
+                    <div class="col-12">
+
+                        <div class="card p-3 bg-dark text-white border border-secondary border-opacity-25 mb-4">
+
+                            <h6>Today's Party Birthday</h6>
+
+                            <div class="d-flex justify-content-between my-3">
+                                <div>
+                                    <select id="entries"
+                                    class="form-select bg-dark text-white border-secondary border-opacity-25 shadow-none">
+                                        <option value="10">Show 10</option>
+                                        <option value="25">Show 25</option>
+                                        <option value="50">Show 50</option>
+                                        <option value="all">Show All</option>
+                                    </select>
+                                </div>
+                                <input type="text" id="search"
+                                class="form-control bg-transparent border-secondary border-opacity-25 shadow-none text-white w-25"
+                                placeholder="Search...">
+                            </div>
+                            <div class="table-responsive">
+
+                                <table class="table data-table table-bordered table-hover table-dark border-secondary border-opacity-25">
+
+                                    <thead>
+                                        <tr>
+                                            <th>#</th> <!-- ✅ NEW -->
+                                            <th>Party Name</th>
+                                            <th>Company</th>
+                                            <th>Mobile</th>
+                                            <th>DOB</th>
+                                            <th>Office Address</th>
+
+                                        </tr>
+                                    </thead>
+
+                                    <tbody>
+                                        @{
+                                            int i = 1;
+                                        }
+
+                                        @if (Model.PartyBirthdays.Count > 0)
+                                        {
+                                            foreach (var item in Model.PartyBirthdays)
+                                            {
+                                                <tr>
+                                                    <td>@i</td>
+                                                    <td>@item.PartyName</td>
+                                                    <td>@item.CompanyName</td>
+                                                    <td>@item.MobileNo</td>
+                                                    <td>@item.DOB.ToString("dd-MM-yyyy")</td>
+                                                    <td>@item.OfficeAddress</td>
+                                                </tr>
+                                                i++;
+                                            }
+                                        }
+                                        else
+                                        {
+                                            <tr>
+                                                <td colspan="6" class="text-center">No Party Birthdays Today</td>
+                                            </tr>
+                                        }
+
+                                    </tbody>
+
+                                </table>
+                            </div>
+
+                            <div class="row row-gap-3 align-items-center mt-3">
+                                <div class="col-md-6">
+                                    <div id="info"></div>
+                                </div>
+                                <div class="col-md-6">
+                                    <ul class="pagination gap-1 d-flex justify-content-end" id="pagination"></ul>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- SALES TABLE -->
+
+            <div class="container-fluid px-3 px-md-4 pb-4 admin-content">
+                <div class="row row-gap-3 mb-4">
+                    <div class="col-12">
+
+                        <div class="card p-3 bg-dark text-white border border-secondary border-opacity-25 mb-4">
+
+                            <h6>Today's Team Birthday</h6>
+
+                            <div class="d-flex justify-content-between my-3">
+                                <div>
+                                    <select id="entries"
+                                    class="form-select bg-dark text-white border-secondary border-opacity-25 shadow-none">
+                                        <option value="10">Show 10</option>
+                                        <option value="25">Show 25</option>
+                                        <option value="50">Show 50</option>
+                                        <option value="all">Show All</option>
+                                    </select>
+                                </div>
+                                <input type="text" id="search"
+                                class="form-control bg-transparent border-secondary border-opacity-25 shadow-none text-white w-25"
+                                placeholder="Search...">
+                            </div>
+                            <div class="table-responsive">
+
+                                <table class="table data-table table-bordered table-hover table-dark border-secondary border-opacity-25">
+
+                                    <thead>
+                                        <tr>
+                                            <th>#</th> <!-- ✅ NEW -->
+                                            <th>Name</th>
+                                            <th>Mobile</th>
+                                            <th>DOB</th>
+                                            <th>Address</th>
+
+
+                                        </tr>
+                                    </thead>
+
+                                    <tbody>
+                                        @{
+                                            int j = 1;
+                                        }
+
+                                        @if (Model.TeamBirthdays.Count > 0)
+                                        {
+                                            foreach (var item in Model.TeamBirthdays)
+                                            {
+                                                <tr>
+                                                    <td>@j</td>
+                                                    <td>@item.UserName</td>
+                                                    <td>@item.MobileNo</td>
+                                                    <td>@item.DOB.ToString("dd-MM-yyyy")</td>
+                                                    <td>@item.Address</td>
+
+                                                </tr>
+                                                j++;
+                                            }
+                                        }
+                                        else
+                                        {
+                                            <tr>
+                                                <td colspan="5" class="text-center">No Party Birthdays Today</td>
+                                            </tr>
+                                        }
+
+                                    </tbody>
+
+                                </table>
+                            </div>
+
+                            <div class="row row-gap-3 align-items-center mt-3">
+                                <div class="col-md-6">
+                                    <div id="info"></div>
+                                </div>
+                                <div class="col-md-6">
+                                    <ul class="pagination gap-1 d-flex justify-content-end" id="pagination"></ul>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+</body>
+
+<!-- DELETE MODAL -->
+<div id="deleteModal"
+     style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:#00000080; z-index:9999;">
+
+    <div style="background:#fff; width:320px; margin:15% auto; padding:20px; border-radius:10px; text-align:center;">
+
+        <h5 style="color:black;">Are you sure?</h5>
+        <p style="color:black;">Do you really want to delete this record?</p>
+
+        <input type="hidden" id="deleteId" />
+
+        <div class="mt-3">
+            <button onclick="deleteNow()" class="btn btn-danger">Yes, Delete</button>
+            <button onclick="closeModal()" class="btn btn-secondary">Cancel</button>
+        </div>
+
+    </div>
+</div>
+
+<!-- SCRIPT -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    document.getElementById("MobileNumber").addEventListener("input", function () {
+        this.value = this.value.replace(/[^0-9]/g, '');
+    });
+</script>
+
+<script>
+        function edit(id) {
+
+        document.getElementById("formCard").style.display = "block";
+
+        $.get('/SalesTeam/Edit/' + id, function (data) {
+
+            $('#TeamID').val(data.teamID || data.TeamID);
+            $('#UserName').val(data.userName || data.UserName);
+            $('#UserPassword').val(data.userPassword || data.UserPassword);
+            $('#TeamName').val(data.teamName || data.TeamName);
+            $('#MobileNumber').val(data.mobileNumber || data.MobileNumber);
+            $('#EmailID').val(data.emailID || data.EmailID);
+            $('#DOB').val(data.dob ? data.dob.split('T')[0] : '');
+            $('#CommPer').val(data.commPer ?? data.CommPer);
+            $('#HomeAddress').val(data.homeAddress || data.HomeAddress);
+            $('#AdharNumber').val(data.adharNumber || data.AdharNumber);
+            $('#PanNumber').val(data.panNumber || data.PanNumber);
+            $('#BankName').val(data.bankName || data.BankName);
+            $('#AccountNumber').val(data.accountNumber || data.AccountNumber);
+            $('#IFSCCode').val(data.ifscCode || data.IFSCCode);
+
+            document.getElementById("formCard").scrollIntoView({ behavior: "smooth" });
+
+                setTimeout(() => {
+        document.getElementById("UserName").focus();
+    }, 100);
+
+        });
+    }
+
+
+        function openAddForm() {
+
+        document.getElementById("formCard").style.display = "block";
+
+        // Reset form
+        $('#TeamID').val('');
+        $('#UserName').val('');
+        $('#UserPassword').val('');
+        $('#TeamName').val('');
+        $('#MobileNumber').val('');
+        $('#EmailID').val('');
+        $('#DOB').val('');
+        $('#CommPer').val('');
+        $('#HomeAddress').val('');
+        $('#AdharNumber').val('');
+        $('#PanNumber').val('');
+        $('#BankName').val('');
+        $('#AccountNumber').val('');
+        $('#IFSCCode').val('');
+
+        document.getElementById("formCard").scrollIntoView({ behavior: "smooth" });
+
+
+                setTimeout(() => {
+        document.getElementById("UserName").focus();
+    }, 100);
+    }
+
+
+    function confirmDelete(id) {
+        $('#deleteId').val(id);
+        $('#deleteModal').show();
+    }
+
+    function closeModal() {
+        $('#deleteModal').hide();
+    }
+
+    function deleteNow() {
+        var id = $('#deleteId').val();
+        window.location.href = '/SalesTeam/Delete/' + id;
+    }
+</script>
+
+
+<script>
+    let rowsPerPage = 10;
+    let currentPage = 1;
+
+    const table = document.querySelector(".data-table tbody");
+    const rows = Array.from(table.querySelectorAll("tr"));
+
+    const searchInput = document.getElementById("search");
+    const entriesSelect = document.getElementById("entries");
+    const pagination = document.getElementById("pagination");
+    const info = document.getElementById("info");
+
+    let filteredRows = [...rows];
+
+    // ===== RENDER TABLE =====
+    function renderTable() {
+        table.innerHTML = "";
+
+        let start = (currentPage - 1) * rowsPerPage;
+        let end = rowsPerPage === "all" ? filteredRows.length : start + rowsPerPage;
+
+        let pageRows = rowsPerPage === "all"
+            ? filteredRows
+            : filteredRows.slice(start, end);
+
+        pageRows.forEach(row => table.appendChild(row));
+
+        updateInfo(start, end);
+        renderPagination();
+    }
+
+    // ===== INFO =====
+    function updateInfo(start, end) {
+        if (filteredRows.length === 0) {
+            info.innerHTML = "No entries found";
+            return;
+        }
+
+        info.innerHTML = `Showing ${start + 1} to ${Math.min(end, filteredRows.length)} of ${filteredRows.length} entries`;
+    }
+
+    // ===== PAGINATION =====
+    function renderPagination() {
+        pagination.innerHTML = "";
+
+        if (rowsPerPage === "all") return;
+
+        let totalPages = Math.ceil(filteredRows.length / rowsPerPage);
+
+        // Previous
+        pagination.innerHTML += `
+            <li class="page-item ${currentPage === 1 ? "disabled" : ""}">
+                <a class="page-link" href="#" onclick="changePage(${currentPage - 1})">Prev</a>
+            </li>`;
+
+        // Pages
+        for (let i = 1; i <= totalPages; i++) {
+            pagination.innerHTML += `
+                <li class="page-item ${i === currentPage ? "active" : ""}">
+                    <a class="page-link" href="#" onclick="changePage(${i})">${i}</a>
+                </li>`;
+        }
+
+        // Next
+        pagination.innerHTML += `
+            <li class="page-item ${currentPage === totalPages ? "disabled" : ""}">
+                <a class="page-link" href="#" onclick="changePage(${currentPage + 1})">Next</a>
+            </li>`;
+    }
+
+    // ===== CHANGE PAGE =====
+    function changePage(page) {
+        let totalPages = Math.ceil(filteredRows.length / rowsPerPage);
+        if (page < 1 || page > totalPages) return;
+
+        currentPage = page;
+        renderTable();
+    }
+
+    // ===== SEARCH =====
+    searchInput.addEventListener("keyup", function () {
+        let value = this.value.toLowerCase();
+
+        filteredRows = rows.filter(row =>
+            row.innerText.toLowerCase().includes(value)
+        );
+
+        currentPage = 1;
+        renderTable();
+    });
+
+    // ===== ENTRIES =====
+    entriesSelect.addEventListener("change", function () {
+        rowsPerPage = this.value === "all" ? "all" : parseInt(this.value);
+
+        currentPage = 1;
+        renderTable();
+    });
+
+    // ===== INIT =====
+    renderTable();
+</script>

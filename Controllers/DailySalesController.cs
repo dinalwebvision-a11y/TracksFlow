@@ -26,6 +26,8 @@ namespace WEBIXAProduct.Controllers
             var list = _repo.GetAll(teamId); // ✅ PASS teamId
 
             ViewBag.PartyList = _partyRepo.GetByTeamCustomer(customerId);
+            ViewBag.ProductList = _repo.GetByCustomer(customerId);
+
 
             var dashboard = _repo.GetCurrentMonthTarget(teamId);
 

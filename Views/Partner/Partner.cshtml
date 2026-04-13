@@ -154,6 +154,7 @@
                                 </div>
 
                                 <button type="submit" class="btn btn-primary mt-2">Save</button>
+                                <button type="button" class="btn btn-secondary mt-2 ms-2" onclick="closeForm()">Cancel</button>
 
                             </form>
                         </div>
@@ -328,6 +329,25 @@
     }, 100);
     }
 
+                function closeForm() {
+        document.getElementById("partnerFormCard").style.display = "none";
+
+        // reset form
+
+        // Reset all fields
+        $('#PartnerID').val('');
+        $('#PartnerName').val('');
+        $('#MobileNumber').val('');
+        $('#EmailID').val('');
+        $('#DOB').val('');
+        $('#HomeAddress').val('');
+        $('#BankName').val('');
+        $('#AccountNumber').val('');
+        $('#IFSCCode').val('');
+        $('#AdharNumber').val('');
+        $('#PanNumber').val('');
+        $('#PartnerPer').val('');
+    }
 
         function confirmDelete(id) {
             document.getElementById("deleteId").value = id;

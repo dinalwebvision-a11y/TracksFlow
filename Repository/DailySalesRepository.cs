@@ -20,17 +20,21 @@ namespace WEBIXAProduct.Repository
             using (SqlConnection con = new SqlConnection(_con))
             {
                 string query = @"SELECT 
-                        l.LogID,
-                        l.LogDate,
-                        l.TeamID,
-                        l.PartyID,
-                        p.PartyName,
-                        l.SalesAmount,
-                        l.Remarks
-                     FROM tblDailySales l
-                     INNER JOIN tblSalesParty p 
-                        ON l.PartyID = p.PartyID
-                     WHERE l.TeamID = @TeamID";   // ✅ FILTER ADDED
+    l.LogID,
+    l.LogDate,
+    l.TeamID,
+    l.PartyID,
+    p.PartyName,
+    l.ProductID,
+    pr.ProductName,
+    l.SalesAmount,
+    l.Remarks
+FROM tblDailySales l
+INNER JOIN tblSalesParty p ON l.PartyID = p.PartyID
+LEFT JOIN tblProduct pr ON l.ProductID = pr.ProductID
+WHERE l.TeamID = @TeamID
+ORDER BY l.LogDate DESC
+";   // ✅ FILTER ADDED
 
                 SqlCommand cmd = new SqlCommand(query, con);
                 cmd.Parameters.AddWithValue("@TeamID", teamId); // ✅ PARAMETER
@@ -48,7 +52,9 @@ namespace WEBIXAProduct.Repository
                         PartyID = Convert.ToInt32(reader["PartyID"]),
                         PartyName = reader["PartyName"].ToString(),
                         SalesAmount = Convert.ToDecimal(reader["SalesAmount"]),
-                        Remarks = reader["Remarks"].ToString()
+                        Remarks = reader["Remarks"].ToString(),
+                        ProductID = reader["ProductID"] != DBNull.Value ? Convert.ToInt32(reader["ProductID"]) : (int?)null,
+                        ProductName = reader["ProductName"]?.ToString()
                     });
                 }
             }
@@ -67,9 +73,10 @@ namespace WEBIXAProduct.Repository
                 {
                     // 1. Insert into tblDailySales
                     string insertQuery = @"INSERT INTO tblDailySales
-                (LogDate, TeamID, PartyID, SalesAmount, Remarks)
-                VALUES
-                (@LogDate, @TeamID, @PartyID, @SalesAmount, @Remarks)";
+(LogDate, TeamID, PartyID, ProductID, SalesAmount, Remarks)
+VALUES
+(@LogDate, @TeamID, @PartyID, @ProductID, @SalesAmount, @Remarks)
+";
 
                     SqlCommand cmd = new SqlCommand(insertQuery, con, trans);
 
@@ -78,13 +85,16 @@ namespace WEBIXAProduct.Repository
                     cmd.Parameters.AddWithValue("@PartyID", model.PartyID);
                     cmd.Parameters.AddWithValue("@SalesAmount", model.SalesAmount);
                     cmd.Parameters.AddWithValue("@Remarks", model.Remarks ?? "");
+                    cmd.Parameters.AddWithValue("@ProductID", (object?)model.ProductID ?? DBNull.Value);
+
 
                     cmd.ExecuteNonQuery();
 
                     // 2. Update TotalBusiness in tblSalesParty
                     string updateParty = @"UPDATE tblSalesParty
-                                  SET TotalBusiness = ISNULL(TotalBusiness,0) + @SalesAmount
-                                  WHERE PartyID = @PartyID";
+                       SET TotalBusiness = ISNULL(TotalBusiness,0) + @SalesAmount,
+                           TotalOutStanding = ISNULL(TotalOutStanding,0) + @SalesAmount
+                       WHERE PartyID = @PartyID";
 
                     SqlCommand cmdUpdateParty = new SqlCommand(updateParty, con, trans);
                     cmdUpdateParty.Parameters.AddWithValue("@SalesAmount", model.SalesAmount);
@@ -131,6 +141,7 @@ AND y.YearNo = @YearNo";
                 }
             }
         }
+
         public SalesLogVM GetCurrentMonthTarget(int teamId)
         {
             using (SqlConnection con = new SqlConnection(_con))
@@ -177,6 +188,36 @@ AND y.YearNo = @YearNo";
             }
         }
 
+        public List<Product> GetByCustomer(int customerId)
+        {
+            List<Product> list = new List<Product>();
+
+            using (SqlConnection con = new SqlConnection(_con))
+            {
+                string query = @"SELECT ProductID, ProductName 
+                 FROM tblProduct 
+                 WHERE CustomerID = @CustomerID 
+                 AND IsDeleted = 0
+";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.AddWithValue("@CustomerID", customerId);
+
+                con.Open();
+                SqlDataReader dr = cmd.ExecuteReader();
+
+                while (dr.Read())
+                {
+                    list.Add(new Product
+                    {
+                        ProductID = Convert.ToInt32(dr["ProductID"]),
+                        ProductName = dr["ProductName"].ToString()
+                    });
+                }
+            }
+
+            return list;
+        }
 
     }
 }

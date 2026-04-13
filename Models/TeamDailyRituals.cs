@@ -41,7 +41,7 @@ namespace WEBIXAProduct.Models
 
         public int CompletedTask { get; set; }
 
-        public decimal Effectiveness { get; set; }
+        public decimal Effectivness { get; set; }
     }
 
 

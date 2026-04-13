@@ -246,7 +246,7 @@ namespace WEBIXAProduct.Repository
                         TotalTask = Convert.ToInt32(dr["TotalTask"]),
                         CompletedTask = Convert.ToInt32(dr["CompletedTask"]),
                         PendingTask = Convert.ToInt32(dr["PendingTask"]),
-                        Effectiveness = Convert.ToDecimal(dr["Effectivness"])
+                        Effectivness = Convert.ToDecimal(dr["Effectivness"])
                     });
                 }
             }
@@ -395,6 +395,49 @@ AND CAST(LogDate AS DATE) = CAST(@TaskDate AS DATE)";
                     throw;
                 }
             }
+        }
+
+        public List<TeamSummaryVM> GetTeamProductivity(int customerId)
+        {
+            List<TeamSummaryVM> list = new List<TeamSummaryVM>();
+
+            using (SqlConnection con = new SqlConnection(_con))
+            {
+                string query = @"
+            SELECT 
+                d.LogDate,
+                st.Name AS TeamName,
+                d.TotalTask,
+                d.PendingTask,
+                d.CompletedTask,
+                d.Effectivness
+            FROM tblDRSummaryTeam d
+            INNER JOIN tblSalesTeam st ON d.TeamID = st.TeamID
+            WHERE st.CustomerID = @CustomerID
+            ORDER BY d.LogDate DESC";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.AddWithValue("@CustomerID", customerId);
+
+                con.Open();
+                SqlDataReader dr = cmd.ExecuteReader();
+                
+
+                while (dr.Read())
+                {
+                    list.Add(new TeamSummaryVM
+                    {
+                        LogDate = Convert.ToDateTime(dr["LogDate"]),
+                        TeamName = dr["TeamName"].ToString(),
+                        TotalTask = Convert.ToInt32(dr["TotalTask"]),
+                        PendingTask = Convert.ToInt32(dr["PendingTask"]),
+                        CompletedTask = Convert.ToInt32(dr["CompletedTask"]),
+                        Effectivness = Convert.ToDecimal(dr["Effectivness"])
+                    });
+                }
+            }
+
+            return list;
         }
 
 

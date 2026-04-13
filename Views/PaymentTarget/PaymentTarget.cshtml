@@ -182,12 +182,10 @@
                                         <tr>
                                             <th>#</th> <!-- ✅ NEW -->
                                             <th>Team</th>
-                                            <th>Month</th>
-                                            <th>Year</th>
+                                            <th>Month - Year</th>
                                             <th>Target</th>
                                             <th>Achieved</th>
                                             <th>%</th>
-                                            <th>Date</th>
                                         </tr>
                                     </thead>
 
@@ -200,12 +198,10 @@
                                             <tr>
                                                 <td>@i</td> <!-- ✅ SERIAL NUMBER -->
                                                 <td>@item.UserName</td>
-                                                <td>@item.MonthName</td>
-                                                <td>@item.YearNo</td>
+                                                <td>@item.MonthName - @item.YearNo</td>
                                                 <td>@item.TargetAmount</td>
                                                 <td>@item.Achieved</td>
                                                 <td>@item.AchievedPer</td>
-                                                <td>@item.TargetDate.ToString("dd-MM-yyyy")</td>
                                             </tr>
                                             i++;
 

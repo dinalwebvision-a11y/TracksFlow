@@ -23,7 +23,9 @@
     <!-- Sidebar -->
     <div class="sidebar bg-dark border-end border-1 border-white border-opacity-10 position-fixed text-white vh-100 ps-0 p-3 z-3">
 
-        <h4 class="mb-4 text-center">Sales Team</h4>
+        <h4 class="mb-4 text-center">
+            @(teamType == "SalesTeam" ? "Sales Team" : teamType == "PaymentTeam" ? "Payment Team" : "Team")
+        </h4>
 
         <!-- User -->
         <div class="text-center py-4">
@@ -93,15 +95,14 @@
                 </a>
             </li>
 }
-                       @if (teamType == "SalesTeam")
-{
+ 
             <li class="nav-item">
                 <a class="nav-link d-flex gap-2 px-4" asp-area="" asp-controller="TeamSide" asp-action="TeamTasks">
                     <i class="bi bi-cast"></i>
                     <span> Daily Rituals</span>
                 </a>
             </li>
-}
+
 
 
             <li class="nav-item">
@@ -376,16 +377,12 @@
                         </ul>
                     </div>
  *@                    <!-- Notifications -->
-                    <div class="dropdown">
+                   @*  <div class="dropdown">
                         <button class="btn text-white border border-white border-opacity-25 rounded-circle position-relative"
                                 data-bs-toggle="dropdown">
                             <i class="bi bi-cake2"></i>
-                           @*  <span class="position-absolute top-0 start-100 translate-middle badge bg-danger text-white">
-                                3
-                            </span> *@
-                        </button>
-                        
-                </div>
+                        </button>     
+                </div> *@
                 <!-- user  -->
                 <div class="dropdown">
                     <button class="p-0 d-flex align-items-center gap-2 bg-transparent border-0 text-white"

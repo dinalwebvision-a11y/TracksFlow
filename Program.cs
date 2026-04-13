@@ -36,6 +36,7 @@ builder.Services.AddScoped<IPaymentModulereportRepository, PaymentModulereportRe
 builder.Services.AddScoped<IAccountModuleReportRepository, AccountModuleReportRepository>();
 builder.Services.AddScoped<IProductRepository, ProductRepository>();
 builder.Services.AddScoped<IUpdateCustomerRepository, UpdateCustomerRepository>();
+builder.Services.AddScoped<IBirthdayRepository, BirthdayRepository>();
 
 
 

@@ -35,7 +35,7 @@ namespace WEBIXAProduct.Controllers
                 HttpContext.Session.SetString("PartnerName", user.PartnerName);
                 HttpContext.Session.SetString("MobileNumber", user.MobileNumber);
 
-                return RedirectToAction("PartnerDashboard");
+                return RedirectToAction("PartnerAddCustomer", "PartnerAddCustomer");
             }
 
             TempData["Error"] = "Invalid Mobile Number or Password";

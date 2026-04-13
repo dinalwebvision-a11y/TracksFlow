@@ -186,6 +186,9 @@
                                 </div>
 
                                 <button type="submit" class="btn btn-primary mt-2">Save</button>
+                                <button type="button" class="btn btn-secondary mt-2 ms-2" onclick="closeForm()">
+                                    Cancel
+                                </button>
 
                             </form>
                         </div>
@@ -328,6 +331,29 @@
 </script>
 
 <script>
+        function closeForm() {
+
+        // Hide form
+        document.getElementById("formCard").style.display = "none";
+
+        // Reset all fields
+        $('#TeamID').val('');
+        $('#UserName').val('');
+        $('#UserPassword').val('');
+        $('#TeamName').val('');
+        $('#MobileNumber').val('');
+        $('#EmailID').val('');
+        $('#DOB').val('');
+        $('#CommPer').val('');
+        $('#HomeAddress').val('');
+        $('#AdharNumber').val('');
+        $('#PanNumber').val('');
+        $('#BankName').val('');
+        $('#AccountNumber').val('');
+        $('#IFSCCode').val('');
+    }
+
+
         function edit(id) {
 
         document.getElementById("formCard").style.display = "block";

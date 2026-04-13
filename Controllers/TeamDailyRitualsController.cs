@@ -76,20 +76,15 @@ namespace WEBIXAProduct.Controllers
         {
             int customerId = HttpContext.Session.GetInt32("CustomerID") ?? 0;
 
-            TeamDailyRitualsVM vm = new TeamDailyRitualsVM();
+            if (customerId == 0)
+            {
+                return RedirectToAction("Login", "Customer");
+            }
 
-          
-            // 🔥 MASTER LIST (optional if you still need it)
-            vm.RitualList = _repo.GetByCustomer(customerId);
+            var data = _repo.GetTeamProductivity(customerId);
 
-            // 🔥 DAILY TASK LIST (THIS WAS MISSING)
-            vm.TaskList = _repo.GetDailyTeamTasks(customerId);
+            return View(data);
 
-            // 🔥 TEAM DROPDOWN
-            vm.TeamList = _repo.GetTeams(customerId);
-
-            
-            return View(vm);
         }
 
     }

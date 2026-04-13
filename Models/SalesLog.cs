@@ -9,6 +9,9 @@
         public decimal SalesAmount { get; set; }
         public string Remarks { get; set; }
         public string PartyName { get; set; }
+        public int? ProductID { get; set; }
+        public string ProductName { get; set; }
+
     }
 
     public class SalesLogVM

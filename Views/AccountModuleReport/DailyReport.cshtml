@@ -84,12 +84,12 @@
 
                                     <div class="col-md-3">
                                         <button type="submit" class="btn btn-primary">
-                                            <i class="bi bi-filter"></i>
+                                            Search
                                         </button>
 
-                                        <a href="/AccountModuleReport/DailyReport" class="btn btn-secondary">
+                                        @* <a href="/AccountModuleReport/DailyReport" class="btn btn-secondary">
                                             <i class="bi bi-x-circle"></i>
-                                        </a>
+                                        </a> *@
                                     </div>
 
                                 </div>
@@ -128,10 +128,10 @@
                                                 <tr>
                                                     <td>@i</td>
                                                     <td>@item.Date.ToString("dd-MM-yyyy")</td>
-                                                    <td class="text-success">@item.Profit</td>
-                                                    <td class="text-danger">@item.Loss</td>
+                                                    <td class="text-success">@item.Profit.00</td>
+                                                    <td class="text-danger">@item.Loss.00</td>
                                                     <td class="@(item.NetProfit >= 0 ? "text-success" : "text-danger")">
-                                                        @item.NetProfit
+                                                        @item.NetProfit.00
                                                     </td>
                                                 </tr>
                                                 i++;
@@ -139,9 +139,11 @@
 
                                             <tr style="font-weight:bold;">
                                                 <td colspan="2">Total</td>
-                                                <td class="text-success">@totalProfit</td>
-                                                <td class="text-danger">@totalLoss</td>
-                                                <td>@totalNet</td>
+                                                <td class="text-success fw-bold">@totalProfit.00</td>
+                                                <td class=" fw-bold text-danger">@totalLoss.00</td>
+                                                <td class="fw-bold">
+                                                    @totalNet.00
+                                                </td>
                                             </tr>
                                         }
                                         else

@@ -80,6 +80,7 @@
                                 </div>
 
                                 <button type="submit" class="btn btn-primary mt-2">Save</button>
+                                <button type="button" class="btn btn-secondary mt-2 ms-2" onclick="closeForm()">Cancel</button>
 
                             </form>
                         </div>
@@ -213,6 +214,14 @@
             setTimeout(() => {
         document.getElementById("YearNo").focus();
     }, 100);
+    }
+
+               function closeForm() {
+        document.getElementById("yearFormCard").style.display = "none";
+
+        // Reset fields
+        $('#YearID').val('');
+        $('#YearNo').val('');
     }
 
 

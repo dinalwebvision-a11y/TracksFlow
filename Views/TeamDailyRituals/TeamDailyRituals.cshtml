@@ -85,6 +85,7 @@
                                 </div>
 
                                 <button type="submit" class="btn btn-primary mt-2">Save</button>
+                                <button type="button" class="btn btn-secondary mt-2 ms-2" onclick="closeForm()">Cancel</button>
 
                             </form>
                         </div>
@@ -205,6 +206,15 @@
 </div>
 
 <script>
+        function closeForm() {
+        form.style.display = "none";
+
+        // clear form
+        logId.value = "";
+        task.value = "";
+        team.value = "";
+    }
+
     const form = document.getElementById("ritualFormCard");
     const toggleBtn = document.getElementById("toggleFormBtn");
 
@@ -217,6 +227,8 @@
         logId.value = "";
         task.value = "";
         team.value = "";
+            setTimeout(() => team.focus(), 100); // 🔥 autofocus on Task
+
     }
 
     toggleBtn.addEventListener("click", openAddForm);
@@ -231,6 +243,9 @@
             team.value = this.dataset.team;
 
             form.style.display = "block";
+
+                    setTimeout(() => team.focus(), 100); // 🔥 autofocus here also
+
         });
     });
 

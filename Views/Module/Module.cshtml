@@ -89,6 +89,7 @@
                                 </div>
 
                                 <button type="submit" class="btn btn-primary mt-2">Save</button>
+                                <button type="button" class="btn btn-secondary mt-2 ms-2" onclick="closeForm()">Cancel</button>
 
                             </form>
 
@@ -209,6 +210,16 @@
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
     <script>
+
+            function closeForm() {
+        document.getElementById("moduleFormCard").style.display = "none";
+
+        // clear form
+        $('#ModuleID').val('');
+        $('#ModuleName').val('');
+        $('#Price').val('');
+    }
+
              function edit(id) {
         console.log("Clicked ID:", id);
 

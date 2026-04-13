@@ -71,6 +71,7 @@
                                 </div>
 
                                 <button type="submit" class="btn btn-primary mt-2">Save</button>
+                                <button type="button" class="btn btn-secondary mt-2 ms-2" onclick="closeForm()">Cancel</button>
 
                             </form>
                         </div>
@@ -219,6 +220,14 @@
     </script>
 
 <script>
+        function closeForm() {
+        form.style.display = "none";
+
+        // optional: clear form when closing
+        logId.value = "";
+        task.value = "";
+    }
+
     // ===== ELEMENTS =====
     const form = document.getElementById("ritualFormCard");
     const toggleBtn = document.getElementById("toggleFormBtn");

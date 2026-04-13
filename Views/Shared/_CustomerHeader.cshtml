@@ -108,6 +108,13 @@
 
                             <li>
                                 <a class="text-light py-0"
+                                   asp-area="" asp-controller="Product" asp-action="ProductAdd">
+                                    Add Product
+                                </a>
+                            </li>
+                            
+                            <li>
+                                <a class="text-light py-0"
                                    asp-controller="SalesTeam" asp-action="SalesTeam">
                                     Manage Team
                                 </a>
@@ -279,7 +286,7 @@
                             <li>
                                 <a class="text-light py-1"
                                    asp-controller="Type" asp-action="AccountType">
-                                    Manage Income/Type
+                                    Manage Ledger
                                 </a>
                             </li>
 
@@ -360,6 +367,12 @@
                     </ul>
                 </div>
 
+                    <div class="collapse" id="dailyritualsMenu">
+                        <ul class="nav flex-column ms-4 my-3 gap-3">
+                            <li><a class="text-light py-0" asp-area="" asp-controller="DailyRituals" asp-action="TodayTask">Today's Task</a></li>
+                        </ul>
+                    </div>
+
                 <div class="collapse" id="dailyritualsMenu">
                     <ul class="nav flex-column ms-4 my-3 gap-3">
                             <li><a class="text-light py-0" asp-area="" asp-controller="DailyRituals" asp-action="MyProductivity">My Productivity</a></li>
@@ -384,13 +397,13 @@
                 </a>
             </li>
 
-            <li class="nav-item">
+            @* <li class="nav-item">
                 <a class="nav-link d-flex gap-2 px-4" asp-area="" asp-controller="Product" asp-action="ProductAdd">
                     <i class="bi bi-cast"></i>
                     <span>Add Product</span>
                 </a>
             </li>
-
+ *@
             <li class="nav-item">
                 <a class="nav-link d-flex gap-2 px-4" asp-area="" asp-controller="UpdateCustomer" asp-action="UpdateProfile">
                     <i class="bi bi-cast"></i>
@@ -656,13 +669,12 @@
                     </div>
  *@                    <!-- Notifications -->
                     <div class="dropdown">
-                        <button class="btn text-white border border-white border-opacity-25 rounded-circle position-relative"
-                                data-bs-toggle="dropdown">
+                        <a asp-area="" asp-controller="Birthday" asp-action="Birthday"
+                           class="btn text-white border border-white border-opacity-25 rounded-circle position-relative">
                             <i class="bi bi-cake2"></i>
-                            @* <span class="position-absolute top-0 start-100 translate-middle badge bg-danger text-white">
-                                3
-                            </span> *@
-                        </button>
+                        </a>
+                    </div>
+
                         @* <ul class="dropdown-menu dropdown-menu-end bg-dark p-0 border border-secondary border-opacity-25">
                             <h5 class="text-white bg-dark p-3 border-bottom border-secondary border-opacity-25 text-capitalize">
                                 Notifications
@@ -703,8 +715,8 @@
                                 all
                             </button>
                     </div>
-                    </ul> *@
-                </div>
+                    </ul> 
+                </div>*@
                 <!-- user  -->
                 <div class="dropdown">
                     <button class="p-0 d-flex align-items-center gap-2 bg-transparent border-0 text-white"

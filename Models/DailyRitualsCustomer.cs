@@ -26,5 +26,14 @@
         public bool IsCompleted { get; set; }
     }
 
+    public class DRSummaryVM
+    {
+        public DateTime Date { get; set; }
+        public int TotalTask { get; set; }
+        public int PendingTask { get; set; }
+        public int CompletedTask { get; set; }
+        public decimal Effectivness { get; set; }
+    }
+
 
 }

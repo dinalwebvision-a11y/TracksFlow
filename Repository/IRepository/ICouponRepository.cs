@@ -8,5 +8,7 @@ namespace WEBIXAProduct.Repository.IRepository
         void Save(Coupon c);
         Coupon GetById(int id);
         void Delete(int id);
+
+        void UpdateExpiredCoupons();
     }
 }

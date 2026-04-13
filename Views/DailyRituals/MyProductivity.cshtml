@@ -1,11 +1,5 @@
-﻿@model DailyRitualsVM
+﻿@model List<DRSummaryVM>
 @Html.Partial("_CustomerHeader")
-@{
-    int total = Model.RitualList != null ? Model.RitualList.Count : 0;
-    int completed = Model.RitualList != null ? Model.RitualList.Count(x => x.IsCompleted) : 0;
-
-    decimal effectiveness = total > 0 ? (completed * 100m) / total : 0;
-}
 
 <body>
     <main>
@@ -58,18 +52,6 @@
 
                             <h6>Ritual List</h6>
 
-                            <div class="d-flex justify-content-between align-items-center">
-                                <form method="get">
-                                    <input type="date" name="selectedDate" value="@Model.SelectedDate.ToString("yyyy-MM-dd")" />
-                                    <button type="submit">Filter</button>
-                                </form>
-                                <div class="text-end">
-                                    <span class="badge bg-success fs-6 p-2">
-                                        Effectiveness: @effectiveness.ToString("0.##") %
-                                    </span>
-                                </div>
-                            </div>
-
                             <div class="d-flex justify-content-between my-3">
                                 <div>
                                     <select id="entries"
@@ -90,10 +72,12 @@
                                     <thead>
                                         <tr>
                                             <th>#</th> <!-- ✅ NEW -->
-                                            <th>Status</th>
                                             <th>Date</th>
-                                            <th>Task</th>
-                                            @* <th>Action</th> *@
+                                            <th>Total Task</th>
+                                            <th>Pending Task</th>
+                                            <th>Completed Task</th>
+                                            <th>Effectiveness (%)</th>
+
                                         </tr>
                                     </thead>
 
@@ -102,39 +86,18 @@
                                             int i = 1;
                                         }
 
-                                        @if (Model.RitualList != null && Model.RitualList.Count > 0)
+                                        @if (Model != null && Model.Count > 0)
                                         {
-                                            foreach (var item in Model.RitualList)
+                                            foreach (var item in Model)
                                             {
-                                                var isToday = item.CreateDate.Date == DateTime.Now.Date;
-
-                                                <tr data-date="@item.CreateDate.ToString("yyyy-MM-dd")">
-                                                    <td>@i</td> <!-- ✅ SERIAL NUMBER -->
-
-                                                    <td>
-                                                        @if (isToday)
-                                                        {
-                                                            <input type="checkbox"
-                                                                   class="complete-checkbox"
-                                                                   data-id="@item.LogID"
-                                                            @(item.IsCompleted ? "checked" : "") />
-                                                        }
-                                                        else
-                                                        {
-                                                            if (item.IsCompleted)
-                                                            {
-                                                                <span class="text-success">Completed</span>
-                                                            }
-                                                            else
-                                                            {
-                                                                <span class="text-warning">Pending</span>
-                                                            }
-                                                        }
-                                                    </td>
-
-                                                    <td>@item.CreateDate.ToString("dd-MM-yyyy")</td>
-                                                    <td>@item.Task</td>
-
+                                                
+                                                <tr>
+                                                    <td>@i</td>
+                                                    <td>@item.Date.ToString("dd-MM-yyyy")</td>
+                                                    <td>@item.TotalTask</td>
+                                                    <td>@item.PendingTask</td>
+                                                    <td>@item.CompletedTask</td>
+                                                    <td>@item.Effectivness</td>
                                                 </tr>
                                                 i++;
 
@@ -143,7 +106,7 @@
                                         else
                                         {
                                             <tr>
-                                                <td colspan="3" class="text-center text-warning">
+                                                <td colspan="5" class="text-center text-warning">
                                                     No Data Available
                                                 </td>
                                             </tr>

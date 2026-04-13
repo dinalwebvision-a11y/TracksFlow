@@ -15,6 +15,9 @@ namespace WEBIXAProduct.Repository.IRepository
         List<TeamDailyTaskVM> GetDailyTeamTasks(int customerId);
 
         List<SelectListItem> GetTeams(int customerId); // 🔥 dropdown
+
+        List<TeamSummaryVM> GetTeamProductivity(int customerId);
+
     }
 
 }

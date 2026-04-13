@@ -146,7 +146,7 @@ namespace WEBIXAProduct.Repository
                         OfficeAddress = dr["OfficeAddress"].ToString(),
                         TotalBusiness = dr["TotalBusiness"] as decimal?,
                         TotalOutstanding = dr["TotalOutstanding"] as decimal?,
-                        TotalBalance = dr["TotalBalance"] as decimal?,
+                        TotalBalance = dr["TotalCollection"] as decimal?,
                         IsDisable = Convert.ToBoolean(dr["IsDisable"])
                     });
                 }
@@ -154,7 +154,6 @@ namespace WEBIXAProduct.Repository
 
             return list;
         }
-
 
         public SalesParty GetById(int id)
         {
@@ -190,7 +189,7 @@ namespace WEBIXAProduct.Repository
             {
                 string query = @"INSERT INTO tblSalesParty
             (PartyName, MobileNumber, EmailID, CompanyName, GSTNumber, DOB, OfficeAddress,
-             TotalBusiness, TotalOutstanding, TotalBalance, IsDisable, CustomerID)
+             TotalBusiness, TotalOutstanding, TotalCollection, IsDisable, CustomerID)
             VALUES
             (@PartyName, @MobileNumber, @EmailID, @CompanyName, @GSTNumber, @DOB, @OfficeAddress,
              0, 0, 0, 0, @CustomerID)";

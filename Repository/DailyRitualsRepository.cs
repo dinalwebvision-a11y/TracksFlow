@@ -485,7 +485,47 @@ AND CAST(TaskDate AS DATE)=CAST(@Date AS DATE)
 
             return list;
         }
-    
+
+        public List<DRSummaryVM> GetCustomerProductivity(int customerId)
+        {
+            List<DRSummaryVM> list = new List<DRSummaryVM>();
+
+            using (SqlConnection con = new SqlConnection(_con))
+            {
+                string query = @"
+            SELECT 
+                LogDate,
+                TotalTask,
+                PendingTask,
+                CompletedTask,
+                Effectivness
+            FROM tblDRSummaryCus
+            WHERE CustomerID = @CustomerID
+            ORDER BY LogDate DESC";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.AddWithValue("@CustomerID", customerId);
+
+                con.Open();
+                SqlDataReader dr = cmd.ExecuteReader();
+                
+
+                while (dr.Read())
+                {
+                    list.Add(new DRSummaryVM
+                    {
+                        Date = Convert.ToDateTime(dr["LogDate"]),
+                        TotalTask = Convert.ToInt32(dr["TotalTask"]),
+                        PendingTask = Convert.ToInt32(dr["PendingTask"]),
+                        CompletedTask = Convert.ToInt32(dr["CompletedTask"]),
+                        Effectivness = Convert.ToDecimal(dr["Effectivness"])
+                    });
+                }
+            }
+
+            return list;
+        }
+
     }
 
 }

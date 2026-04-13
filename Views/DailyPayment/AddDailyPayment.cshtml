@@ -112,15 +112,16 @@
                                     </div>
 
                                     <div class="col-md-6 mb-3">
-                                        <label class="small">Remarks <span class="required">*</span></label>
+                                        <label class="small">Remarks </label>
                                         <input name="Remarks"
                                                class="form-control bg-transparent text-white border-secondary"
-                                               required />
+                                                />
                                     </div>
 
                                 </div>
 
                                 <button type="submit" class="btn btn-primary mt-2">Save</button>
+                                <button type="button" class="btn btn-secondary mt-2 ms-2" onclick="closeForm()">Cancel</button>
 
                             </form>
                         </div>
@@ -215,17 +216,21 @@
 
 
 <script>
-    document.getElementById("toggleFormBtn").addEventListener("click", function () {
-        var form = document.getElementById("targetFormCard");
+        const form = document.getElementById("targetFormCard");
+    const toggleBtn = document.getElementById("toggleFormBtn");
 
-        if (form.style.display === "none") {
-            form.style.display = "block";
-            this.innerText = "Close Form";
-        } else {
-            form.style.display = "none";
-            this.innerText = "+ Add Target";
-        }
+    toggleBtn.addEventListener("click", function () {
+        form.style.display = "block";
     });
+    function closeForm() {
+        form.style.display = "none";
+
+        // clear form fields
+        document.querySelector("select[name='PartyID']").value = "";
+        document.querySelector("input[name='PaymentAmount']").value = "";
+        document.querySelector("input[name='Remarks']").value = "";
+    }
+
 </script>
 
 <script>

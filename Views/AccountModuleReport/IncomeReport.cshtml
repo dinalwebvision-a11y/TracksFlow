@@ -103,12 +103,12 @@
 
                                     <div class="col-md-3">
                                         <button type="submit" class="btn btn-primary">
-                                            <i class="bi bi-filter"></i>
+                                            Search
                                         </button>
 
-                                        <a href="/AccountModuleReport/IncomeReport" class="btn btn-secondary">
+                                        @* <a href="/AccountModuleReport/IncomeReport" class="btn btn-secondary">
                                             <i class="bi bi-x-circle"></i>
-                                        </a>
+                                        </a> *@
                                     </div>
 
                                 </div>
@@ -144,7 +144,7 @@
                                                     <td>@i</td>
                                                     <td>@item.LogDate.ToString("dd-MM-yyyy")</td>
                                                     <td>@item.TypeName</td>
-                                                    <td class="text-success">@item.TotalIncome</td>
+                                                    <td >@item.TotalIncome.00</td>
 
                                                 </tr>
                                                 i++;
@@ -152,7 +152,7 @@
 
                                             <tr style="font-weight:bold;">
                                                 <td colspan="3">Total</td>
-                                                <td class="text-success fw-bold">@total</td>
+                                                <td class=" fw-bold">@total.00</td>
                                             </tr>
                                         }
                                         else

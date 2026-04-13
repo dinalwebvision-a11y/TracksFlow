@@ -14,6 +14,8 @@ namespace WEBIXAProduct.Repository.IRepository
         void UpdateSummary(int logId);
         void InsertDailyTasks(int customerId, DateTime date);
         List<DailyRitualsCustomer> GetTasksByDate(int customerId, DateTime date);
+        List<DRSummaryVM> GetCustomerProductivity(int customerId);
+
     }
 
 }

@@ -105,6 +105,18 @@
                                         </select>
                                     </div>
 
+                                    <div class="col-md-6 mb-3">
+                                        <label class="small">Product</label>
+                                        <select name="ProductID"
+                                                class="form-control text-white bg-dark bg-transparent border-secondary border-opacity-25 shadow-none">
+                                            <option value="">-- Select Product --</option>
+                                            @foreach (var item in ViewBag.ProductList)
+                                            {
+                                                <option value="@item.ProductID">@item.ProductName</option>
+                                            }
+                                        </select>
+                                    </div>
+
 
                                     <div class="col-md-6 mb-3">
                                         <label class="small">Sales Amount <span class="required">*</span></label>
@@ -114,15 +126,16 @@
                                     </div>
 
                                     <div class="col-md-6 mb-3">
-                                        <label class="small">Remarks <span class="required">*</span></label>
+                                        <label class="small">Remarks </label>
                                         <input name="Remarks"
                                                class="form-control bg-transparent text-white border-secondary"
-                                               required />
+                                                />
                                     </div>
 
                                 </div>
 
                                 <button type="submit" class="btn btn-primary mt-2">Save</button>
+                                <button type="button" class="btn btn-secondary mt-2 ms-2" onclick="closeForm()">Cancel</button>
 
                             </form>
                         </div>
@@ -166,8 +179,8 @@
 
                                             <th>Date</th>
                                             <th>Party</th>
+                                            <th>Product</th>
                                             <th>Amount</th>
-                                            <th>Remarks</th>
                                         </tr>
                                     </thead>
 
@@ -182,9 +195,9 @@
                                                 <td>@i</td> <!-- ✅ SERIAL NUMBER -->
 
                                                 <td>@item.LogDate.ToString("dd-MM-yyyy")</td>
-                                                <td>@item.PartyName</td> 
+                                                <td>@item.PartyName</td>
+                                                <td>@item.ProductName</td>
                                                 <td>@item.SalesAmount</td>
-                                                <td>@item.Remarks</td>
 
                                             </tr>
                                             i++;
@@ -217,17 +230,22 @@
 
 
 <script>
-    document.getElementById("toggleFormBtn").addEventListener("click", function () {
-        var form = document.getElementById("targetFormCard");
+        function closeForm() {
+        form.style.display = "none";
 
-        if (form.style.display === "none") {
-            form.style.display = "block";
-            this.innerText = "Close Form";
-        } else {
-            form.style.display = "none";
-            this.innerText = "+ Add Target";
-        }
+        // clear form fields
+        document.querySelector("select[name='PartyID']").value = "";
+        document.querySelector("select[name='ProductID']").value = "";
+        document.querySelector("input[name='SalesAmount']").value = "";
+        document.querySelector("input[name='Remarks']").value = "";
+    }
+    const form = document.getElementById("targetFormCard");
+    const toggleBtn = document.getElementById("toggleFormBtn");
+
+    toggleBtn.addEventListener("click", function () {
+        form.style.display = "block";
     });
+
 </script>
 
 <script>

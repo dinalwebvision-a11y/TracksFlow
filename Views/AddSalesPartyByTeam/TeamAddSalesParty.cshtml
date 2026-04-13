@@ -76,17 +76,17 @@
                                         </label>
                                         <input type="text" id="PartyName" name="PartyName"
                                                class="form-control bg-transparent text-white border-secondary"
-                                               required />
+                                               required autofocus/>
                                     </div>
                                     <div class="col-md-6 mb-3">
-                                        <label class="small">Mobile <span style="color:red;">*</span></label>
+                                        <label class="small">Mobile </label>
                                         <input type="text" id="MobileNumber" name="MobileNumber"
                                                minlength="10" maxlength="10"
                                                pattern="[0-9]{10}"
                                                inputmode="numeric"
                                                onkeypress="return event.charCode >= 48 && event.charCode <= 57" oninput="this.value = this.value.replace(/[^0-9]/g, '')"
                                                class="form-control bg-transparent text-white border-secondary"
-                                               required />
+                                                />
                                     </div>
 
 
@@ -103,9 +103,9 @@
                                     </div>
 
                                     <div class="col-md-6 mb-3">
-                                        <label class="small">GST Number <span style="color:red;">*</span></label>
+                                        <label class="small">GST Number </label>
                                         <input type="text" id="GSTNumber" name="GSTNumber"
-                                               class="form-control bg-transparent text-white border-secondary" required />
+                                               class="form-control bg-transparent text-white border-secondary"  />
                                     </div>
 
                                     <div class="col-md-6 mb-3">

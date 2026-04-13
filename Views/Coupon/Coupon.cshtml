@@ -95,6 +95,7 @@
                                 </div>
 
                                 <button type="submit" class="btn btn-primary mt-2">Save</button>
+                                <button type="button" class="btn btn-secondary mt-2 ms-2" onclick="closeForm()">Cancel</button>
 
                             </form>
                         </div>
@@ -239,6 +240,17 @@
         document.getElementById("CouponName").focus();
     }, 100);
     }
+
+         function closeForm() {
+        document.getElementById("couponFormCard").style.display = "none";
+
+        // reset fields
+        $('#CouponID').val('');
+        $('#CouponName').val('');
+        $('#Discount').val('');
+        $('#ExpiredDate').val('');
+    }
+
 
 
         function confirmDelete(id) {

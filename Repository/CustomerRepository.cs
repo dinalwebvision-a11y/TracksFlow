@@ -361,9 +361,8 @@ namespace WEBIXAProduct.Repository
             using (SqlConnection con = new SqlConnection(_con))
             {
                 string query = @"
-        SELECT pt.UserName, SUM(t.Achieved) AS TotalAchieved
+        SELECT st.Name, SUM(t.Achieved) AS TotalAchieved
         FROM tblPaymentTarget t
-        INNER JOIN tblPaymentTeam pt ON t.TeamID = pt.TeamID
         INNER JOIN tblSalesTeam st ON t.TeamID = st.TeamID
         WHERE st.CustomerID = @CustomerID
         AND t.MonthID = (
@@ -372,7 +371,7 @@ namespace WEBIXAProduct.Repository
         AND t.YearID = (
             SELECT YearID FROM tblYear WHERE YearNo = YEAR(GETDATE())
         )
-        GROUP BY pt.UserName";
+        GROUP BY st.Name";
 
                 SqlCommand cmd = new SqlCommand(query, con);
                 cmd.Parameters.AddWithValue("@CustomerID", customerId);
@@ -382,7 +381,7 @@ namespace WEBIXAProduct.Repository
 
                 while (dr.Read())
                 {
-                    data.Labels.Add(dr["UserName"].ToString());
+                    data.Labels.Add(dr["Name"].ToString());
                     data.Values.Add(Convert.ToDecimal(dr["TotalAchieved"]));
                 }
             }

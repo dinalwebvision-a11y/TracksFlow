@@ -65,7 +65,22 @@ namespace WEBIXAProduct.Controllers
             return Json(new { success = true });
         }
 
-        public IActionResult MyProductivity(DateTime? selectedDate)
+        public IActionResult MyProductivity()
+        {
+            int customerId = HttpContext.Session.GetInt32("CustomerID") ?? 0;
+
+            if (customerId == 0)
+            {
+                return RedirectToAction("Login", "Customer");
+            }
+
+            var data = _repo.GetCustomerProductivity(customerId);
+
+            return View(data);
+
+        }
+
+        public IActionResult TodayTask(DateTime? selectedDate)
         {
             int customerId = HttpContext.Session.GetInt32("CustomerID") ?? 0;
 

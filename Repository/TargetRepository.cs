@@ -22,11 +22,14 @@ namespace WEBIXAProduct.Repository
             using (SqlConnection con = new SqlConnection(_con))
             {
                 string query = @"SELECT t.*, st.Name, m.MonName, y.YearNo
-                             FROM tblTarget t
-                             LEFT JOIN tblSalesTeam st ON t.TeamID = st.TeamID
-                             LEFT JOIN tblMonth m ON t.MonthID = m.MonthID
-                             LEFT JOIN tblYear y ON t.YearID = y.YearID
-                             WHERE t.CustomerID = @CustomerID AND st.TeamType = 'SalesTeam'";
+                 FROM tblTarget t
+                 LEFT JOIN tblSalesTeam st ON t.TeamID = st.TeamID
+                 LEFT JOIN tblMonth m ON t.MonthID = m.MonthID
+                 LEFT JOIN tblYear y ON t.YearID = y.YearID
+                 WHERE t.CustomerID = @CustomerID 
+                 AND st.TeamType = 'SalesTeam'
+                 AND t.MonthID = MONTH(GETDATE())
+                 AND y.YearNo = YEAR(GETDATE())";
 
                 SqlCommand cmd = new SqlCommand(query, con);
                 cmd.Parameters.AddWithValue("@CustomerID", customerId);

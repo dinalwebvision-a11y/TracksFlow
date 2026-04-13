@@ -71,6 +71,8 @@
                                     </div>
 
                                     <button type="submit" class="btn btn-primary mt-2" id="submitBtn">Save</button>
+                                    <button type="button" class="btn btn-secondary mt-2 ms-2" onclick="closeForm()">Cancel</button>
+
                                 </div>
                             </form>
                         </div>
@@ -163,6 +165,13 @@
             resetForm();
             setTimeout(() => document.getElementById("Title").focus(), 100);
         }
+            function closeForm() {
+        document.getElementById("newsFormCard").style.display = "none";
+
+        // reset form
+        resetForm();
+    }
+
 
         function edit(id) {
             document.getElementById("newsFormCard").style.display = "block";

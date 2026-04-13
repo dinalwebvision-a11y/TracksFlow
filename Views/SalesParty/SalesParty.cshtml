@@ -62,7 +62,7 @@
                             + Add Sales Party
                         </button>
     
-                        <div id="formCard" class="card bg-dark text-white border border-secondary border-opacity-25 mb-5" style="display:none;>
+                        <div id="formCard" class="card bg-dark text-white border border-secondary border-opacity-25 mb-5" style="display:none;">
                             <h6 class="p-3 border-bottom border-secondary">Add / Edit Sales Party</h6>
 
                             <form asp-action="Save" method="post" class="p-3">
@@ -133,6 +133,9 @@
                                 </div>
 
                                 <button type="submit" class="btn btn-primary mt-2">Save</button>
+                                <button type="button" class="btn btn-secondary mt-2 ms-2" onclick="closeForm()">
+                                    Cancel
+                                </button>
 
                             </form>
                         </div>
@@ -257,6 +260,21 @@
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
 <script>
+        function closeForm() {
+        document.getElementById("formCard").style.display = "none";
+
+        // Reset form fields
+        $('#PartyID').val('');
+        $('#PartyName').val('');
+        $('#MobileNumber').val('');
+        $('#EmailID').val('');
+        $('#CompanyName').val('');
+        $('#GSTNumber').val('');
+        $('#DOB').val('');
+        $('#OfficeAddress').val('');
+    }
+
+
         function edit(id) {
 
         // Show form

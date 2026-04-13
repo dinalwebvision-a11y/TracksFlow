@@ -70,19 +70,42 @@
                 }
                 }, 5000);
             </script>
+            
+            <!-- Error -->
+            @if (TempData["Error"] != null)
+            {
+                <div id="successMessage"
+                class="alert alert-danger text-center"
+                style="position:fixed; top:20px; right:20px; z-index:9999;">
+                    @TempData["Error"]
+                </div>
+            }
+
+            <script>
+                setTimeout(function () {
+                var msg = document.getElementById("successMessage");
+                if (msg) {
+                msg.style.opacity = "0";
+                setTimeout(() => msg.remove(), 500);
+                }
+                }, 5000);
+            </script>
 
             <!-- FORM -->
             <div class="container-fluid px-3 px-md-4 pb-4 form-content">
                 <div class="row">
                     <div class="col-xl-6">
 
+                        <button type="button" class="btn btn-success mb-3" onclick="openAddForm()">
+                            + Add Customer
+                        </button>
+
                         <div id="formCard"
-                        class="card bg-dark text-white border border-secondary mb-5"
-                        >
+                             class="card bg-dark text-white border border-secondary mb-5" style="display:none;">
 
-                            <h6 class="p-3 border-bottom">Add Customer</h6>
+                            <h6 class="p-3 border-bottom border-secondary">Add Customer</h6>
 
-                            <form asp-action="PartnerAddCustomer" method="post" class="p-3">
+                            <form id="customerForm" asp-action="PartnerAddCustomer" method="post" class="p-3">
 
                                 <input type="hidden" asp-for="Customer.CustomerID" id="CustomerID" />
 
@@ -110,6 +133,8 @@
                                         oninput="this.value = this.value.replace(/[^0-9]/g, '')"
 
                                         class="form-control bg-transparent text-white border-secondary" required />
+                                        <span asp-validation-for="Customer.MobileNumber" class="text-danger"></span>
+
                                     </div>
 
                                     <div class="col-md-6 mb-3">
@@ -170,10 +195,40 @@
                                         <input type="password" asp-for="Customer.UserPassword"
                                         class="form-control bg-transparent text-white border-secondary" required />
                                     </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label>Module  <span style="color:red;">*</span></label>
+
+                                    <select asp-for="Customer.ModuleID" id="ModuleID" class="form-select" required>
+                                        <option value="">Select Module</option>
+                                        @foreach (var m in Model.ModuleList)
+                                        {
+                                            <option value="@m.ModuleID" data-price="@m.Price" data-yearly="@m.Yearly">
+                                                @m.ModuleName
+                                            </option>
+                                        }
+                                    </select>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label>Plan  <span style="color:red;">*</span></label><br />
+
+                                    <label><input type="radio" name="plan" value="Monthly" checked /> Monthly</label>
+                                    <label><input type="radio" name="plan" value="Yearly" /> Yearly</label>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label>Coupon Code</label>
+
+                                       <div class="d-flex gap-3">
+                                            <input type="text" class="form-control bg-transparent text-white border-secondary" id="couponCode" placeholder="Enter Coupon" />
+                                            <button type="button" onclick="applyCoupon()">Apply</button>
+                                       </div>
+                                    </div>
+                                    <h5>Total: ₹<span id="price">0</span></h5>
+
 
                                 </div>
 
-                                <button type="submit" class="btn btn-primary mt-2">Save</button>
+                                <button type="button" onclick="payNow()" class="btn btn-success">Pay & Create</button>
+                                <button type="button" class="btn btn-secondary ms-2" onclick="closeForm()">Cancel</button>
 
                             </form>
                         </div>
@@ -264,6 +319,182 @@
         </div>
     </main>
 </body>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+    let basePrice = 0;
+    let finalPrice = 0;
+    let appliedDiscount = 0; // ✅ track discount
+
+    // MODULE CHANGE
+    $('#ModuleID').change(function () {
+        let selected = $(this).find(':selected');
+        basePrice = parseFloat(selected.data('price')) || 0;
+
+        appliedDiscount = 0; // reset coupon
+        $('#couponCode').val("");
+
+        updatePrice();
+    });
+
+    // PLAN CHANGE
+    $('input[name="plan"]').change(function () {
+        let selected = $('#ModuleID').find(':selected');
+
+        if (this.value === "Yearly") {
+            basePrice = parseFloat(selected.data('yearly')) || 0;
+        } else {
+            basePrice = parseFloat(selected.data('price')) || 0;
+        }
+
+        appliedDiscount = 0; // reset coupon
+        $('#couponCode').val("");
+
+        updatePrice();
+    });
+
+    function updatePrice() {
+        finalPrice = basePrice - appliedDiscount;
+
+        if (finalPrice < 0) finalPrice = 0;
+
+        $('#price').text(finalPrice);
+    }
+
+    // ✅ APPLY COUPON
+    function applyCoupon() {
+
+        let code = $('#couponCode').val();
+
+        if (!code) {
+            alert("Enter coupon code");
+            return;
+        }
+
+        $.post('/PartnerAddCustomer/ValidateCoupon', { code: code }, function (res) {
+
+            if (res.valid) {
+                appliedDiscount = parseFloat(res.discount);
+
+                updatePrice();
+
+                alert("Coupon Applied: -" + appliedDiscount);
+            } else {
+                appliedDiscount = 0;
+                updatePrice();
+
+                alert(res.message);
+            }
+        });
+    }
+
+    // ✅ MAIN BUTTON
+    function payNow() {
+
+        // VALIDATION
+        if (!$('#Customer_CustomerName').val()) {
+            alert("Enter Name");
+            return;
+        }
+
+        if (!$('#Customer_MobileNumber').val()) {
+            alert("Enter Mobile");
+            return;
+        }
+
+        if (!$('#ModuleID').val()) {
+            alert("Select Module");
+            return;
+        }
+
+        if (finalPrice <= 0) {
+            alert("Invalid amount");
+            return;
+        }
+
+        // STEP 1: INSERT CUSTOMER
+        var formData = $('#customerForm').serialize();
+
+        $.post('/PartnerAddCustomer/CreateCustomer', formData, function (res) {
+
+            if (!res.success) {
+                alert(res.message);
+                return;
+            }
+
+            let customerId = res.customerId;
+
+            // STEP 2: PAYMENT
+            var options = {
+                "key": "rzp_test_CUDDI9GBKazdCU",
+                "amount": finalPrice * 100, // ✅ FINAL PRICE USED
+                "currency": "INR",
+                "name": "Your Company",
+
+                "handler": function (response) {
+
+                    // STEP 3: SAVE TOPUP
+                    $.post('/PartnerAddCustomer/SaveTopup', {
+                        customerId: customerId,
+                        moduleId: $('#ModuleID').val(),
+                        planType: $('input[name="plan"]:checked').val(),
+                        couponCode: $('#couponCode').val(), // ✅ send coupon
+                        discount: appliedDiscount,           // ✅ send discount
+                        orderId: response.razorpay_order_id,
+                        paymentId: response.razorpay_payment_id
+                    }, function (res2) {
+
+                        if (res2.success) {
+                            alert("Payment Successful & Topup Saved");
+                            location.reload();
+                        } else {
+                            alert("Error saving topup");
+                        }
+                    });
+                }
+            };
+
+            var rzp = new Razorpay(options);
+            rzp.open();
+
+        });
+    }
+</script>
+
+
+
+<script>
+   function openAddForm() {
+
+        // Show form
+        document.getElementById("formCard").style.display = "block";
+
+        
+            setTimeout(() => {
+         document.querySelector("[name='Customer.CustomerName']").focus();
+     }, 100);
+
+    }
+        function closeForm() {
+
+        document.getElementById("formCard").style.display = "none";
+
+        // reset full form
+        document.getElementById("customerForm").reset();
+
+        // reset Select2 dropdown
+        $('.select2').val(null).trigger('change');
+
+        // reset price & coupon
+        basePrice = 0;
+        finalPrice = 0;
+        appliedDiscount = 0;
+
+        $('#price').text("0");
+        $('#couponCode').val("");
+    }
+
+</script>
 
 <script>
     let rowsPerPage = 10;
